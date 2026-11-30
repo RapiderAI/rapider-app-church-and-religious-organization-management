@@ -1,0 +1,3444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sacraments &amp; Milestones — Grace &amp; Shalom Church Management</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <script src="/assets/js/rapider-components.js" defer></script>
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5844cc;
+      --accent-soft: #f3f0ff;
+      --accent-soft-border: #dfd8fb;
+      --accent-ink: #53389e;
+      --surface-hero: #252840;
+      --hero-border: #323654;
+      --hero-ink: #ffffff;
+      --hero-muted: #c2c7e0;
+      --canvas: #f5f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #fafbfe;
+      --ink: #172137;
+      --ink-secondary: #344054;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --line-strong: #dfe3ed;
+      --ok: #1d7a5f;
+      --ok-bg: #e7f6f0;
+      --warn: #b25e09;
+      --warn-bg: #fef3e2;
+      --danger: #c42b3b;
+      --danger-bg: #fdebec;
+      --info: #1d5fb8;
+      --info-bg: #ebf3fe;
+      --neutral: #4f5b72;
+      --neutral-bg: #eff1f6;
+      --parchment-bg: #fdfbf6;
+      --parchment-edge: #e7decb;
+      --parchment-gold: #7c633b;
+      --parchment-soft: #f6efe0;
+      --radius-card: 14px;
+      --radius-tag: 5px;
+      --radius-btn: 9px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Cambria, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .mr-1 {
+      margin-right: 4px;
+    }
+
+    /* Shell & Pass-21 Collapsible Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+      transition: grid-template-columns 0.18s ease;
+    }
+
+    .shell.sidebar-collapsed {
+      grid-template-columns: 68px minmax(0, 1fr) !important;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+      width: 224px;
+      transition: width 0.18s ease, padding 0.18s ease, transform 0.2s ease;
+    }
+
+    .sidebar.sidebar-collapsed {
+      width: 68px;
+      padding: 16px 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 4px 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 4px;
+      border-radius: 9px;
+      cursor: pointer;
+      color: var(--ink);
+      text-align: left;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand:hover {
+      background: var(--surface-subtle);
+    }
+
+    .suite-icon-container {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      font-size: 14px;
+    }
+
+    .suite-expand-icon {
+      display: none;
+      font-size: 12px;
+    }
+
+    .sidebar.sidebar-collapsed .brand:hover .suite-icon {
+      display: none;
+    }
+
+    .sidebar.sidebar-collapsed .brand:hover .suite-expand-icon {
+      display: inline-block;
+    }
+
+    .suite-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-collapse-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+    }
+
+    .sidebar-collapse-btn:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+      background: var(--surface-subtle);
+    }
+
+    .sidebar.sidebar-collapsed .suite-title,
+    .sidebar.sidebar-collapsed .sidebar-collapse-btn,
+    .sidebar.sidebar-collapsed .nav-section-title,
+    .sidebar.sidebar-collapsed .sidebar-label,
+    .sidebar.sidebar-collapsed .sidebar-foot-text {
+      display: none !important;
+    }
+
+    .nav-section {
+      margin-bottom: 14px;
+    }
+
+    .nav-section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 4px 10px 6px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: #5b667d;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link i {
+      width: 16px;
+      text-align: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .sidebar.sidebar-collapsed .nav-link {
+      justify-content: center;
+      padding: 9px 6px;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 25;
+    }
+
+    main.ds-main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--canvas);
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 24px 28px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: #c9d0df;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn.sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.xs {
+      height: 26px;
+      padding: 0 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    .btn.icon-only {
+      width: 34px;
+      padding: 0;
+    }
+
+    .btn.sm.icon-only {
+      width: 30px;
+      padding: 0;
+    }
+
+    .btn.quiet {
+      background: transparent;
+      border-color: var(--line);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff !important;
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger-ghost {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--danger);
+    }
+
+    .btn.danger-ghost:hover:not(:disabled) {
+      background: var(--danger-bg);
+      border-color: #f3c4c9;
+    }
+
+    /* Segmented Controls */
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-btn);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    /* Semantic Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tag-primary { background: var(--accent-soft); color: var(--accent-ink); }
+    .tag-success { background: var(--ok-bg); color: var(--ok); }
+    .tag-warning { background: var(--warn-bg); color: var(--warn); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger); }
+    .tag-info { background: var(--info-bg); color: var(--info); }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+    /* Zone 1: Asymmetric Archival Hero + Yahrzeit & Milestone Observance Ribbon */
+    .archive-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.48fr);
+      gap: 14px;
+      margin-bottom: 16px;
+      align-items: stretch;
+    }
+
+    .archive-hero {
+      background: var(--surface-hero);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-card);
+      color: var(--hero-ink);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--hero-muted);
+    }
+
+    .hero-heading {
+      margin: 4px 0 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.25px;
+    }
+
+    .hero-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-stat-num {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+
+    .hero-stat-label {
+      font-size: 11.5px;
+      color: var(--hero-muted);
+      margin-top: 4px;
+    }
+
+    .hero-foot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--hero-muted);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    /* Observance & Yahrzeit Reminder Panel */
+    .observance-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .observance-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .observance-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .observance-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+    }
+
+    .observance-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .observance-card {
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      border-radius: 11px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .observance-card:hover {
+      border-color: var(--accent-soft-border);
+      background: var(--surface);
+    }
+
+    .observance-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .observance-date-line {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .observance-liturgical {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .observance-subject-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .observance-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line-strong);
+      flex-wrap: wrap;
+    }
+
+    /* Zone 2: Filter Toolbar + Active Filter Tags */
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .ds-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ds-search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      min-width: 260px;
+      flex: 1;
+      max-width: 380px;
+    }
+
+    .ds-search-box:focus-within {
+      border-color: var(--accent);
+    }
+
+    .ds-search-box i {
+      color: var(--muted);
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+
+    .ds-search-box input {
+      border: 0;
+      outline: 0;
+      background: transparent;
+      width: 100%;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--ink);
+    }
+
+    .filter-select {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .active-filter-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .active-filter-bar.is-visible {
+      display: flex;
+    }
+
+    .active-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--accent-ink);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .clear-all-btn {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .clear-all-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Zone 3: Split Archival Workbench */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) 440px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .register-panel,
+    .studio-card,
+    .notes-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Responsive Table (modern-web-guidance) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(640px, 78vh);
+      container-type: inline-size;
+    }
+
+    .table-wrapper:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    table.ds-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+      font-size: 13px;
+      --label-1: "Certificate & Rite";
+      --label-2: "Subject & Family";
+      --label-3: "Date & Liturgical Cal.";
+      --label-4: "Officiant & Register Ref";
+      --label-5: "Archive Seal";
+      --label-6: "Actions";
+    }
+
+    table.ds-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+
+    table.ds-table th {
+      background: var(--surface-subtle);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    table.ds-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--surface);
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 13px;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 14px;
+      vertical-align: top;
+    }
+
+    table.ds-table tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--ink-secondary);
+    }
+
+    table.ds-table tbody tr {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    table.ds-table tbody tr:hover td,
+    table.ds-table tbody tr:hover th {
+      background: var(--surface-subtle);
+    }
+
+    table.ds-table tbody tr.is-selected td,
+    table.ds-table tbody tr.is-selected th {
+      background: #f8f6ff;
+    }
+
+    table.ds-table tbody tr.is-selected th {
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .primary-id-link {
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font-family: inherit;
+      text-align: left;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .primary-id-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .subject-link {
+      color: var(--accent-ink);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .subject-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .cell-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    @container (width < 620px) {
+      table.ds-table,
+      table.ds-table thead,
+      table.ds-table tbody,
+      table.ds-table tr,
+      table.ds-table th,
+      table.ds-table td {
+        display: block;
+      }
+
+      table.ds-table thead {
+        display: none;
+      }
+
+      table.ds-table tbody tr {
+        margin: 10px 12px;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      table.ds-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: var(--surface-subtle);
+        border-bottom: 1px solid var(--line);
+      }
+
+      table.ds-table tbody td {
+        padding: 9px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      table.ds-table tbody td:last-child {
+        border-bottom: 0;
+      }
+
+      table.ds-table tbody td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 700; color: var(--muted); font-size: 11px; text-transform: uppercase; display: block; margin-bottom: 2px; }
+      table.ds-table tbody td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 700; color: var(--muted); font-size: 11px; text-transform: uppercase; display: block; margin-bottom: 2px; }
+      table.ds-table tbody td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 700; color: var(--muted); font-size: 11px; text-transform: uppercase; display: block; margin-bottom: 2px; }
+      table.ds-table tbody td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 700; color: var(--muted); font-size: 11px; text-transform: uppercase; display: block; margin-bottom: 2px; }
+      table.ds-table tbody td:nth-child(6)::before { content: var(--label-6) ": "; font-weight: 700; color: var(--muted); font-size: 11px; text-transform: uppercase; display: block; margin-bottom: 4px; }
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 40px 24px;
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-state.is-visible {
+      display: flex;
+    }
+
+    .empty-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .empty-state h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .empty-state p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 360px;
+    }
+
+    /* Right Sticky Studio Rail */
+    .studio-rail {
+      position: sticky;
+      top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .studio-body {
+      padding: 16px;
+      background: var(--surface-subtle);
+    }
+
+    /* Formal .paper Parchment Certificate */
+    .paper {
+      background: var(--parchment-bg);
+      border: 1px solid var(--parchment-edge);
+      border-radius: 10px;
+      padding: 14px;
+      color: var(--ink);
+    }
+
+    .paper-inner {
+      border: 1.5px double var(--parchment-gold);
+      border-radius: 6px;
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .paper-masthead {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--parchment-edge);
+      padding-bottom: 10px;
+    }
+
+    .paper-emblem {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--parchment-soft);
+      border: 1px solid var(--parchment-edge);
+      color: var(--parchment-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .paper-org {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--parchment-gold);
+    }
+
+    .paper-cert-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .paper-heading-block {
+      text-align: center;
+      padding: 4px 0;
+    }
+
+    .paper-rite-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+    }
+
+    .paper-citation-line {
+      margin: 5px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .paper-subject-box {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--parchment-edge);
+      border-radius: 8px;
+      padding: 11px 12px;
+      text-align: center;
+    }
+
+    .paper-subject-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .paper-subject-name {
+      margin: 3px 0 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .paper-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px 12px;
+      font-size: 12px;
+    }
+
+    .paper-meta-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .paper-meta-val {
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 1px;
+    }
+
+    .paper-signatures {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--parchment-edge);
+      font-size: 11.5px;
+    }
+
+    .sig-line {
+      border-top: 1px solid var(--parchment-gold);
+      padding-top: 4px;
+      margin-top: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .sig-role {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .paper-archival-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--parchment-soft);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 11px;
+      color: var(--parchment-gold);
+      font-weight: 600;
+    }
+
+    /* Append-Only Marginal Notation Log */
+    .notes-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .marginal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .marginal-item {
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .marginal-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .marginal-text {
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .marginal-form {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .marginal-form input {
+      flex: 1;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+
+    /* Native <dialog> Modals (modern-web-guidance) */
+    dialog {
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-card);
+      padding: 0;
+      width: min(620px, calc(100vw - 28px));
+      max-height: calc(100vh - 36px);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 22px 48px rgba(23, 33, 55, 0.24);
+      margin: auto;
+    }
+
+    dialog.dialog-sm {
+      width: min(460px, calc(100vw - 28px));
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(23, 33, 55, 0.52);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    h1.dialog-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.25px;
+      color: var(--ink);
+    }
+
+    .dialog-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dialog-foot {
+      padding: 13px 20px;
+      border-top: 1px solid var(--line);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lock-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 9px;
+      border: 1px solid #f4d3a1;
+      background: var(--warn-bg);
+      color: var(--warn);
+      font-size: 12.5px;
+    }
+
+    .lock-banner.is-visible {
+      display: flex;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .field input:disabled,
+    .field select:disabled {
+      background: var(--neutral-bg);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    .field textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .ai-prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ai-response-box {
+      border: 1px solid var(--accent-soft-border);
+      background: #fcfbff;
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--surface-hero);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(23, 33, 55, 0.22);
+      pointer-events: auto;
+    }
+
+    /* Print isolation for PDF certificate export */
+    @media print {
+      body { background: #ffffff; }
+      .sidebar,
+      .shade,
+      .page-head,
+      .archive-top-grid,
+      .filter-panel,
+      .register-panel,
+      .notes-card,
+      .studio-card > .panel-head,
+      .toast-region {
+        display: none !important;
+      }
+      .shell {
+        display: block !important;
+      }
+      .page {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .workbench-grid {
+        display: block !important;
+      }
+      .studio-rail {
+        position: static !important;
+      }
+      .studio-card {
+        border: 0 !important;
+      }
+      .studio-body {
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      .paper {
+        border: 1px solid var(--parchment-edge) !important;
+      }
+    }
+
+    @media (max-width: 1220px) {
+      .workbench-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .studio-rail {
+        position: static;
+      }
+    }
+
+    @media (max-width: 1040px) {
+      .archive-top-grid,
+      .observance-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .shell,
+      .shell.sidebar-collapsed {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        width: 248px;
+      }
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      .shade.mobile-open {
+        display: block;
+      }
+      .mobile-menu {
+        display: inline-flex;
+      }
+      .page {
+        padding: 18px 16px 32px;
+      }
+      .form-grid-2,
+      .paper-meta,
+      .paper-signatures {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+  <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell ds-shell layout" id="appShell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" data-action="expand-sidebar" title="Grace &amp; Shalom — Church Management">
+          <span class="suite-icon-container">
+            <i class="fas fa-hands-praying suite-icon" aria-hidden="true"></i>
+            <i class="fas fa-chevron-right suite-expand-icon" aria-hidden="true"></i>
+          </span>
+          <span class="suite-title">Grace &amp; Shalom</span>
+        </button>
+        <button type="button" class="sidebar-collapse-btn" data-action="collapse-sidebar" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Overview</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/dashboard">
+            <i class="fas fa-home" aria-hidden="true"></i>
+            <span class="sidebar-label">Congregation Hub</span>
+          </a>
+          <a class="nav-link" href="#/congregants">
+            <i class="fas fa-users" aria-hidden="true"></i>
+            <span class="sidebar-label">People &amp; Households</span>
+          </a>
+          <a class="nav-link" href="#/assimilation-groups">
+            <i class="fas fa-diagram-project" aria-hidden="true"></i>
+            <span class="sidebar-label">Assimilation &amp; Groups</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Ministry &amp; Youth Safety</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/child-checkin">
+            <i class="fas fa-child-reaching" aria-hidden="true"></i>
+            <span class="sidebar-label">Child Check-In &amp; Safety</span>
+          </a>
+          <a class="nav-link" href="#/service-plans">
+            <i class="fas fa-calendar-week" aria-hidden="true"></i>
+            <span class="sidebar-label">Worship &amp; Service Plans</span>
+          </a>
+          <a class="nav-link" href="#/volunteer-rosters">
+            <i class="fas fa-user-shield" aria-hidden="true"></i>
+            <span class="sidebar-label">Volunteer Scheduling</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Care, Rites &amp; Stewardship</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/pastoral-care">
+            <i class="fas fa-lock" aria-hidden="true"></i>
+            <span class="sidebar-label">Confidential Pastoral Care</span>
+          </a>
+          <a class="nav-link active" href="#/sacraments-lifecycle" aria-current="page">
+            <i class="fas fa-scroll" aria-hidden="true"></i>
+            <span class="sidebar-label">Sacraments &amp; Milestones</span>
+          </a>
+          <a class="nav-link" href="#/giving-batches">
+            <i class="fas fa-hand-holding-dollar" aria-hidden="true"></i>
+            <span class="sidebar-label">Tithes &amp; Offering Batches</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-foot">
+        <i class="fas fa-circle-nodes" aria-hidden="true"></i>
+        <span class="sidebar-foot-text">Interfaith Multi-Campus · IND</span>
+      </div>
+    </aside>
+
+    <div class="shade" id="mobileShade" data-action="close-menu"></div>
+
+    <main class="ds-main" id="main-content" style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box;">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="btn icon-only quiet mobile-menu" data-action="menu" aria-label="Open navigation">
+              <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <div>
+              <span class="eyebrow">Grace &amp; Shalom Interfaith Network · Official Rites &amp; Archival Registry</span>
+              <h1 class="page-title">Sacraments &amp; Milestones</h1>
+              <p class="subtitle">Multi-tradition archival register with append-only seal governance, printable parchment certificates, and annual Yahrzeit &amp; milestone reminders.</p>
+            </div>
+          </div>
+
+          <div class="head-actions">
+            <div class="segmented" id="traditionSwitch" role="group" aria-label="Filter by faith tradition">
+              <button type="button" class="seg-btn active" data-tradition="ALL">All Traditions</button>
+              <button type="button" class="seg-btn" data-tradition="CHRISTIAN">Christian</button>
+              <button type="button" class="seg-btn" data-tradition="JEWISH">Jewish</button>
+              <button type="button" class="seg-btn" data-tradition="ISLAMIC">Islamic</button>
+            </div>
+
+            <button type="button" id="btnAskRapider" class="btn">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+              <span>Ask Rapider</span>
+            </button>
+
+            <button type="button" id="btnNewRite" class="btn primary" style="color: #ffffff !important;">
+              <i class="fas fa-plus" aria-hidden="true"></i>
+              <span>Record Rite</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Zone 1: Asymmetric Archival Hero + Upcoming Yahrzeit & Milestone Reminders -->
+        <section class="archive-top-grid" aria-label="Archival register posture and upcoming observances">
+          <article class="archive-hero">
+            <div class="hero-top-row">
+              <div>
+                <div class="hero-kicker">Append-Only Sacramental Ledger · GDPR Art. 9</div>
+                <h2 class="hero-heading">Multi-Tradition Permanent Registry</h2>
+              </div>
+              <span class="hero-pill">
+                <i class="fas fa-stamp" aria-hidden="true"></i>
+                <span id="heroVolumesLabel">4 Register Books</span>
+              </span>
+            </div>
+
+            <div class="hero-metrics-row">
+              <div>
+                <div class="hero-stat-num tabular" id="heroTotalRites">0</div>
+                <div class="hero-stat-label">Registered Rites</div>
+              </div>
+              <div>
+                <div class="hero-stat-num tabular" id="heroLockedCount">0</div>
+                <div class="hero-stat-label">Locked &amp; Sealed</div>
+              </div>
+              <div>
+                <div class="hero-stat-num tabular" id="heroPrepCount">0</div>
+                <div class="hero-stat-label">Scheduled Prep</div>
+              </div>
+            </div>
+
+            <div class="hero-foot-row">
+              <span><i class="fas fa-shield-halved mr-1" aria-hidden="true"></i>Locked entries forbid retroactive edits; marginal notations append cleanly.</span>
+              <span class="tabular" id="heroConsentCoverage">100% Art. 9 Consented</span>
+            </div>
+          </article>
+
+          <section class="observance-panel" aria-label="Upcoming Yahrzeit and milestone reminders">
+            <div class="observance-head">
+              <div class="observance-title-wrap">
+                <span class="tag tag-primary"><i class="fas fa-bell" aria-hidden="true"></i><span>Observance Workflow</span></span>
+                <h2 class="observance-title">Upcoming Yahrzeit &amp; Milestone Reminders</h2>
+              </div>
+              <span class="tag tag-warning tabular" id="observanceCountBadge">0 Upcoming</span>
+            </div>
+            <div class="observance-grid" id="observanceCardsGrid"></div>
+          </section>
+        </section>
+
+        <!-- Zone 2: Search, Facet Filters & #activeFilterTagsBar -->
+        <section class="filter-panel" aria-label="Filter sacramental register">
+          <div class="ds-toolbar">
+            <div class="toolbar-left">
+              <div class="ds-search-box">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input
+                  type="search"
+                  id="searchInput"
+                  placeholder="Search certificate #, congregant, officiant, book ref..."
+                  aria-label="Search sacramental register"
+                />
+              </div>
+
+              <select id="filterRiteType" class="filter-select" aria-label="Filter by rite type">
+                <option value="ALL">All Rite Types</option>
+                <option value="BAPTISM">Baptism</option>
+                <option value="FIRST_COMMUNION">First Communion</option>
+                <option value="CONFIRMATION">Confirmation</option>
+                <option value="MATRIMONY">Matrimony</option>
+                <option value="ORDINATION">Ordination</option>
+                <option value="BAR_BAT_MITZVAH">Bar / Bat Mitzvah</option>
+                <option value="BRIT_MILAH">Brit Milah</option>
+                <option value="NIKAH">Nikah</option>
+                <option value="YAHRZEIT_MEMORIAL">Yahrzeit Memorial</option>
+                <option value="DEDICATION">Child Dedication</option>
+              </select>
+
+              <select id="filterCampus" class="filter-select" aria-label="Filter by campus">
+                <option value="ALL">All Campuses</option>
+              </select>
+
+              <select id="filterLockStatus" class="filter-select" aria-label="Filter by archive lock status">
+                <option value="ALL">All Seal States</option>
+                <option value="LOCKED_ARCHIVED">Locked Archive</option>
+                <option value="SCHEDULED_PREP">Scheduled Prep (Unlocked)</option>
+              </select>
+            </div>
+
+            <span class="panel-sub tabular" id="registerResultCount">0 entries</span>
+          </div>
+
+          <div class="active-filter-bar" id="activeFilterTagsBar" aria-live="polite"></div>
+        </section>
+
+        <!-- Zone 3: Split Archival Register + Live .paper Certificate Studio -->
+        <section class="workbench-grid" aria-label="Archival register and certificate studio">
+          <div class="register-panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">
+                  <i class="fas fa-book-open" aria-hidden="true"></i>
+                  <span>Official Sacramental &amp; Lifecycle Register</span>
+                </h2>
+                <div class="panel-sub">Click any certificate number to inspect its formal certificate and marginal history.</div>
+              </div>
+              <span class="tag tag-neutral tabular" id="selectedBookTag">All Volumes</span>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="registerTableCaption" class="table-wrapper" id="registerTableWrapper">
+              <table class="ds-table">
+                <caption id="registerTableCaption" class="sr-only">Multi-tradition sacramental and lifecycle archival register</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Certificate &amp; Rite</th>
+                    <th scope="col">Subject &amp; Family</th>
+                    <th scope="col">Date &amp; Liturgical Cal.</th>
+                    <th scope="col">Officiant &amp; Register Ref</th>
+                    <th scope="col">Archive Seal</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="registerTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="empty-state" id="registerEmptyState">
+              <div class="empty-icon"><i class="fas fa-scroll" aria-hidden="true"></i></div>
+              <h3 id="emptyStateTitle">No sacramental or lifecycle records match the active filters</h3>
+              <p id="emptyStateDesc">Adjust your tradition, rite type, or search query, or record a new milestone into the register.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+                <button type="button" class="btn" id="btnEmptyClearFilters">Clear all filters</button>
+                <button type="button" class="btn primary" id="btnEmptyRecordRite" style="color: #ffffff !important;">Record Rite</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sticky Certificate Studio & Append-Only Marginal Notation Card -->
+          <aside class="studio-rail" aria-label="Certificate studio and marginal notations">
+            <div class="studio-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">
+                    <i class="fas fa-certificate" aria-hidden="true"></i>
+                    <span>Certificate Studio</span>
+                  </h2>
+                  <div class="panel-sub" id="studioSubtitle">Select a register entry</div>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn sm" id="btnCertifyLock" style="display:none;">
+                    <i class="fas fa-lock" aria-hidden="true"></i>
+                    <span>Certify &amp; Lock</span>
+                  </button>
+                  <button type="button" class="btn sm primary" id="btnPrintCertificate" style="color: #ffffff !important;">
+                    <i class="fas fa-print" aria-hidden="true"></i>
+                    <span>Print / PDF</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="studio-body" id="certificateStudioBody">
+                <div class="paper" id="certificatePaper">
+                  <div class="paper-inner">
+                    <div class="paper-masthead">
+                      <div style="display:flex;align-items:center;gap:10px;">
+                        <div class="paper-emblem" id="certEmblem"><i class="fas fa-scroll" aria-hidden="true"></i></div>
+                        <div>
+                          <div class="paper-org">Grace &amp; Shalom Interfaith Network</div>
+                          <div class="paper-cert-num tabular" id="certNumberDisplay">—</div>
+                        </div>
+                      </div>
+                      <span class="tag tag-success" id="certSealBadge">Official Seal</span>
+                    </div>
+
+                    <div class="paper-heading-block">
+                      <h3 class="paper-rite-title" id="certRiteTitle">Official Certificate</h3>
+                      <p class="paper-citation-line" id="certLiturgicalLine">—</p>
+                    </div>
+
+                    <div class="paper-subject-box">
+                      <div class="paper-subject-label">Presented For / Honoring</div>
+                      <div class="paper-subject-name" id="certSubjectNames">—</div>
+                    </div>
+
+                    <div class="paper-meta">
+                      <div>
+                        <div class="paper-meta-label">Gregorian Date</div>
+                        <div class="paper-meta-val tabular" id="certDateDisplay">—</div>
+                      </div>
+                      <div>
+                        <div class="paper-meta-label">Campus Sanctuary</div>
+                        <div class="paper-meta-val" id="certCampusDisplay">—</div>
+                      </div>
+                      <div>
+                        <div class="paper-meta-label">Officiant</div>
+                        <div class="paper-meta-val" id="certOfficiantDisplay">—</div>
+                      </div>
+                      <div>
+                        <div class="paper-meta-label">Witnesses</div>
+                        <div class="paper-meta-val" id="certWitnessesDisplay">—</div>
+                      </div>
+                    </div>
+
+                    <div class="paper-signatures">
+                      <div>
+                        <div class="sig-line" id="certSigOfficiant">—</div>
+                        <div class="sig-role">Certifying Clergy / Officiant</div>
+                      </div>
+                      <div>
+                        <div class="sig-line" id="certSigWitness">—</div>
+                        <div class="sig-role">Lead Witness / Attestor</div>
+                      </div>
+                    </div>
+
+                    <div class="paper-archival-foot tabular">
+                      <span id="certBookPageFoot">—</span>
+                      <span id="certVersionFoot">Archival Record</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="notes-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">
+                    <i class="fas fa-feather-pointed" aria-hidden="true"></i>
+                    <span>Marginal Notations (Append-Only)</span>
+                  </h2>
+                  <div class="panel-sub">Canonical amendments appended without altering original rite entry.</div>
+                </div>
+              </div>
+              <div class="notes-body">
+                <div class="marginal-list" id="marginalNotesList"></div>
+                <form class="marginal-form" id="marginalNoteForm">
+                  <input
+                    type="text"
+                    id="marginalNoteInput"
+                    placeholder="Append marginal notation (e.g. Verified confirmation cross-ref)..."
+                    aria-label="Append marginal notation"
+                    required
+                  />
+                  <button type="submit" class="btn sm primary" id="btnAppendMarginal" style="color: #ffffff !important;">Append</button>
+                </form>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create / Edit / Amend Sacramental Entry Dialog -->
+  <dialog id="riteModal" closedby="any" aria-labelledby="riteModalTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="riteModalTitle">Record Sacramental or Lifecycle Milestone</h1>
+      <button type="button" class="btn sm icon-only quiet" id="btnCloseRiteModal" aria-label="Close modal">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <form id="riteForm">
+      <div class="dialog-body">
+        <div class="lock-banner" id="riteLockBanner">
+          <i class="fas fa-lock" aria-hidden="true" style="margin-top:2px;"></i>
+          <div>
+            <strong>Immutable Archival Seal Active:</strong> Core fields (Rite Type, Subject(s), and Performed Date) are locked against retroactive alteration. You may append a marginal notation or update liturgical display metadata only.
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="riteCertificateInput">Certificate Number</label>
+            <input type="text" id="riteCertificateInput" required placeholder="SAC-2026-048" autofocus />
+          </div>
+          <div class="field">
+            <label for="riteTypeInput">Rite / Milestone Type</label>
+            <select id="riteTypeInput" required>
+              <option value="BAPTISM">Baptism</option>
+              <option value="FIRST_COMMUNION">First Communion</option>
+              <option value="CONFIRMATION">Confirmation</option>
+              <option value="MATRIMONY">Matrimony</option>
+              <option value="ORDINATION">Ordination</option>
+              <option value="BAR_BAT_MITZVAH">Bar / Bat Mitzvah</option>
+              <option value="BRIT_MILAH">Brit Milah</option>
+              <option value="NIKAH">Nikah</option>
+              <option value="YAHRZEIT_MEMORIAL">Yahrzeit Memorial</option>
+              <option value="DEDICATION">Child Dedication</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="riteSubjectInput">Primary Subject</label>
+            <select id="riteSubjectInput" required></select>
+          </div>
+          <div class="field">
+            <label for="riteSecondaryInput">Co-Subject / Spouse / Parent (Optional)</label>
+            <select id="riteSecondaryInput">
+              <option value="">None</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="riteDateInput">Performed / Scheduled Date</label>
+            <input type="date" id="riteDateInput" required />
+          </div>
+          <div class="field">
+            <label for="riteLiturgicalInput">Hebrew / Liturgical Calendar Date</label>
+            <input type="text" id="riteLiturgicalInput" placeholder="e.g. 2 Tevet 5787 or Pentecost Sunday" />
+          </div>
+
+          <div class="field">
+            <label for="riteOfficiantInput">Officiant Clergy</label>
+            <input type="text" id="riteOfficiantInput" required placeholder="e.g. Rev. Nathaniel Brooks" />
+          </div>
+          <div class="field">
+            <label for="riteCampusInput">Campus Venue</label>
+            <select id="riteCampusInput" required></select>
+          </div>
+
+          <div class="field">
+            <label for="riteBookInput">Register Book Reference</label>
+            <input type="text" id="riteBookInput" required placeholder="e.g. Register Book XIV" />
+          </div>
+          <div class="field">
+            <label for="ritePageInput">Register Page Reference</label>
+            <input type="text" id="ritePageInput" required placeholder="e.g. Page 225" />
+          </div>
+
+          <div class="field full">
+            <label for="riteWitnessesInput">Witnesses (comma-separated)</label>
+            <input type="text" id="riteWitnessesInput" placeholder="e.g. Rachel Green, Marcus Sterling" />
+          </div>
+
+          <div class="field full" id="riteAmendmentFieldWrap" style="display:none;">
+            <label for="riteAmendmentNoteInput">Append Marginal Notation</label>
+            <textarea id="riteAmendmentNoteInput" placeholder="Document marginal notation amendment for this locked archival entry..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="btnCancelRiteModal">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSubmitRiteModal" style="color: #ffffff !important;">Save Register Entry</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Family Remembrance Dispatch Dialog (CHM-018) -->
+  <dialog id="remembranceDialog" class="dialog-sm" closedby="any" aria-labelledby="remembranceTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="remembranceTitle">Send Family Observance Remembrance</h1>
+      <button type="button" class="btn sm icon-only quiet" id="btnCloseRemembrance" aria-label="Close remembrance dialog">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <form id="remembranceForm">
+      <div class="dialog-body">
+        <div id="remembranceSummaryBox" style="padding:11px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface-subtle);font-size:12.5px;"></div>
+        <div class="field">
+          <label for="remembranceMessageInput">Pastoral Greeting / Observance Note</label>
+          <textarea id="remembranceMessageInput" required autofocus></textarea>
+          <span class="field-hint">Dispatched via <code>sacramentAndYahrzeitAnniversaryWorkflow</code> respecting GDPR Art. 9 opt-in preferences.</span>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="btnCancelRemembrance">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSendRemembrance" style="color: #ffffff !important;">Send Family Remembrance</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmation Dialog (Delete Unlocked OR Certify & Lock) -->
+  <dialog id="confirmDialog" class="dialog-sm" closedby="any" aria-labelledby="confirmDialogTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="confirmDialogTitle">Confirm Action</h1>
+      <button type="button" class="btn sm icon-only quiet" id="btnCloseConfirmDialog" aria-label="Close confirmation dialog">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p id="confirmDialogMessage" style="margin:0;color:var(--ink-secondary);font-size:13.5px;"></p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="btnCancelConfirm" autofocus>Cancel</button>
+      <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+    </div>
+  </dialog>
+
+  <!-- Ask Rapider Sacraments & Yahrzeit Copilot Dialog -->
+  <dialog id="aiCopilotDialog" closedby="any" aria-labelledby="aiCopilotTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="aiCopilotTitle">Ask Rapider — Sacraments &amp; Observances</h1>
+      <button type="button" class="btn sm icon-only quiet" id="btnCloseAiCopilot" aria-label="Close Ask Rapider dialog">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <form id="aiCopilotForm">
+      <div class="dialog-body">
+        <div class="field">
+          <label for="aiPromptInput">Operational Registry Query (Pastoral-Safe)</label>
+          <textarea id="aiPromptInput" required autofocus>List all upcoming Yahrzeit memorials and Bar/Bat Mitzvah milestones in the next 30 days with officiants and campus locations.</textarea>
+          <span class="field-hint">Grounded in <code>IndSacramentRecord</code>, <code>IndCongregantProfile</code>, and <code>HrLocation</code>. Strictly excludes <code>CLERGY_CONFIDENTIAL</code> pastoral vault notes.</span>
+        </div>
+
+        <div class="ai-prompt-chips">
+          <button type="button" class="btn xs" data-ai-preset="List all upcoming Yahrzeit memorials and Bar/Bat Mitzvah milestones in the next 30 days with officiants and campus locations.">Upcoming Yahrzeit &amp; Mitzvah</button>
+          <button type="button" class="btn xs" data-ai-preset="Summarize all register books, page citations, and unlocked entries awaiting official archival certification.">Audit Lock &amp; Register Books</button>
+          <button type="button" class="btn xs" data-ai-preset="Break down sacramental milestones by Christian, Jewish, and Islamic traditions with GDPR Art. 9 consent status.">Multi-Tradition Summary</button>
+        </div>
+
+        <div class="ai-response-box" id="aiResponseBox">Run a query above to inspect grounded registry findings.</div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="btnCancelAiCopilot">Close</button>
+        <button type="submit" class="btn primary" id="btnRunAiCopilot" style="color: #ffffff !important;">Run Grounded Query</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script data-collapsible-sidebar>
+    (function () {
+      const STORAGE_KEY = 'rapider_sidebar_collapsed';
+      const sidebar = document.getElementById('suiteSidebar');
+      const shell = document.getElementById('appShell');
+      const shade = document.getElementById('mobileShade');
+
+      function setCollapsed(collapsed) {
+        if (!sidebar || !shell) return;
+        sidebar.classList.toggle('sidebar-collapsed', collapsed);
+        shell.classList.toggle('sidebar-collapsed', collapsed);
+        try { localStorage.setItem(STORAGE_KEY, collapsed ? '1' : '0'); } catch (_) {}
+      }
+
+      function setMobileOpen(open) {
+        if (!sidebar || !shade) return;
+        sidebar.classList.toggle('mobile-open', open);
+        shade.classList.toggle('mobile-open', open);
+      }
+
+      try {
+        if (localStorage.getItem(STORAGE_KEY) === '1') {
+          setCollapsed(true);
+        }
+      } catch (_) {}
+
+      window.addEventListener('click', function (ev) {
+        const target = ev.target;
+        if (!target || typeof target.closest !== 'function') return;
+
+        const collapseBtn = target.closest('[data-action="collapse-sidebar"], .sidebar-collapse-btn');
+        if (collapseBtn) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          setCollapsed(true);
+          return;
+        }
+
+        const expandBtn = target.closest('[data-action="expand-sidebar"], .brand');
+        if (expandBtn && sidebar && sidebar.classList.contains('sidebar-collapsed')) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          setCollapsed(false);
+          return;
+        }
+
+        const menuBtn = target.closest('[data-action="menu"], .mobile-menu');
+        if (menuBtn) {
+          ev.preventDefault();
+          setMobileOpen(true);
+          return;
+        }
+
+        const closeMenuBtn = target.closest('[data-action="close-menu"]');
+        if (closeMenuBtn) {
+          ev.preventDefault();
+          setMobileOpen(false);
+        }
+      }, true);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const RITE_META = {
+        BAPTISM: { label: 'Baptism', certHeading: 'Certificate of Holy Baptism', tradition: 'CHRISTIAN', icon: 'fa-water', tone: 'tag-info' },
+        FIRST_COMMUNION: { label: 'First Communion', certHeading: 'Certificate of First Communion', tradition: 'CHRISTIAN', icon: 'fa-bread-slice', tone: 'tag-info' },
+        CONFIRMATION: { label: 'Confirmation', certHeading: 'Certificate of Confirmation', tradition: 'CHRISTIAN', icon: 'fa-dove', tone: 'tag-primary' },
+        MATRIMONY: { label: 'Matrimony', certHeading: 'Certificate of Holy Matrimony', tradition: 'CHRISTIAN', icon: 'fa-rings-wedding', tone: 'tag-success' },
+        ORDINATION: { label: 'Ordination', certHeading: 'Certificate of Ordination', tradition: 'CHRISTIAN', icon: 'fa-cross', tone: 'tag-primary' },
+        BAR_BAT_MITZVAH: { label: 'Bar / Bat Mitzvah', certHeading: 'Certificate of Bar / Bat Mitzvah', tradition: 'JEWISH', icon: 'fa-star-of-david', tone: 'tag-primary' },
+        BRIT_MILAH: { label: 'Brit Milah', certHeading: 'Certificate of Brit Milah', tradition: 'JEWISH', icon: 'fa-scroll', tone: 'tag-info' },
+        NIKAH: { label: 'Nikah', certHeading: 'Certificate of Nikah Marriage Covenant', tradition: 'ISLAMIC', icon: 'fa-star-and-crescent', tone: 'tag-success' },
+        YAHRZEIT_MEMORIAL: { label: 'Yahrzeit Memorial', certHeading: 'Perpetual Yahrzeit Memorial Entry', tradition: 'JEWISH', icon: 'fa-fire-flame-simple', tone: 'tag-warning' },
+        DEDICATION: { label: 'Child Dedication', certHeading: 'Certificate of Child Dedication', tradition: 'CHRISTIAN', icon: 'fa-hands-holding-child', tone: 'tag-neutral' }
+      };
+
+      const PREVIEW_LOCATIONS = [
+        { id: 'loc-main-sanc', code: 'CAMP-MAIN-SANC', name: 'Main Campus — Sanctuary' },
+        { id: 'loc-north-chap', code: 'CAMP-NORTH-CHAP', name: 'Northside Campus — Chapel' },
+        { id: 'loc-kids-a', code: 'RM-KIDS-A', name: 'Kids-Room-A Nursery (Ages 0-3)' },
+        { id: 'loc-kids-b', code: 'RM-KIDS-B', name: 'Kids-Room-B Elementary (Ages 4-9)' },
+        { id: 'loc-fellow-hall', code: 'RM-FELLOW-HALL', name: 'Fellowship Hall & Community Kitchen' },
+        { id: 'loc-youth-loft', code: 'RM-YOUTH-LOFT', name: 'Youth Loft & Choir Rehearsal Room' }
+      ];
+
+      const PREVIEW_CONGREGANTS = [
+        { id: 'mem-101', memberCode: 'MEM-2026-101', fullName: 'Sarah Miller', gdprArt9ConsentAt: '2026-10-25T10:15:00Z', directoryOptIn: false },
+        { id: 'mem-102', memberCode: 'MEM-2026-102', fullName: 'David Miller', gdprArt9ConsentAt: '2026-10-25T10:18:00Z', directoryOptIn: false },
+        { id: 'mem-103', memberCode: 'MEM-2026-103', fullName: 'Leo Miller', gdprArt9ConsentAt: '2026-10-25T10:18:00Z', directoryOptIn: false },
+        { id: 'mem-104', memberCode: 'MEM-2026-104', fullName: 'Daniel Cho', gdprArt9ConsentAt: '2024-03-12T14:00:00Z', directoryOptIn: true },
+        { id: 'mem-105', memberCode: 'MEM-2026-105', fullName: 'Rachel Green', gdprArt9ConsentAt: '2023-06-08T09:30:00Z', directoryOptIn: true },
+        { id: 'mem-106', memberCode: 'MEM-2026-106', fullName: 'Rev. Nathaniel Brooks', gdprArt9ConsentAt: '2021-01-10T08:00:00Z', directoryOptIn: true },
+        { id: 'mem-107', memberCode: 'MEM-2026-107', fullName: 'Rabbi Miriam Goldstein', gdprArt9ConsentAt: '2022-09-01T11:20:00Z', directoryOptIn: true },
+        { id: 'mem-108', memberCode: 'MEM-2026-108', fullName: 'Maya Goldstein', gdprArt9ConsentAt: '2022-09-01T11:22:00Z', directoryOptIn: false },
+        { id: 'mem-109', memberCode: 'MEM-2026-109', fullName: 'Imam Tariq Al-Hassan', gdprArt9ConsentAt: '2023-02-14T13:10:00Z', directoryOptIn: true },
+        { id: 'mem-110', memberCode: 'MEM-2026-110', fullName: 'Zainab Al-Hassan', gdprArt9ConsentAt: '2023-02-14T13:15:00Z', directoryOptIn: false },
+        { id: 'mem-111', memberCode: 'MEM-2026-111', fullName: 'Chidi Okafor', gdprArt9ConsentAt: '2024-08-19T16:45:00Z', directoryOptIn: true },
+        { id: 'mem-112', memberCode: 'MEM-2026-112', fullName: 'Amara Okafor', gdprArt9ConsentAt: '2024-08-19T16:48:00Z', directoryOptIn: true },
+        { id: 'mem-113', memberCode: 'MEM-2026-113', fullName: 'Elena Morales', gdprArt9ConsentAt: '2026-09-14T12:00:00Z', directoryOptIn: true },
+        { id: 'mem-114', memberCode: 'MEM-2026-114', fullName: 'Marcus Sterling', gdprArt9ConsentAt: '2025-11-03T10:05:00Z', directoryOptIn: true },
+        { id: 'mem-115', memberCode: 'MEM-2026-115', fullName: 'Grace Kim', gdprArt9ConsentAt: '2022-04-10T09:00:00Z', directoryOptIn: false },
+        { id: 'mem-116', memberCode: 'MEM-2026-116', fullName: 'Samuel Reyes', gdprArt9ConsentAt: '2023-05-20T15:30:00Z', directoryOptIn: false }
+      ];
+
+      const PREVIEW_SACRAMENTS = [
+        {
+          id: 'sac-041',
+          certificateNumber: 'SAC-2026-041',
+          riteType: 'BAPTISM',
+          performedDate: '2026-11-18',
+          hebrewOrLiturgicalDate: '29th Week in Ordinary Time',
+          officiantName: 'Rev. Nathaniel Brooks',
+          witnessNames: ['Rachel Green', 'Marcus Sterling'],
+          registerBookRef: 'Register Book XIV',
+          registerPageRef: 'Page 218',
+          isOfficialLocked: true,
+          subjectCongregantId: 'mem-113',
+          secondarySubjectId: null,
+          campusLocationId: 'loc-north-chap',
+          status: 'LOCKED_ARCHIVED',
+          version: 2,
+          isDeleted: false
+        },
+        {
+          id: 'sac-042',
+          certificateNumber: 'SAC-2026-042',
+          riteType: 'MATRIMONY',
+          performedDate: '2024-06-22',
+          hebrewOrLiturgicalDate: '12th Sunday in Ordinary Time',
+          officiantName: 'Rev. Nathaniel Brooks',
+          witnessNames: ['Daniel Cho', 'Rachel Green'],
+          registerBookRef: 'Marriage Register XII',
+          registerPageRef: 'Page 94',
+          isOfficialLocked: true,
+          subjectCongregantId: 'mem-111',
+          secondarySubjectId: 'mem-112',
+          campusLocationId: 'loc-main-sanc',
+          status: 'LOCKED_ARCHIVED',
+          version: 3,
+          isDeleted: false
+        },
+        {
+          id: 'sac-043',
+          certificateNumber: 'SAC-2026-043',
+          riteType: 'BAR_BAT_MITZVAH',
+          performedDate: '2026-12-12',
+          hebrewOrLiturgicalDate: '2 Tevet 5787',
+          officiantName: 'Rabbi Miriam Goldstein',
+          witnessNames: ['Imam Tariq Al-Hassan', 'Rachel Green'],
+          registerBookRef: 'Shul Lifecycle IX',
+          registerPageRef: 'Page 47',
+          isOfficialLocked: false,
+          subjectCongregantId: 'mem-108',
+          secondarySubjectId: null,
+          campusLocationId: 'loc-north-chap',
+          status: 'SCHEDULED_PREP',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'sac-044',
+          certificateNumber: 'SAC-2026-044',
+          riteType: 'NIKAH',
+          performedDate: '2026-09-05',
+          hebrewOrLiturgicalDate: '23 Rabi al-Awwal 1448',
+          officiantName: 'Imam Tariq Al-Hassan',
+          witnessNames: ['Chidi Okafor', 'Rev. Nathaniel Brooks'],
+          registerBookRef: 'Nikah Registry VI',
+          registerPageRef: 'Page 112',
+          isOfficialLocked: true,
+          subjectCongregantId: 'mem-109',
+          secondarySubjectId: null,
+          campusLocationId: 'loc-main-sanc',
+          status: 'LOCKED_ARCHIVED',
+          version: 2,
+          isDeleted: false
+        },
+        {
+          id: 'sac-045',
+          certificateNumber: 'SAC-2026-045',
+          riteType: 'YAHRZEIT_MEMORIAL',
+          performedDate: '2025-12-03',
+          hebrewOrLiturgicalDate: '13 Kislev 5786 (Annual Yahrzeit: Dec 13, 2026)',
+          officiantName: 'Rabbi Miriam Goldstein',
+          witnessNames: ['Goldstein Household'],
+          registerBookRef: 'Yahrzeit Memorial IX',
+          registerPageRef: 'Page 52',
+          isOfficialLocked: true,
+          subjectCongregantId: 'mem-107',
+          secondarySubjectId: null,
+          campusLocationId: 'loc-north-chap',
+          status: 'LOCKED_ARCHIVED',
+          version: 2,
+          isDeleted: false
+        },
+        {
+          id: 'sac-046',
+          certificateNumber: 'SAC-2026-046',
+          riteType: 'DEDICATION',
+          performedDate: '2026-11-01',
+          hebrewOrLiturgicalDate: 'All Saints Observance',
+          officiantName: 'Rev. Nathaniel Brooks',
+          witnessNames: ['Sarah Miller', 'David Miller'],
+          registerBookRef: 'Register Book XIV',
+          registerPageRef: 'Page 221',
+          isOfficialLocked: true,
+          subjectCongregantId: 'mem-103',
+          secondarySubjectId: 'mem-101',
+          campusLocationId: 'loc-main-sanc',
+          status: 'LOCKED_ARCHIVED',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'sac-047',
+          certificateNumber: 'SAC-2026-047',
+          riteType: 'CONFIRMATION',
+          performedDate: '2023-05-28',
+          hebrewOrLiturgicalDate: 'Pentecost Sunday',
+          officiantName: 'Rev. Nathaniel Brooks',
+          witnessNames: ['Amara Okafor', 'Daniel Cho'],
+          registerBookRef: 'Register Book XIV',
+          registerPageRef: 'Page 199',
+          isOfficialLocked: true,
+          subjectCongregantId: 'mem-105',
+          secondarySubjectId: null,
+          campusLocationId: 'loc-main-sanc',
+          status: 'LOCKED_ARCHIVED',
+          version: 2,
+          isDeleted: false
+        }
+      ];
+
+      const state = {
+        records: [],
+        congregants: [],
+        locations: [],
+        congregantById: {},
+        locationById: {},
+        selectedId: null,
+        editingId: null,
+        remembranceTargetId: null,
+        pendingConfirmFn: null,
+        tradition: 'ALL',
+        search: '',
+        riteType: 'ALL',
+        campusId: 'ALL',
+        lockStatus: 'ALL',
+        marginalNotesById: {
+          'sac-041': [{ at: '2026-11-18 19:45', author: 'Rev. Nathaniel Brooks', text: 'Signed and sealed into Register Book XIV following immersion liturgy.' }],
+          'sac-042': [{ at: '2024-06-23 11:10', author: 'Parish Archivist', text: 'Certified copy transmitted to Okafor Household.' }],
+          'sac-045': [{ at: '2026-11-29 09:00', author: 'Shul Office', text: 'Annual Yahrzeit candle & Kaddish roll call queued for Dec 13, 2026.' }]
+        },
+        sentRemembrances: {}
+      };
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function showToast(msg) {
+        const region = document.getElementById('toastRegion');
+        if (!region) return;
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = String(msg || '');
+        region.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3600);
+      }
+      window.showToast = showToast;
+
+      function clearSwrCache(entityName) {
+        if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+          try { window.rapiderApi.clearCache(entityName); } catch (_) {}
+        }
+        try {
+          const keysToDelete = [];
+          for (let i = 0; i < sessionStorage.length; i++) {
+            const k = sessionStorage.key(i);
+            if (k && (k.indexOf('swr_find_' + entityName) === 0 || k.indexOf('swr_count_' + entityName) === 0)) {
+              keysToDelete.push(k);
+            }
+          }
+          keysToDelete.forEach(function (k) { sessionStorage.removeItem(k); });
+        } catch (_) {}
+      }
+
+      function navigateCongregant(id) {
+        if (!id) return;
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(['congregant-detail', id]);
+          return;
+        }
+        window.location.hash = '#/congregant-detail/' + encodeURIComponent(id);
+      }
+
+      function getRiteMeta(riteType) {
+        return RITE_META[riteType] || {
+          label: riteType || 'Milestone',
+          certHeading: 'Official Lifecycle Certificate',
+          tradition: 'CHRISTIAN',
+          icon: 'fa-scroll',
+          tone: 'tag-neutral'
+        };
+      }
+
+      function resolveSubjectDisplay(rec) {
+        const primary = state.congregantById[rec.subjectCongregantId];
+        const secondary = rec.secondarySubjectId ? state.congregantById[rec.secondarySubjectId] : null;
+        return {
+          primaryName: primary ? primary.fullName : 'Congregant Profile',
+          primaryCode: primary ? primary.memberCode : '',
+          primaryConsented: Boolean(primary && primary.gdprArt9ConsentAt),
+          secondaryName: secondary ? secondary.fullName : '',
+          combinedName: secondary ? (primary ? primary.fullName : 'Congregant') + ' & ' + secondary.fullName : (primary ? primary.fullName : 'Congregant Profile')
+        };
+      }
+
+      function resolveLocationName(locId) {
+        const loc = state.locationById[locId];
+        return loc ? loc.name : 'Main Campus — Sanctuary';
+      }
+
+      function formatDateDisplay(dateStr) {
+        if (!dateStr) return '—';
+        const parts = String(dateStr).slice(0, 10).split('-');
+        if (parts.length !== 3) return dateStr;
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (isNaN(d.getTime())) return dateStr;
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      function buildLookupMaps() {
+        state.congregantById = {};
+        state.congregants.forEach(function (c) {
+          if (c && c.id) state.congregantById[c.id] = c;
+        });
+        state.locationById = {};
+        state.locations.forEach(function (l) {
+          if (l && l.id) state.locationById[l.id] = l;
+        });
+      }
+
+      function populateDynamicSelects() {
+        const campusFilter = document.getElementById('filterCampus');
+        const riteCampus = document.getElementById('riteCampusInput');
+        const subjectSel = document.getElementById('riteSubjectInput');
+        const secondarySel = document.getElementById('riteSecondaryInput');
+
+        if (campusFilter) {
+          const prev = state.campusId;
+          campusFilter.innerHTML = '<option value="ALL">All Campuses</option>' + state.locations.map(function (l) {
+            return '<option value="' + esc(l.id) + '">' + esc(l.name) + '</option>';
+          }).join('');
+          campusFilter.value = prev;
+        }
+
+        if (riteCampus) {
+          riteCampus.innerHTML = state.locations.map(function (l) {
+            return '<option value="' + esc(l.id) + '">' + esc(l.name) + '</option>';
+          }).join('');
+        }
+
+        const memberOptions = state.congregants.map(function (c) {
+          return '<option value="' + esc(c.id) + '">' + esc(c.fullName) + ' (' + esc(c.memberCode || 'MEM') + ')</option>';
+        }).join('');
+
+        if (subjectSel) subjectSel.innerHTML = memberOptions;
+        if (secondarySel) secondarySel.innerHTML = '<option value="">None</option>' + memberOptions;
+      }
+
+      function getFilteredRecords() {
+        const term = state.search.trim().toLowerCase();
+        return state.records.filter(function (rec) {
+          if (!rec || rec.isDeleted === true) return false;
+          const meta = getRiteMeta(rec.riteType);
+          if (state.tradition !== 'ALL' && meta.tradition !== state.tradition) return false;
+          if (state.riteType !== 'ALL' && rec.riteType !== state.riteType) return false;
+          if (state.campusId !== 'ALL' && rec.campusLocationId !== state.campusId) return false;
+          if (state.lockStatus === 'LOCKED_ARCHIVED' && !rec.isOfficialLocked) return false;
+          if (state.lockStatus === 'SCHEDULED_PREP' && rec.isOfficialLocked) return false;
+
+          if (term) {
+            const subj = resolveSubjectDisplay(rec);
+            const locName = resolveLocationName(rec.campusLocationId);
+            const haystack = [
+              rec.certificateNumber,
+              meta.label,
+              subj.combinedName,
+              subj.primaryCode,
+              rec.officiantName,
+              rec.registerBookRef,
+              rec.registerPageRef,
+              rec.hebrewOrLiturgicalDate,
+              locName,
+              (rec.witnessNames || []).join(' ')
+            ].join(' ').toLowerCase();
+            if (haystack.indexOf(term) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function getUpcomingObservances() {
+        return state.records.filter(function (rec) {
+          if (!rec || rec.isDeleted === true) return false;
+          const isYahrzeit = rec.riteType === 'YAHRZEIT_MEMORIAL';
+          const isPrep = !rec.isOfficialLocked || rec.status === 'SCHEDULED_PREP';
+          const hasAnnualNote = String(rec.hebrewOrLiturgicalDate || '').toLowerCase().indexOf('annual') !== -1;
+          const isFuture = rec.performedDate && rec.performedDate >= '2026-11-29';
+          return isYahrzeit || isPrep || hasAnnualNote || isFuture;
+        }).slice(0, 4);
+      }
+
+      function renderHeroAndObservances() {
+        const active = state.records.filter(function (r) { return r && r.isDeleted !== true; });
+        const locked = active.filter(function (r) { return Boolean(r.isOfficialLocked); }).length;
+        const prep = active.length - locked;
+        const books = {};
+        let consentedCount = 0;
+        active.forEach(function (r) {
+          if (r.registerBookRef) books[r.registerBookRef] = true;
+          const subj = resolveSubjectDisplay(r);
+          if (subj.primaryConsented) consentedCount++;
+        });
+
+        document.getElementById('heroTotalRites').textContent = String(active.length);
+        document.getElementById('heroLockedCount').textContent = String(locked);
+        document.getElementById('heroPrepCount').textContent = String(prep);
+        document.getElementById('heroVolumesLabel').textContent = Object.keys(books).length + ' Register Books';
+        const pct = active.length > 0 ? Math.round((consentedCount / active.length) * 100) : 100;
+        document.getElementById('heroConsentCoverage').textContent = pct + '% Art. 9 Consented';
+
+        const upcoming = getUpcomingObservances();
+        document.getElementById('observanceCountBadge').textContent = upcoming.length + ' Upcoming';
+        const grid = document.getElementById('observanceCardsGrid');
+        if (upcoming.length === 0) {
+          grid.innerHTML = '<div style="grid-column:1/-1;padding:14px;border:1px dashed var(--line-strong);border-radius:10px;color:var(--muted);font-size:12.5px;">No upcoming Yahrzeit or milestone observances scheduled in the next 30 days.</div>';
+          return;
+        }
+
+        grid.innerHTML = upcoming.map(function (rec) {
+          const meta = getRiteMeta(rec.riteType);
+          const subj = resolveSubjectDisplay(rec);
+          const locName = resolveLocationName(rec.campusLocationId);
+          const sent = Boolean(state.sentRemembrances[rec.id]);
+          const dateLabel = rec.riteType === 'YAHRZEIT_MEMORIAL'
+            ? 'Observance: Dec 13, 2026 (Orig. ' + formatDateDisplay(rec.performedDate) + ')'
+            : formatDateDisplay(rec.performedDate);
+
+          return (
+            '<article class="observance-card">' +
+              '<div>' +
+                '<div class="observance-card-top">' +
+                  '<span class="tag ' + esc(meta.tone) + '"><i class="fas ' + esc(meta.icon) + '" aria-hidden="true"></i><span>' + esc(meta.label) + '</span></span>' +
+                  '<span class="tag ' + (subj.primaryConsented ? 'tag-success' : 'tag-neutral') + '">' + (subj.primaryConsented ? 'Art. 9 Opt-In' : 'Consent Check') + '</span>' +
+                '</div>' +
+                '<div class="observance-date-line tabular" style="margin-top:8px;">' + esc(dateLabel) + '</div>' +
+                '<div class="observance-liturgical">' + esc(rec.hebrewOrLiturgicalDate || 'Standard Calendar') + ' · ' + esc(locName) + '</div>' +
+              '</div>' +
+              '<div class="observance-foot">' +
+                '<a href="#/congregant-detail/' + encodeURIComponent(rec.subjectCongregantId || '') + '" class="subject-link" data-nav-congregant="' + esc(rec.subjectCongregantId || '') + '">' + esc(subj.combinedName) + '</a>' +
+                '<button type="button" class="btn xs ' + (sent ? '' : 'primary') + '" data-remembrance-id="' + esc(rec.id) + '"' + (sent ? '' : ' style="color: #ffffff !important;"') + '>' +
+                  '<i class="fas ' + (sent ? 'fa-check' : 'fa-paper-plane') + '" aria-hidden="true"></i>' +
+                  '<span>' + (sent ? 'Remembrance Sent' : 'Send Family Remembrance') + '</span>' +
+                '</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function renderActiveFilterTags() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        const chips = [];
+
+        if (state.tradition !== 'ALL') {
+          chips.push({ key: 'tradition', label: 'Tradition: "' + state.tradition + '"' });
+        }
+        if (state.search.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + state.search.trim() + '"' });
+        }
+        if (state.riteType !== 'ALL') {
+          chips.push({ key: 'riteType', label: 'Rite: "' + getRiteMeta(state.riteType).label + '"' });
+        }
+        if (state.campusId !== 'ALL') {
+          chips.push({ key: 'campusId', label: 'Campus: "' + resolveLocationName(state.campusId) + '"' });
+        }
+        if (state.lockStatus !== 'ALL') {
+          chips.push({ key: 'lockStatus', label: 'Seal: "' + (state.lockStatus === 'LOCKED_ARCHIVED' ? 'Locked Archive' : 'Scheduled Prep') + '"' });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('is-visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('is-visible');
+        bar.innerHTML =
+          '<span class="active-label">Active:</span>' +
+          chips.map(function (c) {
+            return '<span class="filter-chip"><span>' + esc(c.label) + '</span><button type="button" data-clear-chip="' + esc(c.key) + '" aria-label="Remove ' + esc(c.label) + '"><i class="fas fa-times" aria-hidden="true"></i></button></span>';
+          }).join('') +
+          '<button type="button" class="clear-all-btn" id="btnClearAllFilters"><i class="fas fa-times-circle" aria-hidden="true"></i><span>Clear all</span></button>';
+      }
+
+      function clearAllFilters() {
+        state.tradition = 'ALL';
+        state.search = '';
+        state.riteType = 'ALL';
+        state.campusId = 'ALL';
+        state.lockStatus = 'ALL';
+
+        document.getElementById('searchInput').value = '';
+        document.getElementById('filterRiteType').value = 'ALL';
+        document.getElementById('filterCampus').value = 'ALL';
+        document.getElementById('filterLockStatus').value = 'ALL';
+        document.querySelectorAll('#traditionSwitch .seg-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tradition') === 'ALL');
+        });
+        renderRegisterAndStudio();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      function renderTable(filtered) {
+        const tbody = document.getElementById('registerTableBody');
+        const wrapper = document.getElementById('registerTableWrapper');
+        const emptyEl = document.getElementById('registerEmptyState');
+        const countEl = document.getElementById('registerResultCount');
+
+        countEl.textContent = filtered.length + (filtered.length === 1 ? ' entry' : ' entries');
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          wrapper.style.display = 'none';
+          emptyEl.classList.add('is-visible');
+          return;
+        }
+
+        wrapper.style.display = 'block';
+        emptyEl.classList.remove('is-visible');
+
+        if (!state.selectedId || !filtered.some(function (r) { return r.id === state.selectedId; })) {
+          state.selectedId = filtered[0].id;
+        }
+
+        tbody.innerHTML = filtered.map(function (rec) {
+          const meta = getRiteMeta(rec.riteType);
+          const subj = resolveSubjectDisplay(rec);
+          const locName = resolveLocationName(rec.campusLocationId);
+          const isSelected = rec.id === state.selectedId;
+          const locked = Boolean(rec.isOfficialLocked);
+
+          const editBtn = locked
+            ? '<button type="button" class="btn xs" data-edit-id="' + esc(rec.id) + '"><i class="fas fa-pen-to-square mr-1" aria-hidden="true"></i><span>Amend Note</span></button>'
+            : '<button type="button" class="btn xs" data-edit-id="' + esc(rec.id) + '"><i class="fas fa-edit mr-1" aria-hidden="true"></i><span>Edit</span></button>';
+
+          const deleteBtn = locked
+            ? '<button type="button" class="btn xs icon-only danger-ghost" disabled title="Locked sacramental registers are append-only" aria-label="Locked sacramental registers are append-only"><i class="fas fa-trash-alt" aria-hidden="true"></i></button>'
+            : '<button type="button" class="btn xs icon-only danger-ghost" data-delete-id="' + esc(rec.id) + '" title="Delete" aria-label="Delete"><i class="fas fa-trash-alt" aria-hidden="true"></i></button>';
+
+          return (
+            '<tr class="' + (isSelected ? 'is-selected' : '') + '" data-row-id="' + esc(rec.id) + '">' +
+              '<th scope="row">' +
+                '<button type="button" class="primary-id-link tabular" data-select-id="' + esc(rec.id) + '" data-record-code="' + esc(rec.certificateNumber) + '">' +
+                  '<span>' + esc(rec.certificateNumber) + '</span>' +
+                '</button>' +
+                '<div style="margin-top:5px;">' +
+                  '<span class="tag ' + esc(meta.tone) + '"><i class="fas ' + esc(meta.icon) + '" aria-hidden="true"></i><span>' + esc(meta.label) + '</span></span>' +
+                '</div>' +
+              '</th>' +
+              '<td>' +
+                '<a href="#/congregant-detail/' + encodeURIComponent(rec.subjectCongregantId || '') + '" class="subject-link" data-nav-congregant="' + esc(rec.subjectCongregantId || '') + '">' + esc(subj.primaryName) + '</a>' +
+                (subj.secondaryName ? ' &amp; <a href="#/congregant-detail/' + encodeURIComponent(rec.secondarySubjectId || '') + '" class="subject-link" data-nav-congregant="' + esc(rec.secondarySubjectId || '') + '">' + esc(subj.secondaryName) + '</a>' : '') +
+                '<div class="cell-sub tabular">' + esc(subj.primaryCode || 'Congregant') + (subj.primaryConsented ? ' · Art. 9 Consented' : '') + '</div>' +
+              '</td>' +
+              '<td>' +
+                '<div class="tabular" style="font-weight:600;color:var(--ink);">' + esc(formatDateDisplay(rec.performedDate)) + '</div>' +
+                '<div class="cell-sub">' + esc(rec.hebrewOrLiturgicalDate || 'Standard Calendar') + '</div>' +
+              '</td>' +
+              '<td>' +
+                '<div style="font-weight:600;color:var(--ink);">' + esc(rec.officiantName || 'Assigned Clergy') + '</div>' +
+                '<div class="cell-sub tabular">' + esc(rec.registerBookRef || 'Register') + ' · ' + esc(rec.registerPageRef || 'Page —') + '</div>' +
+                '<div class="cell-sub">' + esc(locName) + '</div>' +
+              '</td>' +
+              '<td>' +
+                (locked
+                  ? '<span class="tag tag-success"><i class="fas fa-lock" aria-hidden="true"></i><span>Locked Archive</span></span>'
+                  : '<span class="tag tag-warning"><i class="fas fa-clock" aria-hidden="true"></i><span>Scheduled Prep</span></span>') +
+              '</td>' +
+              '<td>' +
+                '<div class="row-actions">' + editBtn + deleteBtn + '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function renderCertificateStudio(filtered) {
+        const rec = filtered.find(function (r) { return r.id === state.selectedId; }) || state.records.find(function (r) { return r.id === state.selectedId; }) || filtered[0];
+        const certifyBtn = document.getElementById('btnCertifyLock');
+        const printBtn = document.getElementById('btnPrintCertificate');
+        const notesList = document.getElementById('marginalNotesList');
+        const noteBtn = document.getElementById('btnAppendMarginal');
+
+        if (!rec) {
+          document.getElementById('studioSubtitle').textContent = 'No entry selected';
+          document.getElementById('certNumberDisplay').textContent = '—';
+          document.getElementById('certRiteTitle').textContent = 'Certificate Studio';
+          document.getElementById('certLiturgicalLine').textContent = 'Select a sacramental entry to preview';
+          document.getElementById('certSubjectNames').textContent = '—';
+          document.getElementById('certDateDisplay').textContent = '—';
+          document.getElementById('certCampusDisplay').textContent = '—';
+          document.getElementById('certOfficiantDisplay').textContent = '—';
+          document.getElementById('certWitnessesDisplay').textContent = '—';
+          document.getElementById('certSigOfficiant').textContent = '—';
+          document.getElementById('certSigWitness').textContent = '—';
+          document.getElementById('certBookPageFoot').textContent = '—';
+          certifyBtn.style.display = 'none';
+          printBtn.disabled = true;
+          noteBtn.disabled = true;
+          notesList.innerHTML = '<div class="cell-sub">No record selected.</div>';
+          return;
+        }
+
+        printBtn.disabled = false;
+        noteBtn.disabled = false;
+        const meta = getRiteMeta(rec.riteType);
+        const subj = resolveSubjectDisplay(rec);
+        const locName = resolveLocationName(rec.campusLocationId);
+        const witnesses = Array.isArray(rec.witnessNames) ? rec.witnessNames : [];
+        const locked = Boolean(rec.isOfficialLocked);
+
+        document.getElementById('studioSubtitle').textContent = rec.certificateNumber + ' · ' + meta.label;
+        document.getElementById('certEmblem').innerHTML = '<i class="fas ' + esc(meta.icon) + '" aria-hidden="true"></i>';
+        document.getElementById('certNumberDisplay').textContent = rec.certificateNumber;
+
+        const sealBadge = document.getElementById('certSealBadge');
+        sealBadge.className = 'tag ' + (locked ? 'tag-success' : 'tag-warning');
+        sealBadge.innerHTML = locked
+          ? '<i class="fas fa-lock" aria-hidden="true"></i><span>Official Archival Seal</span>'
+          : '<i class="fas fa-clock" aria-hidden="true"></i><span>Scheduled Prep (Draft)</span>';
+
+        certifyBtn.style.display = locked ? 'none' : 'inline-flex';
+        document.getElementById('certRiteTitle').textContent = meta.certHeading;
+        document.getElementById('certLiturgicalLine').textContent = rec.hebrewOrLiturgicalDate || 'Liturgical Calendar Citation';
+        document.getElementById('certSubjectNames').innerHTML =
+          '<a href="#/congregant-detail/' + encodeURIComponent(rec.subjectCongregantId || '') + '" class="subject-link" style="font-size:16px;font-family:var(--font-serif);" data-nav-congregant="' + esc(rec.subjectCongregantId || '') + '">' + esc(subj.combinedName) + '</a>';
+        document.getElementById('certDateDisplay').textContent = formatDateDisplay(rec.performedDate);
+        document.getElementById('certCampusDisplay').textContent = locName;
+        document.getElementById('certOfficiantDisplay').textContent = rec.officiantName || 'Assigned Clergy';
+        document.getElementById('certWitnessesDisplay').textContent = witnesses.length > 0 ? witnesses.join(', ') : 'Congregational Record';
+        document.getElementById('certSigOfficiant').textContent = rec.officiantName || 'Officiant';
+        document.getElementById('certSigWitness').textContent = witnesses[0] || 'Official Witness';
+        document.getElementById('certBookPageFoot').textContent = (rec.registerBookRef || 'Register') + ' · ' + (rec.registerPageRef || 'Page 1');
+        document.getElementById('certVersionFoot').textContent = 'v' + String(rec.version || 1) + (locked ? ' · Append-Only' : ' · Editable Prep');
+
+        const notes = state.marginalNotesById[rec.id] || [];
+        if (notes.length === 0) {
+          notesList.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:6px 0;">No marginal notations recorded yet for ' + esc(rec.certificateNumber) + '.</div>';
+        } else {
+          notesList.innerHTML = notes.map(function (n) {
+            return (
+              '<div class="marginal-item">' +
+                '<div class="marginal-meta"><strong style="color:var(--ink);">' + esc(n.author) + '</strong><span class="tabular">' + esc(n.at) + '</span></div>' +
+                '<div class="marginal-text">' + esc(n.text) + '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+      }
+
+      function renderRegisterAndStudio() {
+        renderHeroAndObservances();
+        renderActiveFilterTags();
+        const filtered = getFilteredRecords();
+        renderTable(filtered);
+        renderCertificateStudio(filtered);
+      }
+
+      async function loadData() {
+        let records = null;
+        let congregants = null;
+        let locations = null;
+
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const results = await Promise.all([
+              window.rapiderApi.findSWR('IndSacramentRecord', { order: ['performedDate DESC'] }),
+              window.rapiderApi.findSWR('IndCongregantProfile', {}),
+              window.rapiderApi.findSWR('HrLocation', {})
+            ]);
+            if (Array.isArray(results[0]) && results[0].length > 0) records = results[0];
+            if (Array.isArray(results[1]) && results[1].length > 0) congregants = results[1];
+            if (Array.isArray(results[2]) && results[2].length > 0) locations = results[2];
+          } catch (_) {}
+        }
+
+        state.records = (records || PREVIEW_SACRAMENTS).filter(function (r) { return r && r.isDeleted !== true; });
+        state.congregants = (congregants || PREVIEW_CONGREGANTS).filter(function (c) { return c && c.isDeleted !== true; });
+        state.locations = (locations || PREVIEW_LOCATIONS).filter(function (l) { return l && l.isDeleted !== true; });
+
+        buildLookupMaps();
+        populateDynamicSelects();
+        renderRegisterAndStudio();
+      }
+
+      function openRiteModal(record) {
+        const modal = document.getElementById('riteModal');
+        const titleEl = document.getElementById('riteModalTitle');
+        const lockBanner = document.getElementById('riteLockBanner');
+        const amendWrap = document.getElementById('riteAmendmentFieldWrap');
+        const submitBtn = document.getElementById('btnSubmitRiteModal');
+
+        const certInput = document.getElementById('riteCertificateInput');
+        const typeInput = document.getElementById('riteTypeInput');
+        const subjInput = document.getElementById('riteSubjectInput');
+        const secInput = document.getElementById('riteSecondaryInput');
+        const dateInput = document.getElementById('riteDateInput');
+        const litInput = document.getElementById('riteLiturgicalInput');
+        const offInput = document.getElementById('riteOfficiantInput');
+        const campInput = document.getElementById('riteCampusInput');
+        const bookInput = document.getElementById('riteBookInput');
+        const pageInput = document.getElementById('ritePageInput');
+        const witInput = document.getElementById('riteWitnessesInput');
+        const amendInput = document.getElementById('riteAmendmentNoteInput');
+
+        amendInput.value = '';
+
+        if (!record) {
+          state.editingId = null;
+          titleEl.textContent = 'Record Sacramental or Lifecycle Milestone';
+          submitBtn.textContent = 'Save Register Entry';
+          lockBanner.classList.remove('is-visible');
+          amendWrap.style.display = 'none';
+
+          const nextSeq = state.records.length + 41;
+          certInput.value = 'SAC-2026-0' + nextSeq;
+          typeInput.value = 'BAPTISM';
+          if (state.congregants[0]) subjInput.value = state.congregants[0].id;
+          secInput.value = '';
+          dateInput.value = '2026-12-06';
+          litInput.value = '';
+          offInput.value = 'Rev. Nathaniel Brooks';
+          if (state.locations[0]) campInput.value = state.locations[0].id;
+          bookInput.value = 'Register Book XIV';
+          pageInput.value = 'Page 225';
+          witInput.value = '';
+
+          [certInput, typeInput, subjInput, secInput, dateInput].forEach(function (el) { el.disabled = false; });
+        } else {
+          state.editingId = record.id;
+          const locked = Boolean(record.isOfficialLocked);
+          titleEl.textContent = locked ? 'Amend Marginal Note — ' + record.certificateNumber : 'Edit Scheduled Rite — ' + record.certificateNumber;
+          submitBtn.textContent = locked ? 'Append Marginal Amendment' : 'Update Register Entry';
+          lockBanner.classList.toggle('is-visible', locked);
+          amendWrap.style.display = locked ? 'flex' : 'none';
+
+          certInput.value = record.certificateNumber || '';
+          typeInput.value = record.riteType || 'BAPTISM';
+          subjInput.value = record.subjectCongregantId || '';
+          secInput.value = record.secondarySubjectId || '';
+          dateInput.value = String(record.performedDate || '').slice(0, 10);
+          litInput.value = record.hebrewOrLiturgicalDate || '';
+          offInput.value = record.officiantName || '';
+          campInput.value = record.campusLocationId || '';
+          bookInput.value = record.registerBookRef || '';
+          pageInput.value = record.registerPageRef || '';
+          witInput.value = Array.isArray(record.witnessNames) ? record.witnessNames.join(', ') : '';
+
+          [certInput, typeInput, subjInput, secInput, dateInput].forEach(function (el) { el.disabled = locked; });
+        }
+
+        if (typeof modal.showModal === 'function') modal.showModal();
+      }
+
+      function openConfirm(opts) {
+        const dialog = document.getElementById('confirmDialog');
+        const okBtn = document.getElementById('rapiderConfirmOkBtn');
+        document.getElementById('confirmDialogTitle').textContent = opts.title || 'Confirm Action';
+        document.getElementById('confirmDialogMessage').textContent = opts.message || '';
+        okBtn.textContent = opts.okText || 'Confirm';
+        okBtn.className = 'btn ' + (opts.isDanger ? 'danger' : 'primary');
+        okBtn.style.setProperty('color', '#ffffff', 'important');
+        state.pendingConfirmFn = opts.onConfirm;
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+      }
+
+      function openRemembranceModal(rec) {
+        if (!rec) return;
+        state.remembranceTargetId = rec.id;
+        const subj = resolveSubjectDisplay(rec);
+        const meta = getRiteMeta(rec.riteType);
+        const locName = resolveLocationName(rec.campusLocationId);
+
+        document.getElementById('remembranceSummaryBox').innerHTML =
+          '<div><strong>' + esc(rec.certificateNumber) + ' · ' + esc(meta.label) + '</strong></div>' +
+          '<div style="color:var(--muted);margin-top:3px;">Household / Honoree: ' + esc(subj.combinedName) + ' · ' + esc(rec.hebrewOrLiturgicalDate || formatDateDisplay(rec.performedDate)) + ' · ' + esc(locName) + '</div>';
+
+        document.getElementById('remembranceMessageInput').value =
+          rec.riteType === 'YAHRZEIT_MEMORIAL'
+            ? 'Warm pastoral remembrance from Grace & Shalom ahead of the annual Yahrzeit observance (' + (rec.hebrewOrLiturgicalDate || 'Kislev') + '). Mourner Kaddish will be recited at ' + locName + '.'
+            : 'Warm blessings from ' + (rec.officiantName || 'our clergy team') + ' ahead of ' + subj.primaryName + '\'s upcoming ' + meta.label + ' at ' + locName + '.';
+
+        const dlg = document.getElementById('remembranceDialog');
+        if (typeof dlg.showModal === 'function') dlg.showModal();
+      }
+
+      function runGroundedAiQuery(promptText) {
+        const q = String(promptText || '').toLowerCase();
+        const box = document.getElementById('aiResponseBox');
+        const active = state.records.filter(function (r) { return r && r.isDeleted !== true; });
+
+        if (q.indexOf('book') !== -1 || q.indexOf('lock') !== -1 || q.indexOf('audit') !== -1) {
+          const unlocked = active.filter(function (r) { return !r.isOfficialLocked; });
+          const books = {};
+          active.forEach(function (r) {
+            const b = r.registerBookRef || 'Unassigned Book';
+            books[b] = (books[b] || 0) + 1;
+          });
+          const bookLines = Object.keys(books).map(function (b) { return '• ' + b + ': ' + books[b] + ' entry(ies)'; }).join('\n');
+          const unlockLine = unlocked.length > 0
+            ? unlocked.map(function (u) { return '• ' + u.certificateNumber + ' (' + resolveSubjectDisplay(u).combinedName + ' — ' + getRiteMeta(u.riteType).label + ') awaiting Certify & Lock'; }).join('\n')
+            : '• All entries are locked and archived.';
+          box.textContent = 'Archival Seal & Register Volume Audit (' + active.length + ' total):\n' + bookLines + '\n\nUnlocked Entries:\n' + unlockLine;
+          return;
+        }
+
+        if (q.indexOf('tradition') !== -1 || q.indexOf('consent') !== -1) {
+          const counts = { CHRISTIAN: 0, JEWISH: 0, ISLAMIC: 0 };
+          active.forEach(function (r) {
+            const t = getRiteMeta(r.riteType).tradition;
+            counts[t] = (counts[t] || 0) + 1;
+          });
+          box.textContent = 'Multi-Tradition Lifecycle Breakdown:\n• Christian Rites: ' + counts.CHRISTIAN + ' (Baptism, Matrimony, Confirmation, Dedication)\n• Jewish Rites: ' + counts.JEWISH + ' (Bat Mitzvah, Yahrzeit Memorial)\n• Islamic Rites: ' + counts.ISLAMIC + ' (Nikah Covenant)\n\nGDPR Art. 9 Note: Public directories exclude minors and non-consented profiles; all certificates honor household consent flags.';
+          return;
+        }
+
+        const upcoming = getUpcomingObservances();
+        const lines = upcoming.map(function (r) {
+          const subj = resolveSubjectDisplay(r);
+          return '• ' + r.certificateNumber + ' — ' + getRiteMeta(r.riteType).label + ' for ' + subj.combinedName + ' (' + (r.hebrewOrLiturgicalDate || formatDateDisplay(r.performedDate)) + ') · Officiant: ' + (r.officiantName || 'Clergy') + ' · Venue: ' + resolveLocationName(r.campusLocationId);
+        });
+        box.textContent = 'Upcoming Yahrzeit & Milestone Observances (' + upcoming.length + ' found):\n' + (lines.length ? lines.join('\n') : 'No upcoming observances in the next 30 days.');
+      }
+
+      async function appendMarginalNote(recordId, text) {
+        const cleanText = String(text || '').trim();
+        if (!recordId || !cleanText) return;
+        const rec = state.records.find(function (r) { return r.id === recordId; });
+        if (!rec) return;
+
+        const nowLabel = new Date().toISOString().slice(0, 16).replace('T', ' ');
+        if (!state.marginalNotesById[recordId]) state.marginalNotesById[recordId] = [];
+        state.marginalNotesById[recordId].unshift({
+          at: nowLabel,
+          author: rec.officiantName || 'Parish Archivist',
+          text: cleanText
+        });
+
+        const nextVersion = Number(rec.version || 1) + 1;
+        state.records = state.records.map(function (r) {
+          return r.id === recordId ? Object.assign({}, r, { version: nextVersion }) : r;
+        });
+        renderRegisterAndStudio();
+
+        if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+          try {
+            await window.rapiderApi.updateById('IndSacramentRecord', recordId, { version: nextVersion });
+            clearSwrCache('IndSacramentRecord');
+            if (typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'IndSacramentRecord', id: recordId });
+            }
+          } catch (_) {}
+        }
+      }
+
+      function setupDialogFallbacks() {
+        document.querySelectorAll('dialog').forEach(function (dlg) {
+          dlg.addEventListener('close', function () {
+            dlg.returnValue = '';
+          });
+        });
+
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          const outside = function (e, dialog) {
+            const r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          document.querySelectorAll('dialog[closedby="any"]').forEach(function (dlg) {
+            let pressedOutside = false;
+            dlg.addEventListener('pointerdown', function (e) { pressedOutside = outside(e, dlg); });
+            dlg.addEventListener('pointerup', function (e) {
+              if (pressedOutside && outside(e, dlg)) dlg.close();
+            });
+          });
+        }
+      }
+
+      function bindEvents() {
+        setupDialogFallbacks();
+
+        // Tradition segmented buttons
+        document.getElementById('traditionSwitch').addEventListener('click', function (ev) {
+          const btn = ev.target.closest('[data-tradition]');
+          if (!btn) return;
+          state.tradition = btn.getAttribute('data-tradition') || 'ALL';
+          document.querySelectorAll('#traditionSwitch .seg-btn').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          renderRegisterAndStudio();
+        });
+
+        // Search & Select filters
+        document.getElementById('searchInput').addEventListener('input', function (ev) {
+          state.search = ev.target.value || '';
+          renderRegisterAndStudio();
+        });
+        document.getElementById('filterRiteType').addEventListener('change', function (ev) {
+          state.riteType = ev.target.value || 'ALL';
+          renderRegisterAndStudio();
+        });
+        document.getElementById('filterCampus').addEventListener('change', function (ev) {
+          state.campusId = ev.target.value || 'ALL';
+          renderRegisterAndStudio();
+        });
+        document.getElementById('filterLockStatus').addEventListener('change', function (ev) {
+          state.lockStatus = ev.target.value || 'ALL';
+          renderRegisterAndStudio();
+        });
+
+        // Active filter chip removal + Clear all
+        document.getElementById('activeFilterTagsBar').addEventListener('click', function (ev) {
+          const chipBtn = ev.target.closest('[data-clear-chip]');
+          if (chipBtn) {
+            const key = chipBtn.getAttribute('data-clear-chip');
+            if (key === 'tradition') {
+              state.tradition = 'ALL';
+              document.querySelectorAll('#traditionSwitch .seg-btn').forEach(function (b) {
+                b.classList.toggle('active', b.getAttribute('data-tradition') === 'ALL');
+              });
+            } else if (key === 'search') {
+              state.search = '';
+              document.getElementById('searchInput').value = '';
+            } else if (key === 'riteType') {
+              state.riteType = 'ALL';
+              document.getElementById('filterRiteType').value = 'ALL';
+            } else if (key === 'campusId') {
+              state.campusId = 'ALL';
+              document.getElementById('filterCampus').value = 'ALL';
+            } else if (key === 'lockStatus') {
+              state.lockStatus = 'ALL';
+              document.getElementById('filterLockStatus').value = 'ALL';
+            }
+            renderRegisterAndStudio();
+            return;
+          }
+          if (ev.target.closest('#btnClearAllFilters')) {
+            clearAllFilters();
+          }
+        });
+
+        document.getElementById('btnEmptyClearFilters').addEventListener('click', clearAllFilters);
+        document.getElementById('btnEmptyRecordRite').addEventListener('click', function () { openRiteModal(null); });
+        document.getElementById('btnNewRite').addEventListener('click', function () { openRiteModal(null); });
+
+        // Observance cards delegation
+        document.getElementById('observanceCardsGrid').addEventListener('click', function (ev) {
+          const navEl = ev.target.closest('[data-nav-congregant]');
+          if (navEl) {
+            ev.preventDefault();
+            navigateCongregant(navEl.getAttribute('data-nav-congregant'));
+            return;
+          }
+          const remBtn = ev.target.closest('[data-remembrance-id]');
+          if (remBtn) {
+            const rec = state.records.find(function (r) { return r.id === remBtn.getAttribute('data-remembrance-id'); });
+            openRemembranceModal(rec);
+          }
+        });
+
+        // Register table delegation
+        document.getElementById('registerTableBody').addEventListener('click', function (ev) {
+          const navEl = ev.target.closest('[data-nav-congregant]');
+          if (navEl) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            navigateCongregant(navEl.getAttribute('data-nav-congregant'));
+            return;
+          }
+          const editBtn = ev.target.closest('[data-edit-id]');
+          if (editBtn) {
+            ev.stopPropagation();
+            const rec = state.records.find(function (r) { return r.id === editBtn.getAttribute('data-edit-id'); });
+            if (rec) openRiteModal(rec);
+            return;
+          }
+          const delBtn = ev.target.closest('[data-delete-id]');
+          if (delBtn) {
+            ev.stopPropagation();
+            const id = delBtn.getAttribute('data-delete-id');
+            const rec = state.records.find(function (r) { return r.id === id; });
+            if (!rec || rec.isOfficialLocked) return;
+            openConfirm({
+              title: 'Delete Scheduled Rite',
+              message: 'Delete draft rite "' + rec.certificateNumber + '" (' + resolveSubjectDisplay(rec).combinedName + ')? Once certified and locked, registers become permanent.',
+              okText: 'Delete Entry',
+              isDanger: true,
+              onConfirm: async function () {
+                const prev = state.records.slice();
+                state.records = state.records.filter(function (r) { return r.id !== id; });
+                if (state.selectedId === id) state.selectedId = state.records[0] ? state.records[0].id : null;
+                renderRegisterAndStudio();
+                try {
+                  if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+                    await window.rapiderApi.deleteById('IndSacramentRecord', id);
+                    clearSwrCache('IndSacramentRecord');
+                  }
+                  showToast('Removed draft entry ' + rec.certificateNumber);
+                } catch (err) {
+                  state.records = prev;
+                  renderRegisterAndStudio();
+                  showToast('Could not delete entry: ' + (err && err.message ? err.message : 'error'));
+                }
+              }
+            });
+            return;
+          }
+          const row = ev.target.closest('tr[data-row-id]');
+          if (row) {
+            state.selectedId = row.getAttribute('data-row-id');
+            renderRegisterAndStudio();
+          }
+        });
+
+        // Certificate Studio subject link & actions
+        document.getElementById('certSubjectNames').addEventListener('click', function (ev) {
+          const navEl = ev.target.closest('[data-nav-congregant]');
+          if (navEl) {
+            ev.preventDefault();
+            navigateCongregant(navEl.getAttribute('data-nav-congregant'));
+          }
+        });
+
+        document.getElementById('btnPrintCertificate').addEventListener('click', function () {
+          showToast('Preparing certificate PDF print view...');
+          window.print();
+        });
+
+        document.getElementById('btnCertifyLock').addEventListener('click', function () {
+          const rec = state.records.find(function (r) { return r.id === state.selectedId; });
+          if (!rec || rec.isOfficialLocked) return;
+          openConfirm({
+            title: 'Certify & Seal Archival Register Entry',
+            message: 'Certify "' + rec.certificateNumber + '" (' + resolveSubjectDisplay(rec).combinedName + ')? Locked entries become append-only historical records.',
+            okText: 'Certify & Lock',
+            isDanger: false,
+            onConfirm: async function () {
+              const nextVersion = Number(rec.version || 1) + 1;
+              const prev = state.records.slice();
+              state.records = state.records.map(function (r) {
+                return r.id === rec.id ? Object.assign({}, r, { isOfficialLocked: true, status: 'LOCKED_ARCHIVED', version: nextVersion }) : r;
+              });
+              renderRegisterAndStudio();
+              try {
+                if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                  await window.rapiderApi.updateById('IndSacramentRecord', rec.id, {
+                    isOfficialLocked: true,
+                    status: 'LOCKED_ARCHIVED',
+                    version: nextVersion
+                  });
+                  clearSwrCache('IndSacramentRecord');
+                }
+                await appendMarginalNote(rec.id, 'Certified and sealed into permanent archive (' + (rec.registerBookRef || 'Register') + ').');
+                showToast('Certified & locked ' + rec.certificateNumber);
+              } catch (err) {
+                state.records = prev;
+                renderRegisterAndStudio();
+                showToast('Lock failed: ' + (err && err.message ? err.message : 'error'));
+              }
+            }
+          });
+        });
+
+        // Inline marginal notation append
+        document.getElementById('marginalNoteForm').addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          const input = document.getElementById('marginalNoteInput');
+          const btn = document.getElementById('btnAppendMarginal');
+          const orig = btn.textContent;
+          const noteText = input.value.trim();
+          if (!noteText || !state.selectedId) return;
+          btn.disabled = true;
+          btn.textContent = 'Appending...';
+          try {
+            await appendMarginalNote(state.selectedId, noteText);
+            input.value = '';
+            showToast('Appended marginal notation');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = orig;
+          }
+        });
+
+        // Rite Modal Form Submit
+        const riteModal = document.getElementById('riteModal');
+        document.getElementById('btnCloseRiteModal').addEventListener('click', function () { riteModal.close(); });
+        document.getElementById('btnCancelRiteModal').addEventListener('click', function () { riteModal.close(); });
+        document.getElementById('riteForm').addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          const btn = document.getElementById('btnSubmitRiteModal');
+          const orig = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Saving...';
+          try {
+            const witnesses = document.getElementById('riteWitnessesInput').value
+              .split(',')
+              .map(function (s) { return s.trim(); })
+              .filter(Boolean);
+
+            if (state.editingId) {
+              const existing = state.records.find(function (r) { return r.id === state.editingId; });
+              if (!existing) return;
+              const locked = Boolean(existing.isOfficialLocked);
+              const patch = locked
+                ? {
+                    hebrewOrLiturgicalDate: document.getElementById('riteLiturgicalInput').value.trim(),
+                    officiantName: document.getElementById('riteOfficiantInput').value.trim(),
+                    campusLocationId: document.getElementById('riteCampusInput').value,
+                    registerBookRef: document.getElementById('riteBookInput').value.trim(),
+                    registerPageRef: document.getElementById('ritePageInput').value.trim(),
+                    witnessNames: witnesses,
+                    version: Number(existing.version || 1) + 1
+                  }
+                : {
+                    certificateNumber: document.getElementById('riteCertificateInput').value.trim(),
+                    riteType: document.getElementById('riteTypeInput').value,
+                    subjectCongregantId: document.getElementById('riteSubjectInput').value,
+                    secondarySubjectId: document.getElementById('riteSecondaryInput').value || null,
+                    performedDate: document.getElementById('riteDateInput').value,
+                    hebrewOrLiturgicalDate: document.getElementById('riteLiturgicalInput').value.trim(),
+                    officiantName: document.getElementById('riteOfficiantInput').value.trim(),
+                    campusLocationId: document.getElementById('riteCampusInput').value,
+                    registerBookRef: document.getElementById('riteBookInput').value.trim(),
+                    registerPageRef: document.getElementById('ritePageInput').value.trim(),
+                    witnessNames: witnesses,
+                    version: Number(existing.version || 1) + 1
+                  };
+
+              state.records = state.records.map(function (r) {
+                return r.id === existing.id ? Object.assign({}, r, patch) : r;
+              });
+
+              const amendText = document.getElementById('riteAmendmentNoteInput').value.trim();
+              if (locked && amendText) {
+                await appendMarginalNote(existing.id, amendText);
+              }
+
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('IndSacramentRecord', existing.id, patch);
+                clearSwrCache('IndSacramentRecord');
+                if (typeof window.rapiderApi.broadcast === 'function') {
+                  window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'IndSacramentRecord', id: existing.id });
+                }
+              }
+              state.selectedId = existing.id;
+              renderRegisterAndStudio();
+              showToast((locked ? 'Amended marginal note for ' : 'Updated ') + existing.certificateNumber);
+            } else {
+              const newId = 'sac-' + Date.now();
+              const payload = {
+                id: newId,
+                certificateNumber: document.getElementById('riteCertificateInput').value.trim(),
+                riteType: document.getElementById('riteTypeInput').value,
+                performedDate: document.getElementById('riteDateInput').value,
+                hebrewOrLiturgicalDate: document.getElementById('riteLiturgicalInput').value.trim(),
+                officiantName: document.getElementById('riteOfficiantInput').value.trim(),
+                witnessNames: witnesses,
+                registerBookRef: document.getElementById('riteBookInput').value.trim(),
+                registerPageRef: document.getElementById('ritePageInput').value.trim(),
+                isOfficialLocked: false,
+                subjectCongregantId: document.getElementById('riteSubjectInput').value,
+                secondarySubjectId: document.getElementById('riteSecondaryInput').value || null,
+                campusLocationId: document.getElementById('riteCampusInput').value,
+                status: 'SCHEDULED_PREP',
+                version: 1,
+                isDeleted: false
+              };
+
+              let saved = payload;
+              if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+                const apiPayload = Object.assign({}, payload);
+                delete apiPayload.id;
+                const created = await window.rapiderApi.create('IndSacramentRecord', apiPayload);
+                if (created && created.id) saved = created;
+                clearSwrCache('IndSacramentRecord');
+                if (typeof window.rapiderApi.broadcast === 'function') {
+                  window.rapiderApi.broadcast('RECORD_CREATED', { entity: 'IndSacramentRecord', id: saved.id });
+                }
+              }
+              state.records.unshift(saved);
+              state.selectedId = saved.id;
+              renderRegisterAndStudio();
+              showToast('Recorded ' + saved.certificateNumber);
+            }
+            riteModal.close();
+          } catch (err) {
+            showToast('Could not save register entry: ' + (err && err.message ? err.message : 'error'));
+          } finally {
+            btn.disabled = false;
+            btn.textContent = orig;
+          }
+        });
+
+        // Remembrance Dialog Events
+        const remModal = document.getElementById('remembranceDialog');
+        document.getElementById('btnCloseRemembrance').addEventListener('click', function () { remModal.close(); });
+        document.getElementById('btnCancelRemembrance').addEventListener('click', function () { remModal.close(); });
+        document.getElementById('remembranceForm').addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          const btn = document.getElementById('btnSendRemembrance');
+          const orig = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Sending...';
+          try {
+            const targetId = state.remembranceTargetId;
+            const msg = document.getElementById('remembranceMessageInput').value.trim();
+            if (window.rapiderApi && typeof window.rapiderApi.startWorkflow === 'function') {
+              try {
+                await window.rapiderApi.startWorkflow('sacramentAndYahrzeitAnniversaryWorkflow', {
+                  sacramentRecordId: targetId,
+                  message: msg
+                });
+              } catch (_) {}
+            }
+            if (targetId) {
+              state.sentRemembrances[targetId] = true;
+              await appendMarginalNote(targetId, 'Family remembrance dispatched: ' + msg);
+            }
+            remModal.close();
+            showToast('Family remembrance dispatched cleanly');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = orig;
+          }
+        });
+
+        // Confirm Dialog Events
+        const confirmDialog = document.getElementById('confirmDialog');
+        document.getElementById('btnCloseConfirmDialog').addEventListener('click', function () { confirmDialog.close(); });
+        document.getElementById('btnCancelConfirm').addEventListener('click', function () { confirmDialog.close(); });
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          const btn = document.getElementById('rapiderConfirmOkBtn');
+          const orig = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Processing...';
+          try {
+            if (typeof state.pendingConfirmFn === 'function') {
+              await state.pendingConfirmFn();
+            }
+            confirmDialog.close();
+          } finally {
+            state.pendingConfirmFn = null;
+            btn.disabled = false;
+            btn.textContent = orig;
+          }
+        });
+
+        // Ask Rapider Dialog Events
+        const aiDialog = document.getElementById('aiCopilotDialog');
+        document.getElementById('btnAskRapider').addEventListener('click', function () {
+          runGroundedAiQuery(document.getElementById('aiPromptInput').value);
+          if (typeof aiDialog.showModal === 'function') aiDialog.showModal();
+        });
+        document.getElementById('btnCloseAiCopilot').addEventListener('click', function () { aiDialog.close(); });
+        document.getElementById('btnCancelAiCopilot').addEventListener('click', function () { aiDialog.close(); });
+        document.querySelectorAll('[data-ai-preset]').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            const p = chip.getAttribute('data-ai-preset') || '';
+            document.getElementById('aiPromptInput').value = p;
+            runGroundedAiQuery(p);
+          });
+        });
+        document.getElementById('aiCopilotForm').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          const promptVal = document.getElementById('aiPromptInput').value;
+          runGroundedAiQuery(promptVal);
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              route: 'sacraments-lifecycle',
+              prompt: promptVal
+            });
+          }
+        });
+
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          window.rapiderApi.on('RECORD_CREATED', loadData);
+          window.rapiderApi.on('RECORD_UPDATED', loadData);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        bindEvents();
+        loadData();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,3507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>People &amp; Households — Grace &amp; Shalom Church Management</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <script src="/assets/js/rapider-components.js" defer></script>
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5844cc;
+      --accent-soft: #f3f0ff;
+      --accent-soft-border: #dfd8fb;
+      --accent-ink: #53389e;
+      --surface-hero: #252840;
+      --hero-border: #323654;
+      --hero-ink: #ffffff;
+      --hero-muted: #c2c7e0;
+      --canvas: #f5f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #fafbfe;
+      --ink: #172137;
+      --ink-secondary: #344054;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --line-strong: #dfe3ed;
+      --ok: #1d7a5f;
+      --ok-bg: #e7f6f0;
+      --warn: #b25e09;
+      --warn-bg: #fef3e2;
+      --danger: #c42b3b;
+      --danger-bg: #fdebec;
+      --info: #1d5fb8;
+      --info-bg: #ebf3fe;
+      --neutral: #4f5b72;
+      --neutral-bg: #eff1f6;
+      --radius-card: 14px;
+      --radius-tag: 5px;
+      --radius-btn: 9px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Shell & Pass-21 Collapsible Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+      transition: grid-template-columns 0.18s ease;
+    }
+
+    .shell.sidebar-collapsed {
+      grid-template-columns: 68px minmax(0, 1fr) !important;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+      width: 224px;
+      transition: width 0.18s ease, padding 0.18s ease, transform 0.2s ease;
+    }
+
+    .sidebar.sidebar-collapsed {
+      width: 68px;
+      padding: 16px 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 4px 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 4px;
+      border-radius: 9px;
+      cursor: pointer;
+      color: var(--ink);
+      text-align: left;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand:hover {
+      background: var(--surface-subtle);
+    }
+
+    .suite-icon-container {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      font-size: 14px;
+    }
+
+    .suite-expand-icon {
+      display: none;
+      font-size: 12px;
+    }
+
+    .sidebar.sidebar-collapsed .brand:hover .suite-icon {
+      display: none;
+    }
+
+    .sidebar.sidebar-collapsed .brand:hover .suite-expand-icon {
+      display: inline-block;
+    }
+
+    .suite-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-collapse-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+    }
+
+    .sidebar-collapse-btn:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+      background: var(--surface-subtle);
+    }
+
+    .sidebar.sidebar-collapsed .suite-title,
+    .sidebar.sidebar-collapsed .sidebar-collapse-btn,
+    .sidebar.sidebar-collapsed .nav-section-title,
+    .sidebar.sidebar-collapsed .sidebar-label,
+    .sidebar.sidebar-collapsed .sidebar-foot-text {
+      display: none !important;
+    }
+
+    .nav-section {
+      margin-bottom: 14px;
+    }
+
+    .nav-section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 4px 10px 6px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: #5b667d;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link i {
+      width: 16px;
+      text-align: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .sidebar.sidebar-collapsed .nav-link {
+      justify-content: center;
+      padding: 9px 6px;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 25;
+    }
+
+    main.ds-main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--canvas);
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 28px 44px;
+      box-sizing: border-box;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 660px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: #c9d0df;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn.sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.icon-only {
+      width: 34px;
+      padding: 0;
+    }
+
+    .btn.sm.icon-only {
+      width: 30px;
+      padding: 0;
+    }
+
+    .btn.quiet {
+      background: transparent;
+      border-color: var(--line);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff !important;
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger-ghost {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--danger);
+    }
+
+    .btn.danger-ghost:hover {
+      background: var(--danger-bg);
+      border-color: #f3c4c9;
+    }
+
+    /* Segmented Controls */
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-btn);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    /* Privacy & GDPR Governance Strip */
+    .governance-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 11px 14px;
+      margin-bottom: 14px;
+    }
+
+    .gov-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gov-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .gov-chip:hover {
+      border-color: var(--line-strong);
+      background: var(--surface);
+    }
+
+    .gov-chip.active {
+      border-color: var(--accent-soft-border);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    .gov-chip.ok i { color: var(--ok); }
+    .gov-chip.info i { color: var(--info); }
+    .gov-chip.warn i { color: var(--warn); }
+
+    .optin-wall-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 11px 16px;
+      border-radius: var(--radius-card);
+      background: var(--ok-bg);
+      border: 1px solid #bce4d4;
+      color: #125440;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .optin-wall-banner.visible {
+      display: flex;
+    }
+
+    /* Compact 3-Stat Coordination Strip */
+    .coord-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .coord-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .coord-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .coord-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .coord-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+
+    .coord-icon.accent { background: var(--accent-soft); color: var(--accent-ink); }
+    .coord-icon.ok { background: var(--ok-bg); color: var(--ok); }
+    .coord-icon.warn { background: var(--warn-bg); color: var(--warn); }
+
+    .coord-num-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .coord-value {
+      font-size: 26px;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      color: var(--ink);
+    }
+
+    .coord-value.accent-tone {
+      color: var(--accent);
+    }
+
+    .coord-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .coord-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .text-link {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .text-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tag-primary { background: var(--accent-soft); color: var(--accent-ink); }
+    .tag-success { background: var(--ok-bg); color: var(--ok); }
+    .tag-warning { background: var(--warn-bg); color: var(--warn); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger); }
+    .tag-info { background: var(--info-bg); color: var(--info); }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+    /* Directory Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .ds-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ds-search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-btn);
+      background: var(--surface-subtle);
+      min-width: 240px;
+      flex: 1 1 260px;
+      max-width: 340px;
+    }
+
+    .ds-search-box i {
+      color: var(--muted);
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+
+    .ds-search-box input {
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 13px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .filter-select {
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-btn);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .result-counter {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Active Filter Tags Bar */
+    .active-filter-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+    }
+
+    .active-filter-bar.visible {
+      display: flex;
+    }
+
+    .active-filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--accent-ink);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 11px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .clear-all-link {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 4px;
+    }
+
+    .clear-all-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive Directory Table */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(680px, 76vh);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface);
+      container-type: inline-size;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    table.dir-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+      --label-2: "Household & Role";
+      --label-3: "Assimilation & Status";
+      --label-4: "Safeguarding & Privacy";
+      --label-5: "Phone / Campus";
+      --label-6: "Actions";
+    }
+
+    table.dir-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 3;
+    }
+
+    table.dir-table thead th {
+      background: var(--surface-subtle);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    table.dir-table tbody td,
+    table.dir-table tbody th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+      font-size: 13px;
+    }
+
+    table.dir-table tbody tr:last-child td,
+    table.dir-table tbody tr:last-child th {
+      border-bottom: 0;
+    }
+
+    table.dir-table tbody tr.member-row:hover td,
+    table.dir-table tbody tr.member-row:hover th {
+      background: var(--surface-subtle);
+    }
+
+    table.dir-table tbody tr.member-row th[scope="row"] {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 2;
+      background: var(--surface);
+      font-weight: 500;
+      text-align: left;
+      min-width: 220px;
+    }
+
+    table.dir-table tbody tr.household-group-row td {
+      background: #f8f9fd;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hh-group-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hh-group-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .hh-code {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .member-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .avatar.minor {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .member-meta {
+      min-width: 0;
+    }
+
+    .primary-id-link {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .primary-id-link:hover {
+      text-decoration: underline;
+    }
+
+    .cell-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cell-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .tag-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: flex-end;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-state h2 {
+      margin: 8px 0 4px;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 13px;
+    }
+
+    @container (width < 760px) {
+      table.dir-table,
+      table.dir-table thead,
+      table.dir-table tbody,
+      table.dir-table tr,
+      table.dir-table th,
+      table.dir-table td {
+        display: block;
+      }
+
+      table.dir-table thead {
+        display: none;
+      }
+
+      table.dir-table tbody tr.member-row {
+        margin: 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+
+      table.dir-table tbody tr.member-row th[scope="row"] {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: var(--surface-subtle);
+        border-bottom: 1px solid var(--line);
+      }
+
+      table.dir-table tbody tr.member-row td {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+      }
+
+      table.dir-table tbody tr.member-row td:nth-child(2)::before { content: var(--label-2) ": "; font-size: 11.5px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+      table.dir-table tbody tr.member-row td:nth-child(3)::before { content: var(--label-3) ": "; font-size: 11.5px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+      table.dir-table tbody tr.member-row td:nth-child(4)::before { content: var(--label-4) ": "; font-size: 11.5px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+      table.dir-table tbody tr.member-row td:nth-child(5)::before { content: var(--label-5) ": "; font-size: 11.5px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+      table.dir-table tbody tr.member-row td:nth-child(6)::before { content: var(--label-6) ": "; font-size: 11.5px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+    }
+
+    /* Native Dialog Modals (Modern Web Guidance) */
+    dialog {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--ink);
+      width: min(680px, calc(100vw - 28px));
+      max-height: calc(100vh - 36px);
+      overflow: hidden;
+    }
+
+    dialog.dialog-sm {
+      width: min(460px, calc(100vw - 28px));
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+      margin: auto;
+    }
+
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(23, 33, 55, 0.48);
+      backdrop-filter: blur(2px);
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dialog-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dialog-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 13px 20px;
+      border-top: 1px solid var(--line);
+      background: var(--surface-subtle);
+      flex-shrink: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .form-field.span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .field-control {
+      width: 100%;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .field-control:focus {
+      outline: 2px solid var(--accent-soft-border);
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .check-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: var(--accent);
+    }
+
+    .minor-safeguard-box {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #f2cf9e;
+      background: var(--warn-bg);
+    }
+
+    .minor-safeguard-box.visible {
+      display: flex;
+    }
+
+    .guardian-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .prompt-chip {
+      border: 1px solid var(--accent-soft-border);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .prompt-chip:hover {
+      background: #e6e0fd;
+    }
+
+    .ai-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ai-input {
+      flex: 1;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .ai-answer {
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      border-radius: 10px;
+      padding: 13px 14px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .ai-answer.blocked {
+      background: var(--danger-bg);
+      border-color: #f4c6cb;
+      color: var(--danger);
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--surface-hero);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(23, 33, 55, 0.22);
+      pointer-events: auto;
+    }
+
+    @media (max-width: 1080px) {
+      .coord-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .shell,
+      .shell.sidebar-collapsed {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        width: 248px;
+      }
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      .shade.mobile-open {
+        display: block;
+      }
+      .mobile-menu {
+        display: inline-flex;
+      }
+      .page {
+        padding: 18px 16px 32px;
+      }
+      .form-grid,
+      .guardian-pick-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell ds-shell layout" id="appShell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" data-action="expand-sidebar" title="Grace &amp; Shalom — Church Management">
+          <span class="suite-icon-container">
+            <i class="fas fa-hands-praying suite-icon" aria-hidden="true"></i>
+            <i class="fas fa-chevron-right suite-expand-icon" aria-hidden="true"></i>
+          </span>
+          <span class="suite-title">Grace &amp; Shalom</span>
+        </button>
+        <button type="button" class="sidebar-collapse-btn" data-action="collapse-sidebar" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Overview</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/dashboard">
+            <i class="fas fa-home" aria-hidden="true"></i>
+            <span class="sidebar-label">Congregation Hub</span>
+          </a>
+          <a class="nav-link active" href="#/congregants" aria-current="page">
+            <i class="fas fa-users" aria-hidden="true"></i>
+            <span class="sidebar-label">People &amp; Households</span>
+          </a>
+          <a class="nav-link" href="#/assimilation-groups">
+            <i class="fas fa-diagram-project" aria-hidden="true"></i>
+            <span class="sidebar-label">Assimilation &amp; Groups</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Ministry &amp; Youth Safety</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/child-checkin">
+            <i class="fas fa-child-reaching" aria-hidden="true"></i>
+            <span class="sidebar-label">Child Check-In &amp; Safety</span>
+          </a>
+          <a class="nav-link" href="#/service-plans">
+            <i class="fas fa-calendar-week" aria-hidden="true"></i>
+            <span class="sidebar-label">Worship &amp; Service Plans</span>
+          </a>
+          <a class="nav-link" href="#/volunteer-rosters">
+            <i class="fas fa-user-shield" aria-hidden="true"></i>
+            <span class="sidebar-label">Volunteer Scheduling</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Care, Rites &amp; Stewardship</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/pastoral-care">
+            <i class="fas fa-lock" aria-hidden="true"></i>
+            <span class="sidebar-label">Confidential Pastoral Care</span>
+          </a>
+          <a class="nav-link" href="#/sacraments-lifecycle">
+            <i class="fas fa-scroll" aria-hidden="true"></i>
+            <span class="sidebar-label">Sacraments &amp; Milestones</span>
+          </a>
+          <a class="nav-link" href="#/giving-batches">
+            <i class="fas fa-hand-holding-dollar" aria-hidden="true"></i>
+            <span class="sidebar-label">Tithes &amp; Offering Batches</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-foot">
+        <i class="fas fa-circle-nodes" aria-hidden="true"></i>
+        <span class="sidebar-foot-text">Interfaith Multi-Campus · IND</span>
+      </div>
+    </aside>
+
+    <div class="shade" id="mobileShade" data-action="close-menu"></div>
+
+    <main class="ds-main" id="main-content" style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box;">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="btn icon-only quiet mobile-menu" data-action="menu" aria-label="Open navigation">
+              <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <div>
+              <span class="eyebrow">Grace &amp; Shalom Interfaith Network · Membership &amp; Safeguarding</span>
+              <h1 class="page-title">People &amp; Households</h1>
+              <p class="subtitle">Family household registry, GDPR Article 9 consent governance, opt-in member directory wall, and youth background clearance tracking.</p>
+            </div>
+          </div>
+
+          <div class="head-actions">
+            <div class="segmented" id="directoryModeSwitch" role="group" aria-label="Directory visibility mode">
+              <button type="button" class="seg-btn active" data-dir-mode="STAFF">
+                <i class="fas fa-id-badge" aria-hidden="true"></i>
+                <span>Staff Directory</span>
+              </button>
+              <button type="button" class="seg-btn" data-dir-mode="OPT_IN_PUBLIC">
+                <i class="fas fa-user-check" aria-hidden="true"></i>
+                <span>Opt-In Public Directory</span>
+              </button>
+            </div>
+            <button type="button" id="btnAskRapider" class="btn">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" id="btnAddMember" class="btn primary" style="color: #ffffff !important;">
+              <i class="fas fa-user-plus" aria-hidden="true"></i>
+              <span>+ Add Member</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Privacy & GDPR Art. 9 Governance Banner -->
+        <section class="governance-banner" aria-label="Directory privacy and safeguarding governance">
+          <div class="gov-chips">
+            <button type="button" class="gov-chip ok" id="chipOptInWall" title="Switch between Staff Directory and Opt-In Public Directory">
+              <i class="fas fa-shield-halved" aria-hidden="true"></i>
+              <span id="chipOptInText">Opt-In Directory Wall · 0 minors exposed</span>
+            </button>
+            <button type="button" class="gov-chip info" id="chipGdprConsent" title="Special-category religious affiliation consent under GDPR Article 9">
+              <i class="fas fa-file-signature" aria-hidden="true"></i>
+              <span id="chipGdprText">GDPR Art. 9 Consented</span>
+            </button>
+            <button type="button" class="gov-chip warn" id="chipClearanceAlerts" title="Filter members needing youth background clearance renewal or review">
+              <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
+              <span id="chipClearanceText">Clearance Action Queue</span>
+            </button>
+          </div>
+
+          <div class="segmented" id="groupingModeSwitch" role="group" aria-label="Directory row grouping">
+            <button type="button" class="seg-btn active" data-group-mode="HOUSEHOLD">
+              <i class="fas fa-house-user" aria-hidden="true"></i>
+              <span>Household Clusters</span>
+            </button>
+            <button type="button" class="seg-btn" data-group-mode="FLAT">
+              <i class="fas fa-list" aria-hidden="true"></i>
+              <span>Flat Ledger</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="optin-wall-banner" id="optInNoticeBanner" role="status">
+          <div>
+            <i class="fas fa-lock" aria-hidden="true"></i>
+            <span id="optInNoticeText">Opt-In Member Directory active — showing only adults with explicit directory opt-in consent. All minors and private profiles are masked.</span>
+          </div>
+          <button type="button" class="btn sm" id="btnExitOptInMode">Return to Staff Directory</button>
+        </div>
+
+        <!-- Compact 3-Stat Coordination Strip -->
+        <section class="coord-strip" aria-label="Membership and safeguarding summary">
+          <article class="coord-card">
+            <div class="coord-head">
+              <span class="coord-label">Households &amp; Profiles</span>
+              <span class="coord-icon accent"><i class="fas fa-people-roof" aria-hidden="true"></i></span>
+            </div>
+            <div class="coord-num-row">
+              <span class="coord-value tabular" id="statTotalProfiles">0</span>
+              <span class="coord-note tabular" id="statHouseholdSpan">across 0 households</span>
+            </div>
+            <div class="coord-foot tabular" id="statStatusBreakdown">Loading membership distribution...</div>
+          </article>
+
+          <article class="coord-card">
+            <div class="coord-head">
+              <span class="coord-label">Opt-In Public Directory</span>
+              <span class="coord-icon ok"><i class="fas fa-address-book" aria-hidden="true"></i></span>
+            </div>
+            <div class="coord-num-row">
+              <span class="coord-value accent-tone tabular" id="statOptInCount">0</span>
+              <span class="coord-note tabular" id="statOptInSub">opted-in adults · 0 minors exposed</span>
+            </div>
+            <div class="coord-foot">
+              <span id="statGdprFoot" class="tabular">GDPR Art. 9 verified</span>
+              <button type="button" class="text-link" id="btnPreviewPublicDir">Preview Public View <i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+          </article>
+
+          <article class="coord-card">
+            <div class="coord-head">
+              <span class="coord-label">Youth Background Clearances</span>
+              <span class="coord-icon warn"><i class="fas fa-user-shield" aria-hidden="true"></i></span>
+            </div>
+            <div class="coord-num-row">
+              <span class="coord-value tabular" id="statClearedCount">0</span>
+              <span class="coord-note tabular" id="statClearanceAlertsSub">cleared adults</span>
+            </div>
+            <div class="coord-foot">
+              <span id="statClearanceDetail" class="tabular">Checking renewal dates...</span>
+              <a class="text-link" href="#/volunteer-rosters">Volunteer Rosters <i class="fas fa-chevron-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+        </section>
+
+        <!-- Household-Clustered Directory Panel -->
+        <section class="panel" aria-label="Congregational people and households ledger">
+          <div class="ds-toolbar">
+            <div class="toolbar-left">
+              <div class="ds-search-box">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input
+                  type="search"
+                  id="searchInput"
+                  placeholder="Search name, MEM code, household, or envelope..."
+                  aria-label="Search congregants and households"
+                />
+              </div>
+
+              <select id="filterCampus" class="filter-select" aria-label="Filter by campus">
+                <option value="ALL">All Campuses</option>
+              </select>
+
+              <select id="filterStage" class="filter-select" aria-label="Filter by assimilation stage">
+                <option value="ALL">All Assimilation Stages</option>
+                <option value="FIRST_VISIT">First Visit</option>
+                <option value="WELCOME_CONNECT">Welcome Connect</option>
+                <option value="FOUNDATIONS_CLASS">Foundations Class</option>
+                <option value="SERVING_ONBOARDED">Serving Onboarded</option>
+                <option value="SMALL_GROUP_JOINED">Small Group Joined</option>
+              </select>
+
+              <select id="filterStatus" class="filter-select" aria-label="Filter by membership status">
+                <option value="ALL">All Statuses</option>
+                <option value="ACTIVE_MEMBER">Active Member</option>
+                <option value="VISITOR">Visitor</option>
+                <option value="YOUTH_MINOR">Youth Minor</option>
+                <option value="INACTIVE">Inactive</option>
+                <option value="TRANSFERRED">Transferred</option>
+              </select>
+
+              <select id="filterBgCheck" class="filter-select" aria-label="Filter by background check status">
+                <option value="ALL">All Clearances</option>
+                <option value="CLEARED">Cleared</option>
+                <option value="EXPIRING_SOON">Expiring (&lt;30d)</option>
+                <option value="EXPIRED">Expired</option>
+                <option value="PENDING">Pending</option>
+                <option value="REJECTED">Rejected</option>
+                <option value="NOT_REQUIRED">Not Required</option>
+                <option value="ALERT_ONLY">Action Needed (Expired / Expiring)</option>
+              </select>
+            </div>
+
+            <div class="toolbar-right">
+              <span class="result-counter tabular" id="directoryResultCount">0 members</span>
+              <button type="button" id="btnNewHousehold" class="btn sm">
+                <i class="fas fa-house-medical" aria-hidden="true"></i>
+                <span>+ New Household</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="active-filter-bar" id="activeFilterTagsBar" aria-live="polite"></div>
+
+          <div tabindex="0" role="region" aria-labelledby="directoryTableCaption" class="table-wrapper">
+            <table class="dir-table">
+              <caption id="directoryTableCaption" class="sr-only">People and Households Directory</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Member</th>
+                  <th scope="col">Household &amp; Role</th>
+                  <th scope="col">Assimilation &amp; Status</th>
+                  <th scope="col">Safeguarding &amp; Privacy</th>
+                  <th scope="col">Phone / Campus</th>
+                  <th scope="col" style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="directoryTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="emptyStateBox">
+            <i class="fas fa-users-slash" style="font-size:24px;color:var(--muted);" aria-hidden="true"></i>
+            <h2 id="emptyStateTitle">No congregants match the active filters</h2>
+            <p id="emptyStateDesc">Adjust your search criteria or clear active filters to return to the full household directory.</p>
+            <button type="button" class="btn primary" id="btnEmptyAction" style="color: #ffffff !important;">Reset Filters</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add / Edit Member Modal -->
+  <dialog id="memberDialog" closedby="closerequest" aria-labelledby="memberDialogTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="memberDialogTitle">
+        <i class="fas fa-user-plus" aria-hidden="true"></i>
+        <span id="memberDialogHeading">Add Congregant Profile</span>
+      </h1>
+      <button type="button" class="btn icon-only quiet sm" id="btnCloseMemberDialog" aria-label="Close member form">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <form id="memberForm" style="display:flex;flex-direction:column;min-height:0;flex:1;">
+      <div class="dialog-body">
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="field-label" for="mFullName">Full Name *</label>
+            <input type="text" id="mFullName" class="field-control" required autofocus placeholder="e.g. Hannah Cohen" />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="mMemberCode">Member Code *</label>
+            <input type="text" id="mMemberCode" class="field-control" required placeholder="MEM-2026-117" />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="mHouseholdId">Household Account *</label>
+            <select id="mHouseholdId" class="field-control" required></select>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="mHouseholdRole">Household Role *</label>
+            <select id="mHouseholdRole" class="field-control" required>
+              <option value="HEAD">Head of Household (HEAD)</option>
+              <option value="SPOUSE">Spouse / Partner (SPOUSE)</option>
+              <option value="ADULT_MEMBER">Adult Member (ADULT_MEMBER)</option>
+              <option value="CHILD_MINOR">Child / Minor (CHILD_MINOR)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="mCampusId">Primary Campus</label>
+            <select id="mCampusId" class="field-control"></select>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="mBirthDate">Birth Date</label>
+            <input type="date" id="mBirthDate" class="field-control" />
+          </div>
+
+          <div class="form-field span-2" id="phoneInputGroup">
+            <label class="field-label" for="memberPhoneInput">Mobile Phone (Guardian SMS / Directory Contact)</label>
+            <rapider-phone-input id="memberPhoneInput" default-country="US"></rapider-phone-input>
+            <input type="tel" id="memberPhoneFallback" class="field-control" style="display:none;margin-top:6px;" placeholder="+16175550100" />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="mEmail">Contact Email</label>
+            <input type="email" id="mEmail" class="field-control" placeholder="name@bostonmail.org" />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="mEnvelopeNumber">Offering Envelope #</label>
+            <input type="text" id="mEnvelopeNumber" class="field-control" placeholder="ENV-1130" />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="mAssimilationStage">Assimilation Stage</label>
+            <select id="mAssimilationStage" class="field-control">
+              <option value="FIRST_VISIT">First Visit</option>
+              <option value="WELCOME_CONNECT">Welcome Connect</option>
+              <option value="FOUNDATIONS_CLASS">Foundations Class</option>
+              <option value="SERVING_ONBOARDED">Serving Onboarded</option>
+              <option value="SMALL_GROUP_JOINED">Small Group Joined</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="mMembershipStatus">Membership Status</label>
+            <select id="mMembershipStatus" class="field-control">
+              <option value="VISITOR">Visitor</option>
+              <option value="ACTIVE_MEMBER">Active Member</option>
+              <option value="YOUTH_MINOR">Youth Minor</option>
+              <option value="INACTIVE">Inactive</option>
+              <option value="TRANSFERRED">Transferred</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="mBgStatus">Youth Background Check</label>
+            <select id="mBgStatus" class="field-control">
+              <option value="NOT_REQUIRED">Not Required</option>
+              <option value="PENDING">Pending Verification</option>
+              <option value="CLEARED">Cleared</option>
+              <option value="EXPIRED">Expired</option>
+              <option value="REJECTED">Rejected</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="mBgExpires">Clearance Expiry Date</label>
+            <input type="date" id="mBgExpires" class="field-control" />
+          </div>
+        </div>
+
+        <div class="minor-safeguard-box" id="minorSafeguardBox">
+          <div style="font-size:12px;font-weight:700;color:var(--warn);">
+            <i class="fas fa-child-reaching" aria-hidden="true"></i>
+            Minor Safeguarding, Allergy &amp; Custody Controls (CHM-007 / CHM-021)
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="mAllergyAlert">Allergy &amp; Medical Alert</label>
+            <input type="text" id="mAllergyAlert" class="field-control" placeholder="e.g. SEVERE PEANUT — EPIPEN IN BACKPACK" />
+          </div>
+          <div class="form-field">
+            <span class="field-label">Authorized Pickup Guardians</span>
+            <div class="guardian-pick-grid" id="mAuthorizedPickups"></div>
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="mCustodyBlocks">Restricted Custody Block Names (comma-separated)</label>
+            <input type="text" id="mCustodyBlocks" class="field-control" placeholder="e.g. Mark Vance" />
+          </div>
+        </div>
+
+        <div class="check-panel">
+          <label class="check-row" for="mDirectoryOptIn">
+            <input type="checkbox" id="mDirectoryOptIn" />
+            <span>
+              <strong>Opt-In Congregational Directory Consent (CHM-005):</strong>
+              Defaults to unchecked. Minors (<code>CHILD_MINOR</code>) are deterministically excluded from public directories.
+            </span>
+          </label>
+          <label class="check-row" for="mGdprConsent">
+            <input type="checkbox" id="mGdprConsent" />
+            <span>
+              <strong>GDPR Article 9 Special-Category Consent (CHM-024):</strong>
+              Explicit consent recorded for storing religious affiliation and household directory data.
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="dialog-foot">
+        <div>
+          <button type="button" class="btn sm danger-ghost" id="btnGdprErasure" style="display:none;">
+            <i class="fas fa-user-secret" aria-hidden="true"></i>
+            <span>GDPR Art. 9 Anonymize</span>
+          </button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="btn" id="btnCancelMember">Cancel</button>
+          <button type="submit" class="btn primary" id="btnSaveMember" style="color: #ffffff !important;">
+            <i class="fas fa-check" aria-hidden="true"></i>
+            <span>Save Member</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- New Household Modal -->
+  <dialog id="householdDialog" class="dialog-sm" closedby="closerequest" aria-labelledby="householdDialogTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="householdDialogTitle">
+        <i class="fas fa-house-user" aria-hidden="true"></i>
+        <span>Create Family Household</span>
+      </h1>
+      <button type="button" class="btn icon-only quiet sm" id="btnCloseHouseholdDialog" aria-label="Close household form">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <form id="householdForm">
+      <div class="dialog-body">
+        <div class="form-field">
+          <label class="field-label" for="hhName">Household Name *</label>
+          <input type="text" id="hhName" class="field-control" required autofocus placeholder="e.g. Patel Household" />
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="hhCode">Household Code *</label>
+          <input type="text" id="hhCode" class="field-control" required placeholder="HH-2026-009" />
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="hhEmail">Primary Household Email</label>
+          <input type="email" id="hhEmail" class="field-control" placeholder="family@bostonmail.org" />
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="householdPhoneInput">Primary Household Phone</label>
+          <rapider-phone-input id="householdPhoneInput" default-country="US"></rapider-phone-input>
+          <input type="tel" id="householdPhoneFallback" class="field-control" style="display:none;margin-top:6px;" placeholder="+16175550190" />
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="hhDescription">Campus &amp; Family Note</label>
+          <input type="text" id="hhDescription" class="field-control" placeholder="Main Campus newcomer household" />
+        </div>
+      </div>
+      <div class="dialog-foot" style="justify-content:flex-end;">
+        <button type="button" class="btn" id="btnCancelHousehold">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSaveHousehold" style="color: #ffffff !important;">
+          <i class="fas fa-plus" aria-hidden="true"></i>
+          <span>Create Household</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Styled Destructive / GDPR Confirmation Modal -->
+  <dialog id="confirmActionDialog" class="dialog-sm" closedby="closerequest" aria-labelledby="confirmDialogTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="confirmDialogTitle">
+        <i class="fas fa-triangle-exclamation" style="color:var(--danger);" aria-hidden="true"></i>
+        <span id="confirmDialogHeading">Confirm Action</span>
+      </h1>
+      <button type="button" class="btn icon-only quiet sm" id="btnCloseConfirmDialog" aria-label="Close confirmation dialog">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p id="confirmDialogMessage" style="margin:0;color:var(--ink-secondary);line-height:1.55;"></p>
+    </div>
+    <div class="dialog-foot" style="justify-content:flex-end;">
+      <button type="button" class="btn" id="btnCancelConfirm" autofocus>Cancel</button>
+      <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Delete</button>
+    </div>
+  </dialog>
+
+  <!-- Grounded Pastoral-Safe Ask Rapider Dialog -->
+  <dialog id="askRapiderDialog" closedby="any" aria-labelledby="askDialogTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="askDialogTitle">
+        <i class="fas fa-wand-magic-sparkles" style="color:var(--accent);" aria-hidden="true"></i>
+        <span>Ask Rapider — Directory &amp; Safeguarding Copilot</span>
+      </h1>
+      <button type="button" class="btn icon-only quiet sm" id="btnCloseAskDialog" aria-label="Close Ask Rapider">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <div class="privacy-pill" style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:7px;background:var(--ok-bg);color:var(--ok);font-size:12px;font-weight:600;width:fit-content;">
+        <i class="fas fa-shield-halved" aria-hidden="true"></i>
+        <span>Pastoral Privacy Wall Active — CLERGY_CONFIDENTIAL &amp; minor custody notes are excluded</span>
+      </div>
+
+      <div class="prompt-chips">
+        <button type="button" class="prompt-chip" data-ai-preset="clearances">
+          Show adults with EXPIRING or EXPIRED clearances who opted into communications
+        </button>
+        <button type="button" class="prompt-chip" data-ai-preset="optin">
+          Summarize Opt-In Directory coverage &amp; GDPR Art. 9 consent status
+        </button>
+        <button type="button" class="prompt-chip" data-ai-preset="newcomers">
+          List newcomers in FIRST_VISIT or FOUNDATIONS_CLASS by campus
+        </button>
+      </div>
+
+      <form class="ai-form" id="askRapiderForm">
+        <input
+          type="text"
+          id="askPromptInput"
+          class="ai-input"
+          autofocus
+          placeholder="Ask about background clearances, opt-in status, or newcomer households..."
+          aria-label="Ask Rapider directory question"
+        />
+        <button type="submit" id="btnSubmitAsk" class="btn primary" style="color: #ffffff !important;">
+          <i class="fas fa-paper-plane" aria-hidden="true"></i>
+          <span>Ask</span>
+        </button>
+      </form>
+
+      <div class="ai-answer" id="askAnswerBox" aria-live="polite">
+        Select a grounded directory prompt above or ask a non-confidential membership question.
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script data-collapsible-sidebar>
+    (function () {
+      const STORAGE_KEY = 'rapider_sidebar_collapsed';
+      const sidebar = document.getElementById('suiteSidebar');
+      const shell = document.getElementById('appShell');
+      const shade = document.getElementById('mobileShade');
+
+      function setCollapsed(collapsed) {
+        if (!sidebar || !shell) return;
+        sidebar.classList.toggle('sidebar-collapsed', Boolean(collapsed));
+        shell.classList.toggle('sidebar-collapsed', Boolean(collapsed));
+        try {
+          localStorage.setItem(STORAGE_KEY, collapsed ? 'true' : 'false');
+        } catch (_) {}
+      }
+
+      function setMobileOpen(open) {
+        if (!sidebar || !shade) return;
+        sidebar.classList.toggle('mobile-open', Boolean(open));
+        shade.classList.toggle('mobile-open', Boolean(open));
+      }
+
+      try {
+        if (localStorage.getItem(STORAGE_KEY) === 'true') {
+          setCollapsed(true);
+        }
+      } catch (_) {}
+
+      window.addEventListener('click', function (ev) {
+        const target = ev.target;
+        if (!target || typeof target.closest !== 'function') return;
+
+        const collapseBtn = target.closest('[data-action="collapse-sidebar"], .sidebar-collapse-btn');
+        if (collapseBtn) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          setCollapsed(true);
+          return;
+        }
+
+        const expandBtn = target.closest('[data-action="expand-sidebar"], .brand');
+        if (expandBtn && sidebar && sidebar.classList.contains('sidebar-collapsed')) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          setCollapsed(false);
+          return;
+        }
+
+        const menuBtn = target.closest('[data-action="menu"], .mobile-menu');
+        if (menuBtn) {
+          ev.preventDefault();
+          setMobileOpen(true);
+          return;
+        }
+
+        const closeMenuBtn = target.closest('[data-action="close-menu"]');
+        if (closeMenuBtn) {
+          ev.preventDefault();
+          setMobileOpen(false);
+        }
+      }, true);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const FILTER_STORAGE_KEY = 'rapider_congregants_filters_v1';
+      const REFERENCE_TODAY = '2026-11-30';
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function showToast(message, type) {
+        const msg = String(message || '').trim();
+        if (!msg) return;
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type || 'info', message: msg });
+          return;
+        }
+        const region = document.getElementById('toastRegion');
+        if (!region) return;
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        region.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3400);
+      }
+      window.showToast = showToast;
+
+      function navigateTo(route, entityId) {
+        const cleanRoute = String(route || 'congregants').replace(/^#?\//, '');
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(entityId ? [cleanRoute, String(entityId)] : [cleanRoute]);
+          return;
+        }
+        window.location.hash = entityId
+          ? '#/' + encodeURIComponent(cleanRoute) + '/' + encodeURIComponent(String(entityId))
+          : '#/' + encodeURIComponent(cleanRoute);
+      }
+
+      function clearSwrCaches() {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+            window.rapiderApi.clearCache('IndCongregantProfile');
+            window.rapiderApi.clearCache('CrmAccount');
+            window.rapiderApi.clearCache('CrmContact');
+          }
+        } catch (_) {}
+        try {
+          const keys = [];
+          for (let i = 0; i < sessionStorage.length; i++) {
+            const k = sessionStorage.key(i);
+            if (k && (k.startsWith('swr_find_') || k.startsWith('swr_count_'))) {
+              keys.push(k);
+            }
+          }
+          keys.forEach(function (k) { sessionStorage.removeItem(k); });
+        } catch (_) {}
+      }
+
+      // Preview fallback dataset aligned 100% with sample-data.json business entities & values (non-zero preview IDs)
+      const PREVIEW_DATA = {
+        locations: [
+          { id: 'prev-loc-main', code: 'CAMP-MAIN-SANC', name: 'Main Campus — Sanctuary', locationType: 'SANCTUARY', status: 'ACTIVE', isDeleted: false },
+          { id: 'prev-loc-north', code: 'CAMP-NORTH-CHAP', name: 'Northside Campus — Chapel', locationType: 'CHAPEL', status: 'ACTIVE', isDeleted: false }
+        ],
+        households: [
+          { id: 'prev-hh-001', accountCode: 'HH-2026-001', name: 'Miller Household', email: 'sarah.miller@bostonmail.org', phone: '+16175550142', accountType: 'HOUSEHOLD', status: 'ACTIVE', description: 'Newcomer family household at Main Campus', isDeleted: false },
+          { id: 'prev-hh-002', accountCode: 'HH-2026-002', name: 'Cho Household', email: 'daniel.cho@bostonmail.org', phone: '+16175550155', accountType: 'HOUSEHOLD', status: 'ACTIVE', description: 'Active serving household at Main Campus', isDeleted: false },
+          { id: 'prev-hh-003', accountCode: 'HH-2026-003', name: 'Green Household', email: 'rachel.green@bostonmail.org', phone: '+16175550161', accountType: 'HOUSEHOLD', status: 'ACTIVE', description: 'Kids Ministry volunteer lead household', isDeleted: false },
+          { id: 'prev-hh-004', accountCode: 'HH-2026-004', name: 'Brooks Household', email: 'nathaniel.brooks@graceshalom.org', phone: '+16175550101', accountType: 'HOUSEHOLD', status: 'ACTIVE', description: 'Senior Pastor family household', isDeleted: false },
+          { id: 'prev-hh-005', accountCode: 'HH-2026-005', name: 'Goldstein Household', email: 'miriam.goldstein@graceshalom.org', phone: '+16175550188', accountType: 'HOUSEHOLD', status: 'ACTIVE', description: 'Rabbi & Northside Shabbat family household', isDeleted: false },
+          { id: 'prev-hh-006', accountCode: 'HH-2026-006', name: 'Al-Hassan Household', email: 'tariq.alhassan@graceshalom.org', phone: '+16175550194', accountType: 'HOUSEHOLD', status: 'ACTIVE', description: 'Imam & Jumuah community leadership household', isDeleted: false },
+          { id: 'prev-hh-007', accountCode: 'HH-2026-007', name: 'Okafor Household', email: 'chidi.okafor@bostonmail.org', phone: '+16175550114', accountType: 'HOUSEHOLD', status: 'ACTIVE', description: 'AV production & hospitality family household', isDeleted: false },
+          { id: 'prev-hh-008', accountCode: 'HH-2026-008', name: 'Morales & Sterling Household', email: 'elena.morales@bostonmail.org', phone: '+16175550120', accountType: 'HOUSEHOLD', status: 'ACTIVE', description: 'Foundations cohort & choir household', isDeleted: false }
+        ],
+        contacts: [
+          { id: 'prev-cnt-101', accountId: 'prev-hh-001', fullName: 'Sarah Miller', email: 'sarah.miller@bostonmail.org', phoneE164: '+16175550142', marketingConsentStatus: 'UNSET', isDeleted: false },
+          { id: 'prev-cnt-102', accountId: 'prev-hh-001', fullName: 'David Miller', email: 'david.miller@bostonmail.org', phoneE164: '+16175550143', marketingConsentStatus: 'UNSET', isDeleted: false },
+          { id: 'prev-cnt-103', accountId: 'prev-hh-001', fullName: 'Leo Miller', email: '', phoneE164: '', marketingConsentStatus: 'OPTED_OUT', isDeleted: false },
+          { id: 'prev-cnt-104', accountId: 'prev-hh-002', fullName: 'Daniel Cho', email: 'daniel.cho@bostonmail.org', phoneE164: '+16175550155', marketingConsentStatus: 'OPTED_IN', isDeleted: false },
+          { id: 'prev-cnt-105', accountId: 'prev-hh-003', fullName: 'Rachel Green', email: 'rachel.green@bostonmail.org', phoneE164: '+16175550161', marketingConsentStatus: 'OPTED_IN', isDeleted: false },
+          { id: 'prev-cnt-106', accountId: 'prev-hh-004', fullName: 'Rev. Nathaniel Brooks', email: 'nathaniel.brooks@graceshalom.org', phoneE164: '+16175550101', marketingConsentStatus: 'OPTED_IN', isDeleted: false },
+          { id: 'prev-cnt-107', accountId: 'prev-hh-005', fullName: 'Rabbi Miriam Goldstein', email: 'miriam.goldstein@graceshalom.org', phoneE164: '+16175550188', marketingConsentStatus: 'OPTED_IN', isDeleted: false },
+          { id: 'prev-cnt-108', accountId: 'prev-hh-005', fullName: 'Maya Goldstein', email: '', phoneE164: '', marketingConsentStatus: 'OPTED_OUT', isDeleted: false },
+          { id: 'prev-cnt-109', accountId: 'prev-hh-006', fullName: 'Imam Tariq Al-Hassan', email: 'tariq.alhassan@graceshalom.org', phoneE164: '+16175550194', marketingConsentStatus: 'OPTED_IN', isDeleted: false },
+          { id: 'prev-cnt-110', accountId: 'prev-hh-006', fullName: 'Zainab Al-Hassan', email: '', phoneE164: '', marketingConsentStatus: 'OPTED_OUT', isDeleted: false },
+          { id: 'prev-cnt-111', accountId: 'prev-hh-007', fullName: 'Chidi Okafor', email: 'chidi.okafor@bostonmail.org', phoneE164: '+16175550114', marketingConsentStatus: 'OPTED_IN', isDeleted: false },
+          { id: 'prev-cnt-112', accountId: 'prev-hh-007', fullName: 'Amara Okafor', email: 'amara.okafor@bostonmail.org', phoneE164: '+16175550115', marketingConsentStatus: 'OPTED_IN', isDeleted: false },
+          { id: 'prev-cnt-113', accountId: 'prev-hh-008', fullName: 'Elena Morales', email: 'elena.morales@bostonmail.org', phoneE164: '+16175550120', marketingConsentStatus: 'OPTED_IN', isDeleted: false },
+          { id: 'prev-cnt-114', accountId: 'prev-hh-008', fullName: 'Marcus Sterling', email: 'marcus.sterling@bostonmail.org', phoneE164: '+16175550121', marketingConsentStatus: 'OPTED_IN', isDeleted: false }
+        ],
+        congregants: [
+          {
+            id: 'prev-mem-101', memberCode: 'MEM-2026-101', fullName: 'Sarah Miller', householdRole: 'HEAD',
+            birthDate: '1989-04-12', mobilePhone: '+16175550142', envelopeNumber: 'ENV-1042',
+            assimilationStage: 'FIRST_VISIT', membershipStatus: 'VISITOR', directoryOptIn: false,
+            gdprArt9ConsentAt: '2026-10-25T10:15:00Z', allergyAndMedicalAlert: '',
+            authorizedPickupContactIds: [], restrictedCustodyBlockNames: [],
+            backgroundCheckStatus: 'NOT_REQUIRED', backgroundCheckExpiresAt: null,
+            crmContactId: 'prev-cnt-101', householdAccountId: 'prev-hh-001', campusLocationId: 'prev-loc-main',
+            version: 1, status: 'VISITOR', isDeleted: false
+          },
+          {
+            id: 'prev-mem-102', memberCode: 'MEM-2026-102', fullName: 'David Miller', householdRole: 'SPOUSE',
+            birthDate: '1988-08-19', mobilePhone: '+16175550143', envelopeNumber: 'ENV-1042',
+            assimilationStage: 'FIRST_VISIT', membershipStatus: 'VISITOR', directoryOptIn: false,
+            gdprArt9ConsentAt: '2026-10-25T10:18:00Z', allergyAndMedicalAlert: '',
+            authorizedPickupContactIds: [], restrictedCustodyBlockNames: [],
+            backgroundCheckStatus: 'NOT_REQUIRED', backgroundCheckExpiresAt: null,
+            crmContactId: 'prev-cnt-102', householdAccountId: 'prev-hh-001', campusLocationId: 'prev-loc-main',
+            version: 1, status: 'VISITOR', isDeleted: false
+          },
+          {
+            id: 'prev-mem-103', memberCode: 'MEM-2026-103', fullName: 'Leo Miller', householdRole: 'CHILD_MINOR',
+            birthDate: '2020-05-14', mobilePhone: '', envelopeNumber: '',
+            assimilationStage: 'FIRST_VISIT', membershipStatus: 'YOUTH_MINOR', directoryOptIn: false,
+            gdprArt9ConsentAt: '2026-10-25T10:18:00Z', allergyAndMedicalAlert: 'SEVERE PEANUT — EPIPEN IN BACKPACK',
+            authorizedPickupContactIds: ['prev-mem-101', 'prev-mem-102'], restrictedCustodyBlockNames: ['Mark Vance'],
+            backgroundCheckStatus: 'NOT_REQUIRED', backgroundCheckExpiresAt: null,
+            crmContactId: 'prev-cnt-103', householdAccountId: 'prev-hh-001', campusLocationId: 'prev-loc-main',
+            version: 2, status: 'YOUTH_MINOR', isDeleted: false
+          },
+          {
+            id: 'prev-mem-104', memberCode: 'MEM-2026-104', fullName: 'Daniel Cho', householdRole: 'HEAD',
+            birthDate: '1985-11-02', mobilePhone: '+16175550155', envelopeNumber: 'ENV-1055',
+            assimilationStage: 'SERVING_ONBOARDED', membershipStatus: 'ACTIVE_MEMBER', directoryOptIn: true,
+            gdprArt9ConsentAt: '2024-03-12T14:00:00Z', allergyAndMedicalAlert: '',
+            authorizedPickupContactIds: [], restrictedCustodyBlockNames: [],
+            backgroundCheckStatus: 'EXPIRED', backgroundCheckExpiresAt: '2026-09-15',
+            crmContactId: 'prev-cnt-104', householdAccountId: 'prev-hh-002', campusLocationId: 'prev-loc-main',
+            version: 3, status: 'ACTIVE_MEMBER', isDeleted: false
+          },
+          {
+            id: 'prev-mem-105', memberCode: 'MEM-2026-105', fullName: 'Rachel Green', householdRole: 'HEAD',
+            birthDate: '1991-02-27', mobilePhone: '+16175550161', envelopeNumber: 'ENV-1061',
+            assimilationStage: 'SMALL_GROUP_JOINED', membershipStatus: 'ACTIVE_MEMBER', directoryOptIn: true,
+            gdprArt9ConsentAt: '2023-06-08T09:30:00Z', allergyAndMedicalAlert: '',
+            authorizedPickupContactIds: [], restrictedCustodyBlockNames: [],
+            backgroundCheckStatus: 'CLEARED', backgroundCheckExpiresAt: '2028-04-30',
+            crmContactId: 'prev-cnt-105', householdAccountId: 'prev-hh-003', campusLocationId: 'prev-loc-main',
+            version: 4, status: 'ACTIVE_MEMBER', isDeleted: false
+          },
+          {
+            id: 'prev-mem-106', memberCode: 'MEM-2026-106', fullName: 'Rev. Nathaniel Brooks', householdRole: 'HEAD',
+            birthDate: '1976-07-04', mobilePhone: '+16175550101', envelopeNumber: 'ENV-1001',
+            assimilationStage: 'SMALL_GROUP_JOINED', membershipStatus: 'ACTIVE_MEMBER', directoryOptIn: true,
+            gdprArt9ConsentAt: '2021-01-10T08:00:00Z', allergyAndMedicalAlert: '',
+            authorizedPickupContactIds: [], restrictedCustodyBlockNames: [],
+            backgroundCheckStatus: 'CLEARED', backgroundCheckExpiresAt: '2028-08-01',
+            crmContactId: 'prev-cnt-106', householdAccountId: 'prev-hh-004', campusLocationId: 'prev-loc-main',
+            version: 5, status: 'ACTIVE_MEMBER', isDeleted: false
+          },
+          {
+            id: 'prev-mem-107', memberCode: 'MEM-2026-107', fullName: 'Rabbi Miriam Goldstein', householdRole: 'HEAD',
+            birthDate: '1980-10-15', mobilePhone: '+16175550188', envelopeNumber: 'ENV-1088',
+            assimilationStage: 'SMALL_GROUP_JOINED', membershipStatus: 'ACTIVE_MEMBER', directoryOptIn: true,
+            gdprArt9ConsentAt: '2022-09-01T11:20:00Z', allergyAndMedicalAlert: '',
+            authorizedPickupContactIds: [], restrictedCustodyBlockNames: [],
+            backgroundCheckStatus: 'CLEARED', backgroundCheckExpiresAt: '2028-06-15',
+            crmContactId: 'prev-cnt-107', householdAccountId: 'prev-hh-005', campusLocationId: 'prev-loc-north',
+            version: 3, status: 'ACTIVE_MEMBER', isDeleted: false
+          },
+          {
+            id: 'prev-mem-108', memberCode: 'MEM-2026-108', fullName: 'Maya Goldstein', householdRole: 'CHILD_MINOR',
+            birthDate: '2019-09-22', mobilePhone: '', envelopeNumber: '',
+            assimilationStage: 'SMALL_GROUP_JOINED', membershipStatus: 'YOUTH_MINOR', directoryOptIn: false,
+            gdprArt9ConsentAt: '2022-09-01T11:22:00Z', allergyAndMedicalAlert: 'TREE NUT & DAIRY ALLERGY — INHALER IN BAG',
+            authorizedPickupContactIds: ['prev-mem-107', 'prev-mem-105'], restrictedCustodyBlockNames: [],
+            backgroundCheckStatus: 'NOT_REQUIRED', backgroundCheckExpiresAt: null,
+            crmContactId: 'prev-cnt-108', householdAccountId: 'prev-hh-005', campusLocationId: 'prev-loc-north',
+            version: 2, status: 'YOUTH_MINOR', isDeleted: false
+          },
+          {
+            id: 'prev-mem-109', memberCode: 'MEM-2026-109', fullName: 'Imam Tariq Al-Hassan', householdRole: 'HEAD',
+            birthDate: '1979-03-30', mobilePhone: '+16175550194', envelopeNumber: 'ENV-1094',
+            assimilationStage: 'SMALL_GROUP_JOINED', membershipStatus: 'ACTIVE_MEMBER', directoryOptIn: true,
+            gdprArt9ConsentAt: '2023-02-14T13:10:00Z', allergyAndMedicalAlert: '',
+            authorizedPickupContactIds: [], restrictedCustodyBlockNames: [],
+            backgroundCheckStatus: 'CLEARED', backgroundCheckExpiresAt: '2028-02-28',
+            crmContactId: 'prev-cnt-109', householdAccountId: 'prev-hh-006', campusLocationId: 'prev-loc-main',
+            version: 3, status: 'ACTIVE_MEMBER', isDeleted: false
+          },
+          {
+            id: 'prev-mem-110', memberCode: 'MEM-2026-110', fullName: 'Zainab Al-Hassan', householdRole: 'CHILD_MINOR',
+            birthDate: '2021-03-11', mobilePhone: '', envelopeNumber: '',
+            assimilationStage: 'SMALL_GROUP_JOINED', membershipStatus: 'YOUTH_MINOR', directoryOptIn: false,
+            gdprArt9ConsentAt: '2023-02-14T13:15:00Z', allergyAndMedicalAlert: '',
+            authorizedPickupContactIds: ['prev-mem-109'], restrictedCustodyBlockNames: [],
+            backgroundCheckStatus: 'NOT_REQUIRED', backgroundCheckExpiresAt: null,
+            crmContactId: 'prev-cnt-110', householdAccountId: 'prev-hh-006', campusLocationId: 'prev-loc-main',
+            version: 1, status: 'YOUTH_MINOR', isDeleted: false
+          },
+          {
+            id: 'prev-mem-111', memberCode: 'MEM-2026-111', fullName: 'Chidi Okafor', householdRole: 'HEAD',
+            birthDate: '1990-12-09', mobilePhone: '+16175550114', envelopeNumber: 'ENV-1114',
+            assimilationStage: 'WELCOME_CONNECT', membershipStatus: 'ACTIVE_MEMBER', directoryOptIn: true,
+            gdprArt9ConsentAt: '2024-08-19T16:45:00Z', allergyAndMedicalAlert: '',
+            authorizedPickupContactIds: [], restrictedCustodyBlockNames: [],
+            backgroundCheckStatus: 'PENDING', backgroundCheckExpiresAt: null,
+            crmContactId: 'prev-cnt-111', householdAccountId: 'prev-hh-007', campusLocationId: 'prev-loc-main',
+            version: 2, status: 'ACTIVE_MEMBER', isDeleted: false
+          },
+          {
+            id: 'prev-mem-112', memberCode: 'MEM-2026-112', fullName: 'Amara Okafor', householdRole: 'SPOUSE',
+            birthDate: '1992-06-18', mobilePhone: '+16175550115', envelopeNumber: 'ENV-1114',
+            assimilationStage: 'FOUNDATIONS_CLASS', membershipStatus: 'ACTIVE_MEMBER', directoryOptIn: true,
+            gdprArt9ConsentAt: '2024-08-19T16:48:00Z', allergyAndMedicalAlert: '',
+            authorizedPickupContactIds: [], restrictedCustodyBlockNames: [],
+            backgroundCheckStatus: 'CLEARED', backgroundCheckExpiresAt: '2026-12-18',
+            crmContactId: 'prev-cnt-112', householdAccountId: 'prev-hh-007', campusLocationId: 'prev-loc-main',
+            version: 2, status: 'ACTIVE_MEMBER', isDeleted: false
+          },
+          {
+            id: 'prev-mem-113', memberCode: 'MEM-2026-113', fullName: 'Elena Morales', householdRole: 'ADULT_MEMBER',
+            birthDate: '1994-01-23', mobilePhone: '+16175550120', envelopeNumber: '',
+            assimilationStage: 'FOUNDATIONS_CLASS', membershipStatus: 'VISITOR', directoryOptIn: true,
+            gdprArt9ConsentAt: '2026-09-14T12:00:00Z', allergyAndMedicalAlert: '',
+            authorizedPickupContactIds: [], restrictedCustodyBlockNames: [],
+            backgroundCheckStatus: 'NOT_REQUIRED', backgroundCheckExpiresAt: null,
+            crmContactId: 'prev-cnt-113', householdAccountId: 'prev-hh-008', campusLocationId: 'prev-loc-main',
+            version: 2, status: 'VISITOR', isDeleted: false
+          },
+          {
+            id: 'prev-mem-114', memberCode: 'MEM-2026-114', fullName: 'Marcus Sterling', householdRole: 'HEAD',
+            birthDate: '1986-05-08', mobilePhone: '+16175550121', envelopeNumber: 'ENV-1120',
+            assimilationStage: 'SERVING_ONBOARDED', membershipStatus: 'ACTIVE_MEMBER', directoryOptIn: true,
+            gdprArt9ConsentAt: '2025-11-03T10:05:00Z', allergyAndMedicalAlert: '',
+            authorizedPickupContactIds: [], restrictedCustodyBlockNames: [],
+            backgroundCheckStatus: 'CLEARED', backgroundCheckExpiresAt: '2027-11-30',
+            crmContactId: 'prev-cnt-114', householdAccountId: 'prev-hh-008', campusLocationId: 'prev-loc-main',
+            version: 3, status: 'ACTIVE_MEMBER', isDeleted: false
+          },
+          {
+            id: 'prev-mem-115', memberCode: 'MEM-2026-115', fullName: 'Grace Kim', householdRole: 'ADULT_MEMBER',
+            birthDate: '1972-11-29', mobilePhone: '+16175550177', envelopeNumber: 'ENV-1077',
+            assimilationStage: 'WELCOME_CONNECT', membershipStatus: 'INACTIVE', directoryOptIn: false,
+            gdprArt9ConsentAt: '2022-04-10T09:00:00Z', allergyAndMedicalAlert: '',
+            authorizedPickupContactIds: [], restrictedCustodyBlockNames: [],
+            backgroundCheckStatus: 'NOT_REQUIRED', backgroundCheckExpiresAt: null,
+            crmContactId: 'prev-cnt-104', householdAccountId: 'prev-hh-002', campusLocationId: 'prev-loc-north',
+            version: 1, status: 'INACTIVE', isDeleted: false
+          },
+          {
+            id: 'prev-mem-116', memberCode: 'MEM-2026-116', fullName: 'Samuel Reyes', householdRole: 'ADULT_MEMBER',
+            birthDate: '1983-09-07', mobilePhone: '+16175550182', envelopeNumber: 'ENV-1082',
+            assimilationStage: 'SERVING_ONBOARDED', membershipStatus: 'TRANSFERRED', directoryOptIn: false,
+            gdprArt9ConsentAt: '2023-05-20T15:30:00Z', allergyAndMedicalAlert: '',
+            authorizedPickupContactIds: [], restrictedCustodyBlockNames: [],
+            backgroundCheckStatus: 'REJECTED', backgroundCheckExpiresAt: null,
+            crmContactId: 'prev-cnt-111', householdAccountId: 'prev-hh-007', campusLocationId: 'prev-loc-north',
+            version: 2, status: 'TRANSFERRED', isDeleted: false
+          }
+        ]
+      };
+
+      const state = {
+        congregants: [],
+        households: [],
+        contacts: [],
+        locations: [],
+        directoryMode: 'STAFF',
+        groupingMode: 'HOUSEHOLD',
+        search: '',
+        campusFilter: 'ALL',
+        stageFilter: 'ALL',
+        statusFilter: 'ALL',
+        bgFilter: 'ALL',
+        editingMemberId: null,
+        pendingConfirmFn: null
+      };
+
+      function loadPersistedFilters() {
+        try {
+          const raw = sessionStorage.getItem(FILTER_STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.search === 'string') state.search = saved.search;
+            if (typeof saved.campusFilter === 'string') state.campusFilter = saved.campusFilter;
+            if (typeof saved.stageFilter === 'string') state.stageFilter = saved.stageFilter;
+            if (typeof saved.statusFilter === 'string') state.statusFilter = saved.statusFilter;
+            if (typeof saved.bgFilter === 'string') state.bgFilter = saved.bgFilter;
+            if (saved.directoryMode === 'OPT_IN_PUBLIC' || saved.directoryMode === 'STAFF') {
+              state.directoryMode = saved.directoryMode;
+            }
+            if (saved.groupingMode === 'HOUSEHOLD' || saved.groupingMode === 'FLAT') {
+              state.groupingMode = saved.groupingMode;
+            }
+          }
+        } catch (_) {}
+      }
+
+      function persistFilters() {
+        try {
+          sessionStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify({
+            search: state.search,
+            campusFilter: state.campusFilter,
+            stageFilter: state.stageFilter,
+            statusFilter: state.statusFilter,
+            bgFilter: state.bgFilter,
+            directoryMode: state.directoryMode,
+            groupingMode: state.groupingMode
+          }));
+        } catch (_) {}
+      }
+
+      function syncFilterControlsFromState() {
+        const s = document.getElementById('searchInput');
+        const c = document.getElementById('filterCampus');
+        const st = document.getElementById('filterStage');
+        const ms = document.getElementById('filterStatus');
+        const bg = document.getElementById('filterBgCheck');
+        if (s) s.value = state.search;
+        if (c) c.value = state.campusFilter;
+        if (st) st.value = state.stageFilter;
+        if (ms) ms.value = state.statusFilter;
+        if (bg) bg.value = state.bgFilter;
+
+        document.querySelectorAll('#directoryModeSwitch [data-dir-mode]').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.dirMode === state.directoryMode);
+        });
+        document.querySelectorAll('#groupingModeSwitch [data-group-mode]').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.groupMode === state.groupingMode);
+        });
+      }
+
+      function isExpiringSoon(member) {
+        if (!member || member.backgroundCheckStatus !== 'CLEARED' || !member.backgroundCheckExpiresAt) return false;
+        const todayMs = Date.parse(REFERENCE_TODAY);
+        const expMs = Date.parse(String(member.backgroundCheckExpiresAt).slice(0, 10));
+        if (!Number.isFinite(expMs)) return false;
+        const diffDays = (expMs - todayMs) / (1000 * 60 * 60 * 24);
+        return diffDays >= 0 && diffDays <= 30;
+      }
+
+      function isExpiredClearance(member) {
+        if (!member) return false;
+        if (member.backgroundCheckStatus === 'EXPIRED') return true;
+        if (member.backgroundCheckStatus === 'CLEARED' && member.backgroundCheckExpiresAt) {
+          return Date.parse(String(member.backgroundCheckExpiresAt).slice(0, 10)) < Date.parse(REFERENCE_TODAY);
+        }
+        return false;
+      }
+
+      function formatShortDate(dateStr) {
+        if (!dateStr) return '';
+        const d = new Date(dateStr);
+        if (Number.isNaN(d.getTime())) return String(dateStr);
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+      }
+
+      function formatPhoneDisplay(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return '—';
+        const m = s.match(/^\+1(\d{3})(\d{3})(\d{4})$/);
+        if (m) return '+1 (' + m[1] + ') ' + m[2] + '-' + m[3];
+        return s;
+      }
+
+      function getInitials(name) {
+        const parts = String(name || 'M').replace(/^(Rev\.|Rabbi|Imam)\s+/i, '').trim().split(/\s+/);
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      function buildLookupMaps() {
+        const hhMap = new Map();
+        state.households.forEach(function (h) {
+          if (h && h.id) hhMap.set(h.id, h);
+        });
+        const contactMap = new Map();
+        state.contacts.forEach(function (c) {
+          if (c && c.id) contactMap.set(c.id, c);
+        });
+        const locMap = new Map();
+        state.locations.forEach(function (l) {
+          if (l && l.id) locMap.set(l.id, l);
+        });
+        const memberMap = new Map();
+        state.congregants.forEach(function (m) {
+          if (m && m.id) memberMap.set(m.id, m);
+        });
+        return { hhMap, contactMap, locMap, memberMap };
+      }
+
+      function populateDynamicSelects(maps) {
+        const campusSelect = document.getElementById('filterCampus');
+        const mCampusSelect = document.getElementById('mCampusId');
+        const mHouseholdSelect = document.getElementById('mHouseholdId');
+
+        const campusLocs = state.locations.filter(function (l) {
+          return l && l.isDeleted !== true && (l.locationType === 'SANCTUARY' || l.locationType === 'CHAPEL' || /campus/i.test(l.name || ''));
+        });
+        const locsToShow = campusLocs.length > 0 ? campusLocs : state.locations.filter(function (l) { return l && l.isDeleted !== true; });
+
+        if (campusSelect) {
+          const prev = state.campusFilter;
+          campusSelect.innerHTML = '<option value="ALL">All Campuses</option>' +
+            locsToShow.map(function (l) {
+              return '<option value="' + esc(l.id) + '">' + esc(l.name) + '</option>';
+            }).join('');
+          campusSelect.value = locsToShow.some(function (l) { return l.id === prev; }) ? prev : 'ALL';
+          state.campusFilter = campusSelect.value;
+        }
+
+        if (mCampusSelect) {
+          mCampusSelect.innerHTML = locsToShow.map(function (l) {
+            return '<option value="' + esc(l.id) + '">' + esc(l.name) + '</option>';
+          }).join('');
+        }
+
+        if (mHouseholdSelect) {
+          const hhList = state.households.filter(function (h) {
+            return h && h.isDeleted !== true && (!h.accountType || h.accountType === 'HOUSEHOLD');
+          });
+          mHouseholdSelect.innerHTML = hhList.map(function (h) {
+            return '<option value="' + esc(h.id) + '">' + esc(h.name) + ' (' + esc(h.accountCode || 'HH') + ')</option>';
+          }).join('');
+        }
+      }
+
+      function getFilteredMembers(maps) {
+        const term = state.search.trim().toLowerCase();
+        return state.congregants.filter(function (m) {
+          if (!m || m.isDeleted === true) return false;
+
+          // CHM-005: Opt-In Public Directory strictly excludes minors & directoryOptIn=false
+          if (state.directoryMode === 'OPT_IN_PUBLIC') {
+            if (m.householdRole === 'CHILD_MINOR' || m.directoryOptIn !== true) return false;
+          }
+
+          if (state.campusFilter !== 'ALL' && m.campusLocationId !== state.campusFilter) return false;
+          if (state.stageFilter !== 'ALL' && m.assimilationStage !== state.stageFilter) return false;
+          if (state.statusFilter !== 'ALL' && m.membershipStatus !== state.statusFilter) return false;
+
+          if (state.bgFilter !== 'ALL') {
+            if (state.bgFilter === 'EXPIRING_SOON') {
+              if (!isExpiringSoon(m)) return false;
+            } else if (state.bgFilter === 'EXPIRED') {
+              if (!isExpiredClearance(m)) return false;
+            } else if (state.bgFilter === 'ALERT_ONLY') {
+              if (!isExpiredClearance(m) && !isExpiringSoon(m)) return false;
+            } else if (m.backgroundCheckStatus !== state.bgFilter) {
+              return false;
+            }
+          }
+
+          if (term) {
+            const hh = maps.hhMap.get(m.householdAccountId);
+            const contact = maps.contactMap.get(m.crmContactId);
+            const hay = [
+              m.fullName,
+              m.memberCode,
+              m.envelopeNumber,
+              m.householdRole,
+              hh ? hh.name : '',
+              hh ? hh.accountCode : '',
+              contact ? contact.email : ''
+            ].join(' ').toLowerCase();
+            if (!hay.includes(term)) return false;
+          }
+
+          return true;
+        });
+      }
+
+      function renderSummaryMetrics(maps) {
+        const activeList = state.congregants.filter(function (m) { return m && m.isDeleted !== true; });
+        const householdIds = new Set(activeList.map(function (m) { return m.householdAccountId; }).filter(Boolean));
+        const activeMembers = activeList.filter(function (m) { return m.membershipStatus === 'ACTIVE_MEMBER'; }).length;
+        const visitors = activeList.filter(function (m) { return m.membershipStatus === 'VISITOR'; }).length;
+        const minors = activeList.filter(function (m) { return m.householdRole === 'CHILD_MINOR' || m.membershipStatus === 'YOUTH_MINOR'; }).length;
+        const other = activeList.length - activeMembers - visitors - minors;
+
+        const adults = activeList.filter(function (m) { return m.householdRole !== 'CHILD_MINOR'; });
+        const optInAdults = adults.filter(function (m) { return m.directoryOptIn === true; }).length;
+        const gdprCount = activeList.filter(function (m) { return Boolean(m.gdprArt9ConsentAt); }).length;
+
+        const clearedList = activeList.filter(function (m) { return m.backgroundCheckStatus === 'CLEARED' && !isExpiredClearance(m); });
+        const expiringCount = activeList.filter(isExpiringSoon).length;
+        const expiredCount = activeList.filter(isExpiredClearance).length;
+        const pendingCount = activeList.filter(function (m) { return m.backgroundCheckStatus === 'PENDING'; }).length;
+
+        document.getElementById('statTotalProfiles').textContent = String(activeList.length);
+        document.getElementById('statHouseholdSpan').textContent = 'across ' + householdIds.size + ' households';
+        document.getElementById('statStatusBreakdown').textContent =
+          activeMembers + ' Active · ' + visitors + ' Visitors · ' + minors + ' Minors' + (other > 0 ? ' · ' + other + ' Inactive/Transf.' : '');
+
+        document.getElementById('statOptInCount').textContent = String(optInAdults);
+        document.getElementById('statOptInSub').textContent = 'of ' + adults.length + ' adults · 0 minors exposed';
+        document.getElementById('statGdprFoot').textContent = gdprCount + ' / ' + activeList.length + ' GDPR Art. 9 consented';
+
+        document.getElementById('statClearedCount').textContent = String(clearedList.length);
+        document.getElementById('statClearanceAlertsSub').textContent =
+          'valid · ' + expiringCount + ' expiring <30d';
+        document.getElementById('statClearanceDetail').textContent =
+          expiredCount + ' expired · ' + pendingCount + ' pending';
+
+        document.getElementById('chipOptInText').textContent =
+          'Opt-In Directory Wall (' + optInAdults + ' adults · 0 minors exposed)';
+        document.getElementById('chipGdprText').textContent =
+          'GDPR Art. 9 Consent (' + gdprCount + '/' + activeList.length + ')';
+        const alertTotal = expiredCount + expiringCount;
+        document.getElementById('chipClearanceText').textContent =
+          'Clearance Queue (' + alertTotal + ' alert' + (alertTotal === 1 ? '' : 's') + ')';
+
+        document.getElementById('chipOptInWall').classList.toggle('active', state.directoryMode === 'OPT_IN_PUBLIC');
+        document.getElementById('chipClearanceAlerts').classList.toggle('active', state.bgFilter === 'ALERT_ONLY');
+
+        const optInBanner = document.getElementById('optInNoticeBanner');
+        const hiddenCount = activeList.length - optInAdults;
+        if (optInBanner) {
+          optInBanner.classList.toggle('visible', state.directoryMode === 'OPT_IN_PUBLIC');
+          document.getElementById('optInNoticeText').textContent =
+            'Opt-In Public Directory Active (CHM-005) — Displaying ' + optInAdults +
+            ' opted-in adults only. ' + hiddenCount + ' profiles (' + minors + ' minors & non-opted-in adults) are strictly masked.';
+        }
+      }
+
+      function renderActiveFilterTagsBar(maps) {
+        const bar = document.getElementById('activeFilterTagsBar');
+        if (!bar) return;
+
+        const chips = [];
+        if (state.directoryMode === 'OPT_IN_PUBLIC') {
+          chips.push({ key: 'dirMode', label: 'Directory Mode', value: 'Opt-In Public Only' });
+        }
+        if (state.search.trim()) {
+          chips.push({ key: 'search', label: 'Search', value: state.search.trim() });
+        }
+        if (state.campusFilter !== 'ALL') {
+          const loc = maps.locMap.get(state.campusFilter);
+          chips.push({ key: 'campus', label: 'Campus', value: loc ? loc.name : state.campusFilter });
+        }
+        if (state.stageFilter !== 'ALL') {
+          chips.push({ key: 'stage', label: 'Assimilation Stage', value: state.stageFilter });
+        }
+        if (state.statusFilter !== 'ALL') {
+          chips.push({ key: 'status', label: 'Membership', value: state.statusFilter });
+        }
+        if (state.bgFilter !== 'ALL') {
+          chips.push({ key: 'bg', label: 'Clearance', value: state.bgFilter });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        bar.innerHTML =
+          '<span class="active-filter-label">Active:</span>' +
+          chips.map(function (c) {
+            return '<span class="filter-chip">' +
+              '<span>' + esc(c.label) + ': "' + esc(c.value) + '"</span>' +
+              '<button type="button" data-remove-filter="' + esc(c.key) + '" aria-label="Remove ' + esc(c.label) + ' filter">' +
+              '<i class="fas fa-times" aria-hidden="true"></i>' +
+              '</button>' +
+              '</span>';
+          }).join('') +
+          '<button type="button" class="clear-all-link" id="btnClearAllFilters">' +
+          '<i class="fas fa-times-circle" aria-hidden="true"></i>' +
+          '<span>Clear all</span>' +
+          '</button>';
+      }
+
+      function renderStageTag(stage) {
+        const map = {
+          FIRST_VISIT: { cls: 'tag-info', label: 'First Visit' },
+          WELCOME_CONNECT: { cls: 'tag-primary', label: 'Welcome Connect' },
+          FOUNDATIONS_CLASS: { cls: 'tag-warning', label: 'Foundations Class' },
+          SERVING_ONBOARDED: { cls: 'tag-success', label: 'Serving Onboarded' },
+          SMALL_GROUP_JOINED: { cls: 'tag-success', label: 'Small Group Joined' }
+        };
+        const cfg = map[stage] || { cls: 'tag-neutral', label: stage || 'Unknown' };
+        return '<span class="tag ' + cfg.cls + '">' + esc(cfg.label) + '</span>';
+      }
+
+      function renderStatusTag(status) {
+        const map = {
+          ACTIVE_MEMBER: { cls: 'tag-success', label: 'Active Member' },
+          VISITOR: { cls: 'tag-info', label: 'Visitor' },
+          YOUTH_MINOR: { cls: 'tag-warning', label: 'Youth Minor' },
+          INACTIVE: { cls: 'tag-neutral', label: 'Inactive' },
+          TRANSFERRED: { cls: 'tag-neutral', label: 'Transferred' }
+        };
+        const cfg = map[status] || { cls: 'tag-neutral', label: status || 'Unknown' };
+        return '<span class="tag ' + cfg.cls + '">' + esc(cfg.label) + '</span>';
+      }
+
+      function renderSafeguardingCell(m) {
+        let clearanceTag = '<span class="tag tag-neutral">Not Required</span>';
+        if (isExpiredClearance(m)) {
+          clearanceTag = '<span class="tag tag-danger"><i class="fas fa-ban" aria-hidden="true"></i> Expired ' + esc(formatShortDate(m.backgroundCheckExpiresAt)) + '</span>';
+        } else if (isExpiringSoon(m)) {
+          clearanceTag = '<span class="tag tag-warning"><i class="fas fa-clock" aria-hidden="true"></i> Expiring ' + esc(formatShortDate(m.backgroundCheckExpiresAt)) + '</span>';
+        } else if (m.backgroundCheckStatus === 'CLEARED') {
+          clearanceTag = '<span class="tag tag-success"><i class="fas fa-shield-check" aria-hidden="true"></i> Cleared</span>';
+        } else if (m.backgroundCheckStatus === 'PENDING') {
+          clearanceTag = '<span class="tag tag-info"><i class="fas fa-hourglass-half" aria-hidden="true"></i> Pending</span>';
+        } else if (m.backgroundCheckStatus === 'REJECTED') {
+          clearanceTag = '<span class="tag tag-danger"><i class="fas fa-times-circle" aria-hidden="true"></i> Rejected</span>';
+        }
+
+        let privacyTag = '';
+        if (m.householdRole === 'CHILD_MINOR') {
+          privacyTag = '<span class="tag tag-neutral"><i class="fas fa-child" aria-hidden="true"></i> Minor Shielded</span>';
+        } else if (m.directoryOptIn) {
+          privacyTag = '<span class="tag tag-primary"><i class="fas fa-eye" aria-hidden="true"></i> Directory Opt-In</span>';
+        } else {
+          privacyTag = '<span class="tag tag-neutral"><i class="fas fa-eye-slash" aria-hidden="true"></i> Private</span>';
+        }
+
+        const gdprText = m.gdprArt9ConsentAt
+          ? 'GDPR Art. 9 Consented (' + formatShortDate(m.gdprArt9ConsentAt) + ')'
+          : 'GDPR Art. 9 Consent Missing';
+
+        return '<div class="cell-stack">' +
+          '<div class="tag-row">' + clearanceTag + privacyTag + '</div>' +
+          '<span class="cell-sub"><i class="fas fa-file-shield" aria-hidden="true"></i> ' + esc(gdprText) + '</span>' +
+          '</div>';
+      }
+
+      function renderMemberRowHtml(m, maps) {
+        const hh = maps.hhMap.get(m.householdAccountId);
+        const contact = maps.contactMap.get(m.crmContactId);
+        const loc = maps.locMap.get(m.campusLocationId);
+        const isMinor = m.householdRole === 'CHILD_MINOR';
+
+        const subParts = [esc(m.memberCode || 'MEM')];
+        if (m.envelopeNumber) subParts.push(esc(m.envelopeNumber));
+        if (isMinor && state.directoryMode === 'STAFF') {
+          if (m.allergyAndMedicalAlert) {
+            subParts.push('<span style="color:var(--danger);font-weight:600;"><i class="fas fa-notes-medical" aria-hidden="true"></i> Allergy Alert</span>');
+          }
+          if (Array.isArray(m.restrictedCustodyBlockNames) && m.restrictedCustodyBlockNames.length > 0) {
+            subParts.push('<span style="color:var(--danger);font-weight:600;"><i class="fas fa-user-lock" aria-hidden="true"></i> Custody Watch</span>');
+          }
+        }
+
+        const phoneDisplay = isMinor
+          ? '<span style="color:var(--warn);font-weight:600;"><i class="fas fa-shield-heart" aria-hidden="true"></i> Protected Minor · Guardian Only</span>'
+          : '<span class="tabular">' + esc(formatPhoneDisplay(m.mobilePhone)) + '</span>';
+
+        const emailDisplay = (!isMinor && contact && contact.email)
+          ? '<span class="cell-sub">' + esc(contact.email) + '</span>'
+          : '';
+
+        const roleLabelMap = {
+          HEAD: 'Head',
+          SPOUSE: 'Spouse',
+          ADULT_MEMBER: 'Adult',
+          CHILD_MINOR: 'Child Minor'
+        };
+
+        return '<tr class="member-row" data-member-id="' + esc(m.id) + '">' +
+          '<th scope="row">' +
+            '<div class="member-cell">' +
+              '<span class="avatar ' + (isMinor ? 'minor' : '') + '">' + esc(getInitials(m.fullName)) + '</span>' +
+              '<div class="member-meta">' +
+                '<button type="button" class="primary-id-link" data-nav-member-id="' + esc(m.id) + '" data-record-code="' + esc(m.memberCode || '') + '">' +
+                  esc(m.fullName) +
+                '</button>' +
+                '<div class="cell-sub">' + subParts.join(' · ') + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</th>' +
+          '<td>' +
+            '<div class="cell-stack">' +
+              '<span style="font-weight:600;color:var(--ink);">' + esc(hh ? hh.name : 'Unassigned Household') + '</span>' +
+              '<div class="tag-row">' +
+                '<span class="tag tag-neutral">' + esc(roleLabelMap[m.householdRole] || m.householdRole) + '</span>' +
+                (hh && hh.accountCode ? '<span class="cell-sub">' + esc(hh.accountCode) + '</span>' : '') +
+              '</div>' +
+            '</div>' +
+          '</td>' +
+          '<td>' +
+            '<div class="tag-row">' + renderStageTag(m.assimilationStage) + renderStatusTag(m.membershipStatus) + '</div>' +
+          '</td>' +
+          '<td>' + renderSafeguardingCell(m) + '</td>' +
+          '<td>' +
+            '<div class="cell-stack">' +
+              '<span>' + phoneDisplay + '</span>' +
+              emailDisplay +
+              '<span class="cell-sub"><i class="fas fa-location-dot" aria-hidden="true"></i> ' + esc(loc ? loc.name : 'Main Campus') + '</span>' +
+            '</div>' +
+          '</td>' +
+          '<td>' +
+            '<div class="row-actions">' +
+              '<button type="button" class="btn sm" data-edit-member-id="' + esc(m.id) + '">' +
+                '<i class="fas fa-edit" aria-hidden="true"></i>' +
+                '<span>Edit</span>' +
+              '</button>' +
+              '<button type="button" class="btn sm icon-only danger-ghost" data-delete-member-id="' + esc(m.id) + '" title="Delete" aria-label="Delete ' + esc(m.fullName) + '">' +
+                '<i class="fas fa-trash-alt" aria-hidden="true"></i>' +
+              '</button>' +
+            '</div>' +
+          '</td>' +
+        '</tr>';
+      }
+
+      function renderDirectoryTable(maps) {
+        const tbody = document.getElementById('directoryTableBody');
+        const emptyBox = document.getElementById('emptyStateBox');
+        const counter = document.getElementById('directoryResultCount');
+        const tableWrap = document.querySelector('.table-wrapper');
+        if (!tbody || !emptyBox) return;
+
+        const filtered = getFilteredMembers(maps);
+        const totalActive = state.congregants.filter(function (m) { return m && m.isDeleted !== true; }).length;
+        if (counter) {
+          counter.textContent = filtered.length + ' of ' + totalActive + ' members';
+        }
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          if (tableWrap) tableWrap.style.display = 'none';
+          emptyBox.classList.add('visible');
+          const titleEl = document.getElementById('emptyStateTitle');
+          const descEl = document.getElementById('emptyStateDesc');
+          const btnEl = document.getElementById('btnEmptyAction');
+          if (totalActive === 0) {
+            titleEl.textContent = 'No congregants in directory yet';
+            descEl.textContent = 'Create your first family household and member profile to track assimilation, opt-in directory privacy, and youth clearances.';
+            btnEl.textContent = 'Add First Household & Member';
+            btnEl.dataset.emptyMode = 'create';
+          } else {
+            titleEl.textContent = 'No congregants match the active filters';
+            descEl.textContent = 'Adjust your search term, directory privacy mode, or filter dropdowns to view matching households.';
+            btnEl.textContent = 'Reset Filters';
+            btnEl.dataset.emptyMode = 'reset';
+          }
+          return;
+        }
+
+        if (tableWrap) tableWrap.style.display = '';
+        emptyBox.classList.remove('visible');
+
+        if (state.groupingMode === 'FLAT') {
+          tbody.innerHTML = filtered.map(function (m) {
+            return renderMemberRowHtml(m, maps);
+          }).join('');
+          return;
+        }
+
+        // Household-Clustered Grouping
+        const groups = new Map();
+        filtered.forEach(function (m) {
+          const key = m.householdAccountId || 'UNASSIGNED';
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(m);
+        });
+
+        const roleRank = { HEAD: 1, SPOUSE: 2, ADULT_MEMBER: 3, CHILD_MINOR: 4 };
+        let html = '';
+        groups.forEach(function (members, hhId) {
+          members.sort(function (a, b) {
+            const ra = roleRank[a.householdRole] || 9;
+            const rb = roleRank[b.householdRole] || 9;
+            if (ra !== rb) return ra - rb;
+            return String(a.memberCode || '').localeCompare(String(b.memberCode || ''));
+          });
+          const hh = maps.hhMap.get(hhId);
+          const primaryLoc = maps.locMap.get(members[0].campusLocationId);
+          const hhLabel = hh ? hh.name : 'Unassigned Household';
+          const hhCode = hh && hh.accountCode ? hh.accountCode : 'HH';
+          html += '<tr class="household-group-row">' +
+            '<td colspan="6">' +
+              '<div class="hh-group-bar">' +
+                '<div class="hh-group-left">' +
+                  '<i class="fas fa-house-user" style="color:var(--accent);" aria-hidden="true"></i>' +
+                  '<span>' + esc(hhLabel) + '</span>' +
+                  '<span class="hh-code tabular">' + esc(hhCode) + '</span>' +
+                  '<span class="tag tag-neutral tabular">' + members.length + ' ' + (members.length === 1 ? 'member' : 'members') + '</span>' +
+                  (primaryLoc ? '<span class="cell-sub">' + esc(primaryLoc.name) + '</span>' : '') +
+                '</div>' +
+                '<button type="button" class="btn sm quiet" data-add-to-household="' + esc(hhId) + '">' +
+                  '<i class="fas fa-plus" aria-hidden="true"></i>' +
+                  '<span>Add to Household</span>' +
+                '</button>' +
+              '</div>' +
+            '</td>' +
+          '</tr>';
+          html += members.map(function (m) {
+            return renderMemberRowHtml(m, maps);
+          }).join('');
+        });
+
+        tbody.innerHTML = html;
+      }
+
+      function renderAll() {
+        const maps = buildLookupMaps();
+        populateDynamicSelects(maps);
+        syncFilterControlsFromState();
+        renderSummaryMetrics(maps);
+        renderActiveFilterTagsBar(maps);
+        renderDirectoryTable(maps);
+      }
+
+      function clearAllFilters() {
+        state.search = '';
+        state.campusFilter = 'ALL';
+        state.stageFilter = 'ALL';
+        state.statusFilter = 'ALL';
+        state.bgFilter = 'ALL';
+        state.directoryMode = 'STAFF';
+        persistFilters();
+        renderAll();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      function setPhoneValue(componentId, fallbackId, val) {
+        const comp = document.getElementById(componentId);
+        const fb = document.getElementById(fallbackId);
+        const clean = String(val || '').trim();
+        if (comp) {
+          try { comp.value = clean; } catch (_) {}
+        }
+        if (fb) {
+          fb.value = clean;
+          const isUpgraded = Boolean(window.customElements && window.customElements.get('rapider-phone-input'));
+          fb.style.display = isUpgraded ? 'none' : 'block';
+        }
+      }
+
+      function readPhoneValue(componentId, fallbackId) {
+        const comp = document.getElementById(componentId);
+        const fb = document.getElementById(fallbackId);
+        const compVal = comp && comp.value ? String(comp.value).trim() : '';
+        const fbVal = fb && fb.value ? String(fb.value).trim() : '';
+        return compVal || fbVal;
+      }
+
+      function syncMinorFieldsVisibility() {
+        const role = document.getElementById('mHouseholdRole').value;
+        const box = document.getElementById('minorSafeguardBox');
+        const optIn = document.getElementById('mDirectoryOptIn');
+        const statusSel = document.getElementById('mMembershipStatus');
+        const isMinor = role === 'CHILD_MINOR';
+        if (box) box.classList.toggle('visible', isMinor);
+        if (optIn) {
+          if (isMinor) {
+            optIn.checked = false;
+            optIn.disabled = true;
+          } else {
+            optIn.disabled = false;
+          }
+        }
+        if (isMinor && statusSel && !state.editingMemberId) {
+          statusSel.value = 'YOUTH_MINOR';
+        }
+      }
+
+      function populateAuthorizedPickupCheckboxes(householdId, selectedIds) {
+        const container = document.getElementById('mAuthorizedPickups');
+        if (!container) return;
+        const selectedSet = new Set(Array.isArray(selectedIds) ? selectedIds : []);
+        const adults = state.congregants.filter(function (m) {
+          return m && m.isDeleted !== true && m.householdRole !== 'CHILD_MINOR' &&
+            (!householdId || m.householdAccountId === householdId);
+        });
+        const list = adults.length > 0 ? adults : state.congregants.filter(function (m) {
+          return m && m.isDeleted !== true && m.householdRole !== 'CHILD_MINOR';
+        });
+        container.innerHTML = list.map(function (a) {
+          const checked = selectedSet.has(a.id) ? ' checked' : '';
+          return '<label class="check-row" style="font-size:12px;">' +
+            '<input type="checkbox" name="authorizedPickup" value="' + esc(a.id) + '"' + checked + ' />' +
+            '<span>' + esc(a.fullName) + '</span>' +
+            '</label>';
+        }).join('');
+      }
+
+      function openMemberDialog(memberId, presetHouseholdId) {
+        const dialog = document.getElementById('memberDialog');
+        if (!dialog) return;
+        const maps = buildLookupMaps();
+        populateDynamicSelects(maps);
+
+        const heading = document.getElementById('memberDialogHeading');
+        const erasureBtn = document.getElementById('btnGdprErasure');
+        const member = memberId ? state.congregants.find(function (m) { return m.id === memberId; }) : null;
+        state.editingMemberId = member ? member.id : null;
+
+        if (member) {
+          heading.textContent = 'Edit ' + member.fullName;
+          if (erasureBtn) erasureBtn.style.display = 'inline-flex';
+          const contact = maps.contactMap.get(member.crmContactId);
+          document.getElementById('mFullName').value = member.fullName || '';
+          document.getElementById('mMemberCode').value = member.memberCode || '';
+          document.getElementById('mHouseholdId').value = member.householdAccountId || '';
+          document.getElementById('mHouseholdRole').value = member.householdRole || 'ADULT_MEMBER';
+          document.getElementById('mCampusId').value = member.campusLocationId || (state.locations[0] ? state.locations[0].id : '');
+          document.getElementById('mBirthDate').value = member.birthDate || '';
+          setPhoneValue('memberPhoneInput', 'memberPhoneFallback', member.mobilePhone || '');
+          document.getElementById('mEmail').value = contact ? (contact.email || '') : '';
+          document.getElementById('mEnvelopeNumber').value = member.envelopeNumber || '';
+          document.getElementById('mAssimilationStage').value = member.assimilationStage || 'FIRST_VISIT';
+          document.getElementById('mMembershipStatus').value = member.membershipStatus || 'VISITOR';
+          document.getElementById('mBgStatus').value = member.backgroundCheckStatus || 'NOT_REQUIRED';
+          document.getElementById('mBgExpires').value = member.backgroundCheckExpiresAt || '';
+          document.getElementById('mDirectoryOptIn').checked = Boolean(member.directoryOptIn);
+          document.getElementById('mGdprConsent').checked = Boolean(member.gdprArt9ConsentAt);
+          document.getElementById('mAllergyAlert').value = member.allergyAndMedicalAlert || '';
+          document.getElementById('mCustodyBlocks').value = Array.isArray(member.restrictedCustodyBlockNames)
+            ? member.restrictedCustodyBlockNames.join(', ')
+            : '';
+          populateAuthorizedPickupCheckboxes(member.householdAccountId, member.authorizedPickupContactIds);
+        } else {
+          heading.textContent = 'Add Congregant Profile';
+          if (erasureBtn) erasureBtn.style.display = 'none';
+          const nextNum = 101 + state.congregants.length;
+          document.getElementById('memberForm').reset();
+          document.getElementById('mMemberCode').value = 'MEM-2026-' + nextNum;
+          if (presetHouseholdId && presetHouseholdId !== 'UNASSIGNED') {
+            document.getElementById('mHouseholdId').value = presetHouseholdId;
+          }
+          document.getElementById('mHouseholdRole').value = 'ADULT_MEMBER';
+          document.getElementById('mAssimilationStage').value = 'FIRST_VISIT';
+          document.getElementById('mMembershipStatus').value = 'VISITOR';
+          document.getElementById('mBgStatus').value = 'NOT_REQUIRED';
+          document.getElementById('mDirectoryOptIn').checked = false;
+          document.getElementById('mGdprConsent').checked = true;
+          setPhoneValue('memberPhoneInput', 'memberPhoneFallback', '');
+          populateAuthorizedPickupCheckboxes(document.getElementById('mHouseholdId').value, []);
+        }
+
+        syncMinorFieldsVisibility();
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+      }
+
+      function openHouseholdDialog() {
+        const dialog = document.getElementById('householdDialog');
+        if (!dialog) return;
+        document.getElementById('householdForm').reset();
+        const nextIdx = String(state.households.length + 1).padStart(3, '0');
+        document.getElementById('hhCode').value = 'HH-2026-' + nextIdx;
+        setPhoneValue('householdPhoneInput', 'householdPhoneFallback', '');
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+      }
+
+      function openConfirmModal(opts) {
+        const dialog = document.getElementById('confirmActionDialog');
+        if (!dialog) return;
+        document.getElementById('confirmDialogHeading').textContent = opts.title || 'Confirm Action';
+        document.getElementById('confirmDialogMessage').textContent = opts.message || '';
+        const okBtn = document.getElementById('rapiderConfirmOkBtn');
+        okBtn.textContent = opts.okText || 'Delete';
+        state.pendingConfirmFn = typeof opts.onConfirm === 'function' ? opts.onConfirm : null;
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+      }
+
+      async function handleDeleteMember(memberId) {
+        const member = state.congregants.find(function (m) { return m.id === memberId; });
+        if (!member) return;
+        openConfirmModal({
+          title: 'Delete Congregant Profile',
+          message: 'Remove "' + member.fullName + '" (' + (member.memberCode || 'MEM') + ') from the active congregational directory?',
+          okText: 'Delete Member',
+          onConfirm: async function () {
+            const snapshot = state.congregants.slice();
+            state.congregants = state.congregants.filter(function (m) { return m.id !== memberId; });
+            clearSwrCaches();
+            renderAll();
+            try {
+              if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+                await window.rapiderApi.deleteById('IndCongregantProfile', memberId);
+                window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'IndCongregantProfile', id: memberId });
+              }
+              showToast('Removed ' + member.fullName + ' from directory.', 'success');
+            } catch (err) {
+              state.congregants = snapshot;
+              renderAll();
+              showToast('Failed to delete member: ' + (err && err.message ? err.message : 'Unknown error'), 'error');
+            }
+          }
+        });
+      }
+
+      async function handleGdprAnonymize(memberId) {
+        const member = state.congregants.find(function (m) { return m.id === memberId; });
+        if (!member) return;
+        openConfirmModal({
+          title: 'GDPR Art. 9 Right-to-Erasure',
+          message: 'Anonymize personal contact details for "' + member.fullName + '" while preserving statutory child-safeguarding and 7-year financial audit logs?',
+          okText: 'Anonymize Profile',
+          onConfirm: async function () {
+            const patch = {
+              fullName: 'Anonymized Congregant (' + (member.memberCode || 'MEM') + ')',
+              mobilePhone: '',
+              directoryOptIn: false,
+              membershipStatus: 'INACTIVE',
+              status: 'INACTIVE',
+              gdprArt9ConsentAt: null
+            };
+            const prev = Object.assign({}, member);
+            state.congregants = state.congregants.map(function (m) {
+              return m.id === memberId ? Object.assign({}, m, patch) : m;
+            });
+            clearSwrCaches();
+            renderAll();
+            document.getElementById('memberDialog').close();
+            try {
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('IndCongregantProfile', memberId, patch);
+                window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'IndCongregantProfile', id: memberId });
+              }
+              showToast('Profile anonymized per GDPR Article 9 policy.', 'success');
+            } catch (err) {
+              state.congregants = state.congregants.map(function (m) {
+                return m.id === memberId ? prev : m;
+              });
+              renderAll();
+              showToast('GDPR anonymization failed: ' + (err && err.message ? err.message : 'Error'), 'error');
+            }
+          }
+        });
+      }
+
+      function evaluateDirectoryCopilot(queryText) {
+        const q = String(queryText || '').trim().toLowerCase();
+        if (/counsel|pastoral|confidential|benevolence|custody block|allergy|epipen|medical/.test(q)) {
+          return {
+            blocked: true,
+            text: 'Privacy Wall Blocked: CLERGY_CONFIDENTIAL pastoral care narratives and minor medical/custody flags are excluded from directory AI queries.'
+          };
+        }
+        const active = state.congregants.filter(function (m) { return m && m.isDeleted !== true; });
+        if (/expir|clearance|background/.test(q)) {
+          const flagged = active.filter(function (m) {
+            return m.householdRole !== 'CHILD_MINOR' && (isExpiredClearance(m) || isExpiringSoon(m));
+          });
+          if (flagged.length === 0) {
+            return { blocked: false, text: 'All adult ministry volunteers currently hold valid non-expiring clearances.' };
+          }
+          return {
+            blocked: false,
+            text: 'Clearance Alerts (' + flagged.length + '): ' + flagged.map(function (m) {
+              const kind = isExpiredClearance(m) ? 'EXPIRED' : 'EXPIRING';
+              const comm = m.directoryOptIn ? 'Opted-In' : 'Private';
+              return m.fullName + ' (' + m.memberCode + ', ' + kind + ' ' + formatShortDate(m.backgroundCheckExpiresAt) + ', ' + comm + ')';
+            }).join(' · ')
+          };
+        }
+        if (/opt-?in|gdpr|privacy|public/.test(q)) {
+          const adults = active.filter(function (m) { return m.householdRole !== 'CHILD_MINOR'; });
+          const opted = adults.filter(function (m) { return m.directoryOptIn === true; });
+          const consented = active.filter(function (m) { return Boolean(m.gdprArt9ConsentAt); });
+          return {
+            blocked: false,
+            text: 'Opt-In Directory Coverage: ' + opted.length + ' of ' + adults.length + ' adults opted in (0 minors exposed). GDPR Art. 9 consent recorded for ' + consented.length + ' of ' + active.length + ' profiles.'
+          };
+        }
+        const newcomers = active.filter(function (m) {
+          return m.assimilationStage === 'FIRST_VISIT' || m.assimilationStage === 'FOUNDATIONS_CLASS';
+        });
+        return {
+          blocked: false,
+          text: 'Newcomer Pathway Matches (' + newcomers.length + '): ' + newcomers.map(function (m) {
+            return m.fullName + ' (' + m.assimilationStage + ')';
+          }).join(', ')
+        };
+      }
+
+      async function loadDirectoryData() {
+        let loaded = false;
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const results = await Promise.allSettled([
+              window.rapiderApi.findSWR('IndCongregantProfile', { order: ['memberCode ASC'] }),
+              window.rapiderApi.findSWR('CrmAccount', { order: ['accountCode ASC'] }),
+              window.rapiderApi.findSWR('CrmContact', {}),
+              window.rapiderApi.findSWR('HrLocation', { order: ['code ASC'] }),
+              typeof window.rapiderApi.countSWR === 'function'
+                ? window.rapiderApi.countSWR('IndCongregantProfile')
+                : Promise.resolve(null)
+            ]);
+            const members = results[0].status === 'fulfilled' && Array.isArray(results[0].value) ? results[0].value : null;
+            const accounts = results[1].status === 'fulfilled' && Array.isArray(results[1].value) ? results[1].value : null;
+            const contacts = results[2].status === 'fulfilled' && Array.isArray(results[2].value) ? results[2].value : null;
+            const locations = results[3].status === 'fulfilled' && Array.isArray(results[3].value) ? results[3].value : null;
+            if (members) {
+              state.congregants = members.filter(function (r) { return r && r.isDeleted !== true; });
+              state.households = (accounts || []).filter(function (r) { return r && r.isDeleted !== true; });
+              state.contacts = (contacts || []).filter(function (r) { return r && r.isDeleted !== true; });
+              state.locations = (locations || []).filter(function (r) { return r && r.isDeleted !== true; });
+              loaded = true;
+            }
+          } catch (_) {}
+        }
+
+        if (!loaded) {
+          state.congregants = PREVIEW_DATA.congregants.map(function (r) { return Object.assign({}, r); });
+          state.households = PREVIEW_DATA.households.map(function (r) { return Object.assign({}, r); });
+          state.contacts = PREVIEW_DATA.contacts.map(function (r) { return Object.assign({}, r); });
+          state.locations = PREVIEW_DATA.locations.map(function (r) { return Object.assign({}, r); });
+        }
+
+        renderAll();
+      }
+
+      function installDialogLightDismissFallback() {
+        if ('closedBy' in HTMLDialogElement.prototype) return;
+        document.querySelectorAll('dialog[closedby="any"]').forEach(function (dlg) {
+          let pressedOutside = false;
+          const isOutside = function (e) {
+            const r = dlg.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          dlg.addEventListener('pointerdown', function (e) { pressedOutside = isOutside(e); });
+          dlg.addEventListener('pointerup', function (e) {
+            if (pressedOutside && isOutside(e)) dlg.close();
+          });
+        });
+      }
+
+      function bindEvents() {
+        loadPersistedFilters();
+
+        document.querySelectorAll('dialog').forEach(function (dlg) {
+          dlg.addEventListener('close', function () {
+            dlg.returnValue = '';
+          });
+        });
+        installDialogLightDismissFallback();
+
+        const dirModeSwitch = document.getElementById('directoryModeSwitch');
+        if (dirModeSwitch) {
+          dirModeSwitch.addEventListener('click', function (ev) {
+            const btn = ev.target.closest('[data-dir-mode]');
+            if (!btn) return;
+            state.directoryMode = btn.dataset.dirMode === 'OPT_IN_PUBLIC' ? 'OPT_IN_PUBLIC' : 'STAFF';
+            persistFilters();
+            renderAll();
+          });
+        }
+
+        const groupSwitch = document.getElementById('groupingModeSwitch');
+        if (groupSwitch) {
+          groupSwitch.addEventListener('click', function (ev) {
+            const btn = ev.target.closest('[data-group-mode]');
+            if (!btn) return;
+            state.groupingMode = btn.dataset.groupMode === 'FLAT' ? 'FLAT' : 'HOUSEHOLD';
+            persistFilters();
+            renderAll();
+          });
+        }
+
+        document.getElementById('chipOptInWall').addEventListener('click', function () {
+          state.directoryMode = state.directoryMode === 'OPT_IN_PUBLIC' ? 'STAFF' : 'OPT_IN_PUBLIC';
+          persistFilters();
+          renderAll();
+        });
+
+        document.getElementById('btnPreviewPublicDir').addEventListener('click', function () {
+          state.directoryMode = 'OPT_IN_PUBLIC';
+          persistFilters();
+          renderAll();
+        });
+
+        document.getElementById('btnExitOptInMode').addEventListener('click', function () {
+          state.directoryMode = 'STAFF';
+          persistFilters();
+          renderAll();
+        });
+
+        document.getElementById('chipGdprConsent').addEventListener('click', function () {
+          showToast('GDPR Article 9 consent is tracked per profile; minors remain masked from public views.', 'info');
+        });
+
+        document.getElementById('chipClearanceAlerts').addEventListener('click', function () {
+          state.bgFilter = state.bgFilter === 'ALERT_ONLY' ? 'ALL' : 'ALERT_ONLY';
+          persistFilters();
+          renderAll();
+        });
+
+        document.getElementById('searchInput').addEventListener('input', function (ev) {
+          state.search = ev.target.value || '';
+          persistFilters();
+          renderAll();
+        });
+
+        document.getElementById('filterCampus').addEventListener('change', function (ev) {
+          state.campusFilter = ev.target.value || 'ALL';
+          persistFilters();
+          renderAll();
+        });
+
+        document.getElementById('filterStage').addEventListener('change', function (ev) {
+          state.stageFilter = ev.target.value || 'ALL';
+          persistFilters();
+          renderAll();
+        });
+
+        document.getElementById('filterStatus').addEventListener('change', function (ev) {
+          state.statusFilter = ev.target.value || 'ALL';
+          persistFilters();
+          renderAll();
+        });
+
+        document.getElementById('filterBgCheck').addEventListener('change', function (ev) {
+          state.bgFilter = ev.target.value || 'ALL';
+          persistFilters();
+          renderAll();
+        });
+
+        document.getElementById('activeFilterTagsBar').addEventListener('click', function (ev) {
+          const clearBtn = ev.target.closest('#btnClearAllFilters');
+          if (clearBtn) {
+            clearAllFilters();
+            return;
+          }
+          const rmBtn = ev.target.closest('[data-remove-filter]');
+          if (!rmBtn) return;
+          const k = rmBtn.dataset.removeFilter;
+          if (k === 'search') state.search = '';
+          else if (k === 'campus') state.campusFilter = 'ALL';
+          else if (k === 'stage') state.stageFilter = 'ALL';
+          else if (k === 'status') state.statusFilter = 'ALL';
+          else if (k === 'bg') state.bgFilter = 'ALL';
+          else if (k === 'dirMode') state.directoryMode = 'STAFF';
+          persistFilters();
+          renderAll();
+        });
+
+        document.getElementById('directoryTableBody').addEventListener('click', function (ev) {
+          const navBtn = ev.target.closest('[data-nav-member-id]');
+          if (navBtn) {
+            navigateTo('congregant-detail', navBtn.dataset.navMemberId);
+            return;
+          }
+          const addHhBtn = ev.target.closest('[data-add-to-household]');
+          if (addHhBtn) {
+            openMemberDialog(null, addHhBtn.dataset.addToHousehold);
+            return;
+          }
+          const editBtn = ev.target.closest('[data-edit-member-id]');
+          if (editBtn) {
+            openMemberDialog(editBtn.dataset.editMemberId, null);
+            return;
+          }
+          const delBtn = ev.target.closest('[data-delete-member-id]');
+          if (delBtn) {
+            handleDeleteMember(delBtn.dataset.deleteMemberId);
+          }
+        });
+
+        document.getElementById('btnEmptyAction').addEventListener('click', function (ev) {
+          if (ev.currentTarget.dataset.emptyMode === 'create') {
+            openMemberDialog(null, null);
+          } else {
+            clearAllFilters();
+          }
+        });
+
+        document.getElementById('btnAddMember').addEventListener('click', function () {
+          openMemberDialog(null, null);
+        });
+
+        document.getElementById('btnNewHousehold').addEventListener('click', openHouseholdDialog);
+
+        // Member Dialog Controls
+        document.getElementById('mHouseholdRole').addEventListener('change', syncMinorFieldsVisibility);
+        document.getElementById('mHouseholdId').addEventListener('change', function (ev) {
+          populateAuthorizedPickupCheckboxes(ev.target.value, []);
+        });
+        document.getElementById('btnCloseMemberDialog').addEventListener('click', function () {
+          document.getElementById('memberDialog').close();
+        });
+        document.getElementById('btnCancelMember').addEventListener('click', function () {
+          document.getElementById('memberDialog').close();
+        });
+        document.getElementById('btnGdprErasure').addEventListener('click', function () {
+          if (state.editingMemberId) handleGdprAnonymize(state.editingMemberId);
+        });
+
+        document.getElementById('memberForm').addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          const saveBtn = document.getElementById('btnSaveMember');
+          const origHtml = saveBtn.innerHTML;
+          saveBtn.disabled = true;
+          saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Saving...</span>';
+
+          try {
+            const role = document.getElementById('mHouseholdRole').value;
+            const isMinor = role === 'CHILD_MINOR';
+            const gdprChecked = document.getElementById('mGdprConsent').checked;
+            const pickedGuardians = Array.from(document.querySelectorAll('#mAuthorizedPickups input[name="authorizedPickup"]:checked'))
+              .map(function (cb) { return cb.value; });
+            const custodyRaw = document.getElementById('mCustodyBlocks').value || '';
+            const custodyNames = custodyRaw.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+            const phoneVal = isMinor ? '' : readPhoneValue('memberPhoneInput', 'memberPhoneFallback');
+            const emailVal = (document.getElementById('mEmail').value || '').trim();
+            const fullName = (document.getElementById('mFullName').value || '').trim();
+            const existing = state.editingMemberId
+              ? state.congregants.find(function (m) { return m.id === state.editingMemberId; })
+              : null;
+
+            const payload = {
+              fullName: fullName,
+              memberCode: (document.getElementById('mMemberCode').value || '').trim(),
+              householdAccountId: document.getElementById('mHouseholdId').value,
+              householdRole: role,
+              campusLocationId: document.getElementById('mCampusId').value,
+              birthDate: document.getElementById('mBirthDate').value || null,
+              mobilePhone: phoneVal,
+              envelopeNumber: (document.getElementById('mEnvelopeNumber').value || '').trim(),
+              assimilationStage: document.getElementById('mAssimilationStage').value,
+              membershipStatus: document.getElementById('mMembershipStatus').value,
+              status: document.getElementById('mMembershipStatus').value,
+              backgroundCheckStatus: document.getElementById('mBgStatus').value,
+              backgroundCheckExpiresAt: document.getElementById('mBgExpires').value || null,
+              directoryOptIn: isMinor ? false : Boolean(document.getElementById('mDirectoryOptIn').checked),
+              gdprArt9ConsentAt: gdprChecked ? (existing && existing.gdprArt9ConsentAt ? existing.gdprArt9ConsentAt : new Date().toISOString()) : null,
+              allergyAndMedicalAlert: isMinor ? (document.getElementById('mAllergyAlert').value || '').trim() : '',
+              authorizedPickupContactIds: isMinor ? pickedGuardians : [],
+              restrictedCustodyBlockNames: isMinor ? custodyNames : [],
+              version: existing ? (Number(existing.version || 1) + 1) : 1,
+              isDeleted: false
+            };
+
+            if (existing) {
+              const updated = Object.assign({}, existing, payload);
+              state.congregants = state.congregants.map(function (m) {
+                return m.id === existing.id ? updated : m;
+              });
+              if (existing.crmContactId && emailVal) {
+                state.contacts = state.contacts.map(function (c) {
+                  return c.id === existing.crmContactId ? Object.assign({}, c, { email: emailVal, phoneE164: phoneVal }) : c;
+                });
+              }
+              clearSwrCaches();
+              renderAll();
+              document.getElementById('memberDialog').close();
+
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('IndCongregantProfile', existing.id, payload);
+                window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'IndCongregantProfile', id: existing.id });
+              }
+              showToast('Updated ' + fullName + ' successfully.', 'success');
+            } else {
+              const newId = 'mem-' + Date.now();
+              const newRecord = Object.assign({ id: newId }, payload);
+              state.congregants = [newRecord].concat(state.congregants);
+              clearSwrCaches();
+              renderAll();
+              document.getElementById('memberDialog').close();
+
+              if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+                const created = await window.rapiderApi.create('IndCongregantProfile', payload);
+                if (created && created.id) {
+                  state.congregants = state.congregants.map(function (m) {
+                    return m.id === newId ? created : m;
+                  });
+                  renderAll();
+                }
+                window.rapiderApi.broadcast('RECORD_CREATED', { entity: 'IndCongregantProfile', id: created ? created.id : newId });
+              }
+              showToast('Added ' + fullName + ' to People & Households.', 'success');
+            }
+          } catch (err) {
+            showToast('Could not save member: ' + (err && err.message ? err.message : 'Validation error'), 'error');
+          } finally {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = origHtml;
+          }
+        });
+
+        // Household Dialog Controls
+        document.getElementById('btnCloseHouseholdDialog').addEventListener('click', function () {
+          document.getElementById('householdDialog').close();
+        });
+        document.getElementById('btnCancelHousehold').addEventListener('click', function () {
+          document.getElementById('householdDialog').close();
+        });
+        document.getElementById('householdForm').addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          const saveBtn = document.getElementById('btnSaveHousehold');
+          const origHtml = saveBtn.innerHTML;
+          saveBtn.disabled = true;
+          saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Creating...</span>';
+
+          try {
+            const hhPayload = {
+              name: (document.getElementById('hhName').value || '').trim(),
+              accountCode: (document.getElementById('hhCode').value || '').trim(),
+              email: (document.getElementById('hhEmail').value || '').trim(),
+              phone: readPhoneValue('householdPhoneInput', 'householdPhoneFallback'),
+              description: (document.getElementById('hhDescription').value || '').trim(),
+              accountType: 'HOUSEHOLD',
+              status: 'ACTIVE',
+              industry: 'Household',
+              isDeleted: false
+            };
+            const tempId = 'hh-' + Date.now();
+            const newHh = Object.assign({ id: tempId }, hhPayload);
+            state.households = state.households.concat([newHh]);
+            clearSwrCaches();
+            renderAll();
+            document.getElementById('householdDialog').close();
+
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              const created = await window.rapiderApi.create('CrmAccount', hhPayload);
+              if (created && created.id) {
+                state.households = state.households.map(function (h) {
+                  return h.id === tempId ? created : h;
+                });
+                renderAll();
+              }
+              window.rapiderApi.broadcast('RECORD_CREATED', { entity: 'CrmAccount', id: created ? created.id : tempId });
+            }
+            showToast('Created household "' + hhPayload.name + '".', 'success');
+          } catch (err) {
+            showToast('Could not create household: ' + (err && err.message ? err.message : 'Error'), 'error');
+          } finally {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = origHtml;
+          }
+        });
+
+        // Confirmation Dialog Controls
+        document.getElementById('btnCloseConfirmDialog').addEventListener('click', function () {
+          document.getElementById('confirmActionDialog').close();
+        });
+        document.getElementById('btnCancelConfirm').addEventListener('click', function () {
+          document.getElementById('confirmActionDialog').close();
+        });
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          const btn = document.getElementById('rapiderConfirmOkBtn');
+          const origText = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Processing...';
+          try {
+            if (typeof state.pendingConfirmFn === 'function') {
+              await state.pendingConfirmFn();
+            }
+            document.getElementById('confirmActionDialog').close();
+          } finally {
+            state.pendingConfirmFn = null;
+            btn.disabled = false;
+            btn.textContent = origText;
+          }
+        });
+
+        // Ask Rapider Dialog Controls
+        const askDialog = document.getElementById('askRapiderDialog');
+        const askInput = document.getElementById('askPromptInput');
+        const askAnswer = document.getElementById('askAnswerBox');
+
+        document.getElementById('btnAskRapider').addEventListener('click', function () {
+          if (askDialog && typeof askDialog.showModal === 'function') askDialog.showModal();
+        });
+        document.getElementById('btnCloseAskDialog').addEventListener('click', function () {
+          if (askDialog) askDialog.close();
+        });
+        if (askDialog) {
+          askDialog.querySelectorAll('[data-ai-preset]').forEach(function (chip) {
+            chip.addEventListener('click', function () {
+              const p = chip.dataset.aiPreset;
+              const map = {
+                clearances: 'Show all adult members with EXPIRING or EXPIRED background clearances who have opted into ministry communications.',
+                optin: 'Summarize Opt-In Directory coverage and GDPR Art. 9 consent status.',
+                newcomers: 'List newcomers currently in FIRST_VISIT or FOUNDATIONS_CLASS.'
+              };
+              const q = map[p] || chip.textContent.trim();
+              if (askInput) askInput.value = q;
+              const res = evaluateDirectoryCopilot(q);
+              askAnswer.classList.toggle('blocked', res.blocked);
+              askAnswer.textContent = res.text;
+            });
+          });
+        }
+        document.getElementById('askRapiderForm').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          const btn = document.getElementById('btnSubmitAsk');
+          const origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Thinking...</span>';
+          try {
+            const q = askInput ? askInput.value.trim() : '';
+            if (!q) {
+              showToast('Enter a non-confidential directory question first.', 'warning');
+              return;
+            }
+            const res = evaluateDirectoryCopilot(q);
+            askAnswer.classList.toggle('blocked', res.blocked);
+            askAnswer.textContent = res.text;
+            if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+                appSlug: 'church-and-religious-organization-management',
+                route: 'congregants',
+                prompt: q,
+                privacyWallBlocked: res.blocked
+              });
+            }
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          window.rapiderApi.on('RECORD_CREATED', loadDirectoryData);
+          window.rapiderApi.on('RECORD_UPDATED', loadDirectoryData);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        bindEvents();
+        loadDirectoryData();
+      });
+    })();
+  </script>
+</body>
+</html>

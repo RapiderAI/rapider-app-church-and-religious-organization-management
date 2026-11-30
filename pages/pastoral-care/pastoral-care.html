@@ -1,0 +1,3764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confidential Pastoral Care — Grace &amp; Shalom Church Management</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <script src="/assets/js/rapider-components.js" defer></script>
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5844cc;
+      --accent-soft: #f3f0ff;
+      --accent-soft-border: #dfd8fb;
+      --accent-ink: #53389e;
+      --surface-hero: #252840;
+      --hero-border: #323654;
+      --hero-ink: #ffffff;
+      --hero-muted: #c2c7e0;
+      --canvas: #f5f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #fafbfe;
+      --ink: #172137;
+      --ink-secondary: #344054;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --line-strong: #dfe3ed;
+      --ok: #1d7a5f;
+      --ok-bg: #e7f6f0;
+      --warn: #b25e09;
+      --warn-bg: #fef3e2;
+      --danger: #c42b3b;
+      --danger-bg: #fdebec;
+      --info: #1d5fb8;
+      --info-bg: #ebf3fe;
+      --neutral: #4f5b72;
+      --neutral-bg: #eff1f6;
+      --radius-card: 14px;
+      --radius-tag: 5px;
+      --radius-btn: 9px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only,
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .mr-1 {
+      margin-right: 4px;
+    }
+
+    /* Shell & Pass-21 Collapsible Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+      transition: grid-template-columns 0.18s ease;
+    }
+
+    .shell.sidebar-collapsed {
+      grid-template-columns: 68px minmax(0, 1fr) !important;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+      width: 224px;
+      transition: width 0.18s ease, padding 0.18s ease, transform 0.2s ease;
+    }
+
+    .sidebar.sidebar-collapsed {
+      width: 68px;
+      padding: 16px 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 4px 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 4px;
+      border-radius: 9px;
+      cursor: pointer;
+      color: var(--ink);
+      text-align: left;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand:hover {
+      background: var(--surface-subtle);
+    }
+
+    .suite-icon-container {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      font-size: 14px;
+    }
+
+    .suite-expand-icon {
+      display: none;
+      font-size: 12px;
+    }
+
+    .sidebar.sidebar-collapsed .brand:hover .suite-icon {
+      display: none;
+    }
+
+    .sidebar.sidebar-collapsed .brand:hover .suite-expand-icon {
+      display: inline-block;
+    }
+
+    .suite-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-collapse-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+    }
+
+    .sidebar-collapse-btn:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+      background: var(--surface-subtle);
+    }
+
+    .sidebar.sidebar-collapsed .suite-title,
+    .sidebar.sidebar-collapsed .sidebar-collapse-btn,
+    .sidebar.sidebar-collapsed .nav-section-title,
+    .sidebar.sidebar-collapsed .sidebar-label,
+    .sidebar.sidebar-collapsed .sidebar-foot-text {
+      display: none !important;
+    }
+
+    .nav-section {
+      margin-bottom: 14px;
+    }
+
+    .nav-section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 4px 10px 6px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: #5b667d;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link i {
+      width: 16px;
+      text-align: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .sidebar.sidebar-collapsed .nav-link {
+      justify-content: center;
+      padding: 9px 6px;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 25;
+    }
+
+    main.ds-main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--canvas);
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 28px 44px;
+      box-sizing: border-box;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: #c9d0df;
+    }
+
+    .btn:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    .btn.sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.xs {
+      height: 26px;
+      padding: 0 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    .btn.icon-only {
+      width: 34px;
+      padding: 0;
+    }
+
+    .btn.sm.icon-only {
+      width: 30px;
+      padding: 0;
+    }
+
+    .btn.quiet {
+      background: transparent;
+      border-color: var(--line);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff !important;
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover {
+      background: #aa2230;
+      border-color: #aa2230;
+      color: #ffffff !important;
+    }
+
+    .btn.danger-ghost {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--danger);
+    }
+
+    .btn.danger-ghost:hover {
+      background: var(--danger-bg);
+      border-color: #f3c4c9;
+    }
+
+    .btn.ok-ghost {
+      background: var(--ok-bg);
+      border-color: #c2e7d9;
+      color: var(--ok);
+    }
+
+    .btn.ok-ghost:hover {
+      background: #d7f0e6;
+    }
+
+    /* Segmented Controls */
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-btn);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tag-primary { background: var(--accent-soft); color: var(--accent-ink); }
+    .tag-success { background: var(--ok-bg); color: var(--ok); }
+    .tag-warning { background: var(--warn-bg); color: var(--warn); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger); }
+    .tag-info { background: var(--info-bg); color: var(--info); }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+    /* Vault Governance & Benevolence Top Strip (2-card asymmetric layout) */
+    .vault-hero-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .vault-posture-hero {
+      background: var(--surface-hero);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      color: var(--hero-ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--hero-muted);
+    }
+
+    .hero-headline-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hero-figure {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.7px;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .hero-role-note {
+      font-size: 13px;
+      color: var(--hero-muted);
+    }
+
+    .hero-wall-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: rgba(29, 122, 95, 0.24);
+      border: 1px solid rgba(99, 214, 178, 0.35);
+      color: #b8f5e1;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .hero-wall-pill.locked {
+      background: rgba(196, 43, 59, 0.28);
+      border-color: rgba(244, 154, 163, 0.42);
+      color: #ffd7dc;
+    }
+
+    .hero-stats-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hero-border);
+      flex-wrap: wrap;
+    }
+
+    .hero-stat-chips {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .hero-stat-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .hero-stat-lbl {
+      font-size: 11px;
+      color: var(--hero-muted);
+    }
+
+    .benevolence-fund-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .fund-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .fund-card-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .fund-card-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 3px;
+    }
+
+    .fund-metrics-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+    }
+
+    .fund-metric-val {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .fund-metric-val.accent {
+      color: var(--accent-ink);
+    }
+
+    .fund-metric-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .fund-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    /* Filter Panel */
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ds-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ds-search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      padding: 0 11px;
+      height: 36px;
+      min-width: 240px;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .ds-search-box:focus-within {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .ds-search-box i {
+      color: var(--muted);
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .ds-search-box input {
+      border: 0;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 13px;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .filter-select {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .status-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-pill-btn:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .status-pill-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft-border);
+      color: var(--accent-ink);
+    }
+
+    /* Active Filter Tags Bar */
+    .active-tags-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .active-tags-bar.visible {
+      display: flex;
+    }
+
+    .active-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: var(--radius-tag);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--accent-ink);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 11px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .clear-all-btn {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 4px;
+    }
+
+    .clear-all-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Split-Pane Triage Vault */
+    .vault-split {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .queue-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .queue-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .queue-head h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .queue-list {
+      display: flex;
+      flex-direction: column;
+      divide-y: 1px solid var(--line);
+      max-height: 760px;
+      overflow-y: auto;
+    }
+
+    .case-queue-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-left: 3px solid transparent;
+      padding: 13px 15px;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .case-queue-card:last-child {
+      border-bottom: 0;
+    }
+
+    .case-queue-card:hover {
+      background: var(--surface-subtle);
+    }
+
+    .case-queue-card.selected {
+      background: #f8f6ff;
+      border-left-color: var(--accent);
+    }
+
+    .queue-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .case-code-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .queue-person-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .queue-person-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .queue-household {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .queue-summary-clamp {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .queue-tags-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .queue-tags-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .benevolence-amt-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--warn);
+      background: var(--warn-bg);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    /* Right Inspector Workspace */
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) 330px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .dossier-card,
+    .rail-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .dossier-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dossier-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .dossier-code-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dossier-case-num {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+    }
+
+    .dossier-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .dossier-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .subject-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      flex-wrap: wrap;
+    }
+
+    .subject-identity {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .primary-id-link {
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font-family: inherit;
+      text-align: left;
+    }
+
+    .primary-id-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .subject-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .clergy-owner-chip {
+      text-align: right;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .clergy-owner-chip strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12.5px;
+    }
+
+    /* Status Stepper */
+    .status-stepper-box {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stepper-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .step-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+
+    .step-btn:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .step-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* Encrypted Narrative Box */
+    .narrative-vault-box {
+      border: 1px solid var(--accent-soft-border);
+      background: #fcfbff;
+      border-radius: 11px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .narrative-text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    .note-append-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px dashed var(--accent-soft-border);
+    }
+
+    .note-append-form input {
+      flex: 1;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+
+    /* Case Audit Timeline */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      font-size: 12px;
+    }
+
+    .timeline-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--neutral-bg);
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+    }
+
+    /* Benevolence Direct-to-Vendor Rail */
+    .rail-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .rail-card-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rail-card-head h3 {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .rail-card-body {
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vendor-payout-summary {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--warn-bg);
+      border: 1px solid #f7d9b0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .vendor-payout-amt {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.4px;
+    }
+
+    .vendor-payout-payee {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    /* Live Finance Redaction Preview (.redaction-sheet) */
+    .redaction-sheet {
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+    }
+
+    .redaction-sheet-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .redaction-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .redaction-key {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .redaction-val {
+      color: var(--ink);
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .redacted-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: var(--surface-hero);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .acl-matrix-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .acl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+    }
+
+    /* ACL Blocked Lock Panel (Unauthorized Role Preview) */
+    .acl-lock-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .acl-lock-hero {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--danger-bg);
+      border: 1px solid #f4c6cb;
+      color: var(--ink);
+      flex-wrap: wrap;
+    }
+
+    .acl-lock-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--danger);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .acl-lock-hero h2 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      color: var(--danger);
+    }
+
+    .acl-lock-hero p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      max-width: 720px;
+    }
+
+    .redacted-bills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .redacted-bill-card {
+      border: 1px solid var(--line-strong);
+      border-radius: 11px;
+      padding: 14px 16px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 36px 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .empty-state h2 {
+      margin: 4px 0 0;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .empty-state p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 420px;
+    }
+
+    /* Native <dialog> Overlays (modern-web-guidance: dialog + light-dismiss-a-dialog) */
+    dialog {
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      padding: 0;
+      width: min(640px, calc(100vw - 28px));
+      max-height: calc(100vh - 36px);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 22px 48px rgba(23, 33, 55, 0.22);
+      overflow: hidden;
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(23, 33, 55, 0.48);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    dialog.dialog-sm {
+      width: min(460px, calc(100vw - 28px));
+    }
+
+    .dialog-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .dialog-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dialog-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Accessible Forms & Post-Interaction Validation (validate-input-after-interaction) */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .field textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .error-msg {
+      display: none;
+      color: var(--danger);
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    :is(input, select, textarea):user-invalid,
+    .user-invalid-fallback {
+      border-color: var(--danger) !important;
+      background-color: #fff6f7 !important;
+    }
+
+    :is(input, select, textarea):user-invalid + .error-msg,
+    .user-invalid-fallback + .error-msg {
+      display: block;
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--surface-hero);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(23, 33, 55, 0.22);
+      pointer-events: auto;
+    }
+
+    @media (max-width: 1240px) {
+      .inspector-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 1040px) {
+      .vault-hero-strip,
+      .vault-split,
+      .redacted-bills-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stepper-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .shell,
+      .shell.sidebar-collapsed {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        width: 248px;
+      }
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      .shade.mobile-open {
+        display: block;
+      }
+      .mobile-menu {
+        display: inline-flex;
+      }
+      .page {
+        padding: 18px 16px 32px;
+      }
+      .form-grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell ds-shell layout" id="appShell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" data-action="expand-sidebar" title="Grace &amp; Shalom — Church Management">
+          <span class="suite-icon-container">
+            <i class="fas fa-hands-praying suite-icon" aria-hidden="true"></i>
+            <i class="fas fa-chevron-right suite-expand-icon" aria-hidden="true"></i>
+          </span>
+          <span class="suite-title">Grace &amp; Shalom</span>
+        </button>
+        <button type="button" class="sidebar-collapse-btn" data-action="collapse-sidebar" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Overview</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/dashboard">
+            <i class="fas fa-home" aria-hidden="true"></i>
+            <span class="sidebar-label">Congregation Hub</span>
+          </a>
+          <a class="nav-link" href="#/congregants">
+            <i class="fas fa-users" aria-hidden="true"></i>
+            <span class="sidebar-label">People &amp; Households</span>
+          </a>
+          <a class="nav-link" href="#/assimilation-groups">
+            <i class="fas fa-diagram-project" aria-hidden="true"></i>
+            <span class="sidebar-label">Assimilation &amp; Groups</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Ministry &amp; Youth Safety</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/child-checkin">
+            <i class="fas fa-child-reaching" aria-hidden="true"></i>
+            <span class="sidebar-label">Child Check-In &amp; Safety</span>
+          </a>
+          <a class="nav-link" href="#/service-plans">
+            <i class="fas fa-calendar-week" aria-hidden="true"></i>
+            <span class="sidebar-label">Worship &amp; Service Plans</span>
+          </a>
+          <a class="nav-link" href="#/volunteer-rosters">
+            <i class="fas fa-user-shield" aria-hidden="true"></i>
+            <span class="sidebar-label">Volunteer Scheduling</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Care, Rites &amp; Stewardship</div>
+        <div class="nav-list">
+          <a class="nav-link active" href="#/pastoral-care" aria-current="page">
+            <i class="fas fa-lock" aria-hidden="true"></i>
+            <span class="sidebar-label">Confidential Pastoral Care</span>
+          </a>
+          <a class="nav-link" href="#/sacraments-lifecycle">
+            <i class="fas fa-scroll" aria-hidden="true"></i>
+            <span class="sidebar-label">Sacraments &amp; Milestones</span>
+          </a>
+          <a class="nav-link" href="#/giving-batches">
+            <i class="fas fa-hand-holding-dollar" aria-hidden="true"></i>
+            <span class="sidebar-label">Tithes &amp; Offering Batches</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-foot">
+        <i class="fas fa-circle-nodes" aria-hidden="true"></i>
+        <span class="sidebar-foot-text">Interfaith Multi-Campus · IND</span>
+      </div>
+    </aside>
+
+    <div class="shade" id="mobileShade" data-action="close-menu"></div>
+
+    <main class="ds-main" id="main-content" style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box;">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="btn icon-only quiet mobile-menu" data-action="menu" aria-label="Open navigation">
+              <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <div>
+              <span class="eyebrow">Grace &amp; Shalom Interfaith Network · Clergy-Privileged Care &amp; Mercy</span>
+              <h1 class="page-title">Confidential Pastoral Care</h1>
+              <p class="subtitle">Record-level clergy privilege isolation for counseling, hospital care, and redacted direct-to-vendor benevolence disbursements.</p>
+            </div>
+          </div>
+
+          <div class="head-actions">
+            <div class="segmented" id="rolePreviewSwitch" role="group" aria-label="Role ACL isolation preview">
+              <button type="button" class="seg-btn active" data-role="CLERGY">
+                <i class="fas fa-user-tie" aria-hidden="true"></i>
+                <span>Ordained Clergy</span>
+              </button>
+              <button type="button" class="seg-btn" data-role="CARE_TEAM">
+                <i class="fas fa-hands-holding-heart" aria-hidden="true"></i>
+                <span>Care Team</span>
+              </button>
+              <button type="button" class="seg-btn" data-role="UNAUTHORIZED">
+                <i class="fas fa-ban" aria-hidden="true"></i>
+                <span>Finance / Staff</span>
+              </button>
+            </div>
+
+            <button type="button" id="btnAiPrivacyNotice" class="btn">
+              <i class="fas fa-shield-halved" aria-hidden="true"></i>
+              <span>AI Wall: Excluded</span>
+            </button>
+
+            <button type="button" id="btnNewCase" class="btn primary" style="color: #ffffff !important;">
+              <i class="fas fa-plus" aria-hidden="true"></i>
+              <span>+ Log Pastoral Case</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Asymmetric Vault Posture Hero + Benevolence Fund Summary -->
+        <section class="vault-hero-strip" aria-label="Vault security posture and benevolence fund">
+          <article class="vault-posture-hero">
+            <div class="hero-top">
+              <div>
+                <div class="hero-kicker">Clergy-Penitent Privilege Vault · GDPR Article 9</div>
+                <div class="hero-headline-row">
+                  <span class="hero-figure tabular" id="heroVisibleCount">0 Visible Cases</span>
+                  <span class="hero-role-note" id="heroRoleNote">Ordained Clergy ACL active</span>
+                </div>
+              </div>
+              <span class="hero-wall-pill" id="heroPrivacyPill">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+                <span id="heroPrivacyPillText">0 Unauthorized Exposures · AI RAG Excluded</span>
+              </span>
+            </div>
+
+            <div class="hero-stats-strip">
+              <div class="hero-stat-chips">
+                <div class="hero-stat-item">
+                  <span class="hero-stat-val tabular" id="statClergyOnlyCount">0</span>
+                  <span class="hero-stat-lbl">Clergy Confidential</span>
+                </div>
+                <div class="hero-stat-item">
+                  <span class="hero-stat-val tabular" id="statCareTeamCount">0</span>
+                  <span class="hero-stat-lbl">Care Team Restricted</span>
+                </div>
+                <div class="hero-stat-item">
+                  <span class="hero-stat-val tabular" id="statOpenFollowUpCount">0</span>
+                  <span class="hero-stat-lbl">Open / Follow-Up</span>
+                </div>
+              </div>
+              <span style="font-size:12px;color:var(--hero-muted);" id="heroEncryptionMeta">
+                <i class="fas fa-key" aria-hidden="true"></i> Field-encrypted narratives · Zero cross-role leakage
+              </span>
+            </div>
+          </article>
+
+          <article class="benevolence-fund-card">
+            <div class="fund-card-head">
+              <div>
+                <div class="fund-card-title" id="fundCodeLabel">FUND-BEN-02 · Restricted Mercy Fund</div>
+                <div class="fund-card-name" id="fundNameLabel">Benevolence &amp; Mercy Care Fund</div>
+              </div>
+              <span class="tag tag-warning"><i class="fas fa-file-shield" aria-hidden="true"></i><span>Redacted AP Handoff</span></span>
+            </div>
+
+            <div class="fund-metrics-pair">
+              <div>
+                <div class="fund-metric-val tabular" id="fundAvailableAmt">$0.00</div>
+                <div class="fund-metric-sub">Available Restricted Balance</div>
+              </div>
+              <div>
+                <div class="fund-metric-val accent tabular" id="activeBenevolenceTotal">$0.00</div>
+                <div class="fund-metric-sub tabular" id="activeBenevolenceSub">0 direct-to-vendor requests</div>
+              </div>
+            </div>
+
+            <div class="fund-card-foot">
+              <span>Pays utilities &amp; landlords directly via <code style="font-size:11px;">FinSupplierBill</code></span>
+              <a href="#/giving-batches" class="btn xs">
+                <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                <span>Finance Ledger</span>
+              </a>
+            </div>
+          </article>
+        </section>
+
+        <!-- Filter Toolbar & #activeFilterTagsBar -->
+        <section class="filter-panel" id="filterPanel" aria-label="Filter confidential pastoral cases">
+          <div class="ds-toolbar">
+            <div class="toolbar-left">
+              <div class="ds-search-box">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input
+                  type="search"
+                  id="searchInput"
+                  placeholder="Search case ref, congregant, household, vendor, or notes..."
+                  aria-label="Search pastoral cases"
+                />
+              </div>
+
+              <select id="filterCategory" class="filter-select" aria-label="Filter by care category">
+                <option value="ALL">All Care Categories</option>
+                <option value="BENEVOLENCE_AID">Benevolence Aid</option>
+                <option value="HOSPITAL_VISIT">Hospital Visit</option>
+                <option value="BEREAVEMENT">Bereavement</option>
+                <option value="MARRIAGE_COUNSELING">Marriage Counseling</option>
+                <option value="CRISIS_SPIRITUAL">Spiritual Crisis</option>
+                <option value="CONFIDENTIAL_PRAYER">Confidential Prayer</option>
+              </select>
+
+              <select id="filterTier" class="filter-select" aria-label="Filter by visibility tier">
+                <option value="ALL">All Visibility Tiers</option>
+                <option value="CLERGY_CONFIDENTIAL">Clergy Confidential</option>
+                <option value="CARE_TEAM_RESTRICTED">Care Team Restricted</option>
+              </select>
+            </div>
+
+            <div class="status-pills-row" id="statusFilterPills" role="group" aria-label="Filter by case status">
+              <button type="button" class="status-pill-btn active" data-status="ALL">All</button>
+              <button type="button" class="status-pill-btn" data-status="OPEN">Open</button>
+              <button type="button" class="status-pill-btn" data-status="FOLLOW_UP_SCHEDULED">Follow-Up</button>
+              <button type="button" class="status-pill-btn" data-status="AID_PENDING_APPROVAL">Aid Pending</button>
+              <button type="button" class="status-pill-btn" data-status="CLOSED">Closed</button>
+            </div>
+          </div>
+
+          <div class="active-tags-bar" id="activeFilterTagsBar" aria-live="polite"></div>
+        </section>
+
+        <!-- Unauthorized Role Lock View (Rendered when previewing Finance / Youth / Coordinator) -->
+        <section class="acl-lock-panel" id="aclBlockedState" hidden aria-label="Clergy privilege isolation lock">
+          <div class="acl-lock-hero">
+            <div class="acl-lock-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
+            <div>
+              <h2>Access Restricted: Clergy-Penitent Privilege Lock Active</h2>
+              <p>Confidential pastoral care records are isolated to assigned Ordained Clergy. Finance Stewards, Youth Safety Directors, and Volunteer Coordinators receive zero counseling narratives from <code style="font-size:12px;">IndPastoralCareCase</code> and only see redacted vendor payout liabilities below.</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-label" style="margin-bottom:10px;">
+              <span>Redacted Finance-Visible Benevolence Liabilities (FinSupplierBill)</span>
+              <span class="tag tag-success"><i class="fas fa-eye-slash" aria-hidden="true"></i><span>0 Bytes Pastoral Narrative Exposed</span></span>
+            </div>
+            <div class="redacted-bills-grid" id="unauthorizedRedactedBills"></div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn primary" id="btnRestoreClergyRole" style="color: #ffffff !important;">
+              <i class="fas fa-user-tie" aria-hidden="true"></i>
+              <span>Return to Ordained Clergy View</span>
+            </button>
+            <a href="#/giving-batches" class="btn">
+              <i class="fas fa-hand-holding-dollar" aria-hidden="true"></i>
+              <span>View in Tithes &amp; Offering Batches</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Split-Pane Triage Vault Workspace -->
+        <section class="vault-split" id="vaultSplitPane" aria-label="Confidential pastoral care triage vault">
+          <!-- Left: Encrypted Case Queue -->
+          <div class="queue-panel">
+            <div class="queue-head">
+              <h2>Encrypted Case Queue</h2>
+              <span class="tag tag-neutral tabular" id="queueCountBadge">0 cases</span>
+            </div>
+            <div class="queue-list" id="caseQueueList"></div>
+            <div class="empty-state" id="emptyQueueState" hidden style="border:0;border-radius:0;">
+              <div class="empty-icon"><i class="fas fa-folder-open" aria-hidden="true"></i></div>
+              <h2 id="emptyQueueTitle">No pastoral cases match filters</h2>
+              <p id="emptyQueueDesc">Clear your active search or filters, or log a new confidential pastoral care case.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+                <button type="button" class="btn sm" id="btnEmptyResetFilters">Clear all filters</button>
+                <button type="button" class="btn sm primary" id="btnEmptyNewCase" style="color: #ffffff !important;">+ Log Pastoral Case</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Confidential Case Dossier + Redacted Benevolence Direct-to-Vendor Rail -->
+          <div class="inspector-grid" id="caseInspectorGrid">
+            <article class="dossier-card" id="caseDossierCard" aria-label="Selected pastoral case dossier">
+              <div class="dossier-head" id="dossierHead"></div>
+              <div class="dossier-body" id="dossierBody"></div>
+            </article>
+
+            <aside class="rail-stack" aria-label="Benevolence disbursement handoff and ACL visibility">
+              <section class="rail-card" id="benevolenceRailCard"></section>
+              <section class="rail-card" id="aclMatrixCard"></section>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create / Edit Pastoral Case Modal -->
+  <dialog id="caseModal" closedby="any" aria-labelledby="caseModalTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="caseModalTitle">Log Confidential Pastoral Case</h1>
+      <button type="button" class="btn sm icon-only quiet" id="btnCloseCaseModal" aria-label="Close modal">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <form id="caseForm" novalidate>
+      <div class="dialog-body">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="caseCongregantSelect">Congregant</label>
+            <span id="caseCongregantHint" class="field-hint">Linked to IndCongregantProfile</span>
+            <select id="caseCongregantSelect" required autofocus aria-describedby="caseCongregantHint" data-error="caseCongregantError"></select>
+            <div id="caseCongregantError" class="error-msg">Error: Select a congregant for this pastoral case.</div>
+          </div>
+
+          <div class="field">
+            <label for="caseCategorySelect">Care Category</label>
+            <span id="caseCategoryHint" class="field-hint">Select primary pastoral care domain</span>
+            <select id="caseCategorySelect" required aria-describedby="caseCategoryHint" data-error="caseCategoryError">
+              <option value="HOSPITAL_VISIT">Hospital Visit</option>
+              <option value="BEREAVEMENT">Bereavement</option>
+              <option value="MARRIAGE_COUNSELING">Marriage Counseling</option>
+              <option value="CRISIS_SPIRITUAL">Spiritual Crisis</option>
+              <option value="BENEVOLENCE_AID">Benevolence Aid</option>
+              <option value="CONFIDENTIAL_PRAYER">Confidential Prayer</option>
+            </select>
+            <div id="caseCategoryError" class="error-msg">Error: Select a care category.</div>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="caseVisibilitySelect">ACL Visibility Tier</label>
+            <span id="caseVisibilityHint" class="field-hint">CLERGY_CONFIDENTIAL hides from Care Team lay leaders</span>
+            <select id="caseVisibilitySelect" required aria-describedby="caseVisibilityHint" data-error="caseVisibilityError">
+              <option value="CLERGY_CONFIDENTIAL">Clergy Confidential (Ordained Only)</option>
+              <option value="CARE_TEAM_RESTRICTED">Care Team Restricted (Meal / Visit Coordination)</option>
+            </select>
+            <div id="caseVisibilityError" class="error-msg">Error: Select an ACL visibility tier.</div>
+          </div>
+
+          <div class="field">
+            <label for="caseClergySelect">Assigned Ordained Clergy</label>
+            <span id="caseClergyHint" class="field-hint">Primary spiritual caregiver</span>
+            <select id="caseClergySelect" required aria-describedby="caseClergyHint" data-error="caseClergyError">
+              <option value="prev-clergy-brooks">Rev. Nathaniel Brooks</option>
+              <option value="prev-clergy-goldstein">Rabbi Miriam Goldstein</option>
+              <option value="prev-clergy-alhassan">Imam Tariq Al-Hassan</option>
+            </select>
+            <div id="caseClergyError" class="error-msg">Error: Assign an ordained clergy lead.</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="caseSummaryInput">Encrypted Pastoral Summary</label>
+          <span id="caseSummaryHint" class="field-hint">Stored exclusively inside the clergy vault; never shared with Finance AP or AI RAG.</span>
+          <textarea
+            id="caseSummaryInput"
+            required
+            minlength="12"
+            placeholder="Document confidential pastoral context, visitation plan, or bereavement care notes..."
+            aria-describedby="caseSummaryHint"
+            data-error="caseSummaryError"
+          ></textarea>
+          <div id="caseSummaryError" class="error-msg">Error: Enter at least 12 characters of confidential pastoral context.</div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="caseBenevolenceVendorSelect">Direct-to-Vendor Payee (Optional)</label>
+            <span id="caseVendorHint" class="field-hint">Utility or housing vendor for direct mercy payout</span>
+            <select id="caseBenevolenceVendorSelect" aria-describedby="caseVendorHint"></select>
+          </div>
+
+          <div class="field">
+            <label for="caseBenevolenceAmtInput">Benevolence Request (USD)</label>
+            <span id="caseAmtHint" class="field-hint">Enter 0.00 if no financial assistance is requested</span>
+            <input
+              type="number"
+              id="caseBenevolenceAmtInput"
+              min="0"
+              step="0.01"
+              value="0"
+              aria-describedby="caseAmtHint"
+              data-error="caseAmtError"
+            />
+            <div id="caseAmtError" class="error-msg">Error: Enter a valid non-negative dollar amount.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="btnCancelCaseModal">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSaveCase" style="color: #ffffff !important;">Save Confidential Case</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dedicated Benevolence Aid Handoff Modal (ind.church.requestBenevolenceDisbursement) -->
+  <dialog id="benevolenceModal" closedby="any" aria-labelledby="benevolenceModalTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="benevolenceModalTitle">Request Direct-to-Vendor Benevolence Aid</h1>
+      <button type="button" class="btn sm icon-only quiet" id="btnCloseBenevolenceModal" aria-label="Close modal">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <form id="benevolenceForm" novalidate>
+      <div class="dialog-body">
+        <div class="redaction-sheet">
+          <div class="redaction-sheet-title">
+            <span>Redacted Finance Hand-Off Contract</span>
+            <span class="tag tag-success">Zero Narrative Exposure</span>
+          </div>
+          <div style="font-size:12px;color:var(--ink-secondary);">
+            Submitting this request dispatches a Home <code style="font-size:11px;">WorkItem</code> and <code style="font-size:11px;">FinSupplierBill</code> payable directly to the selected vendor. Only <strong id="benModalCaseRef">CARE-0312</strong>, vendor, account reference, and amount leave the pastoral vault.
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="benVendorSelect">Approved Payee Vendor</label>
+            <span id="benVendorHint" class="field-hint">Funds are never issued directly to congregants</span>
+            <select id="benVendorSelect" required autofocus aria-describedby="benVendorHint" data-error="benVendorError"></select>
+            <div id="benVendorError" class="error-msg">Error: Select an approved utility or housing vendor.</div>
+          </div>
+
+          <div class="field">
+            <label for="benAmountInput">Disbursement Amount (USD)</label>
+            <span id="benAmtHint" class="field-hint">Checked against FUND-BEN-02 balance</span>
+            <input
+              type="number"
+              id="benAmountInput"
+              required
+              min="1"
+              step="0.01"
+              value="650.00"
+              aria-describedby="benAmtHint"
+              data-error="benAmtError"
+            />
+            <div id="benAmtError" class="error-msg">Error: Enter a disbursement amount greater than $0.00.</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="benAccountRefInput">Vendor Invoice / Account Reference</label>
+          <span id="benRefHint" class="field-hint">Shown on FinSupplierBill notes without any pastoral details</span>
+          <input
+            type="text"
+            id="benAccountRefInput"
+            required
+            minlength="3"
+            placeholder="e.g., Account #8839-441 or Unit 4B December Rent"
+            aria-describedby="benRefHint"
+            data-error="benRefError"
+          />
+          <div id="benRefError" class="error-msg">Error: Enter the vendor invoice or account reference.</div>
+        </div>
+      </div>
+
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="btnCancelBenevolenceModal">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSubmitBenevolence" style="color: #ffffff !important;">Dispatch Redacted Aid Request</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Delete Confirmation Dialog -->
+  <dialog id="confirmDialog" class="dialog-sm" closedby="any" aria-labelledby="confirmDialogTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="confirmDialogTitle">Delete Pastoral Case</h1>
+      <button type="button" class="btn sm icon-only quiet" id="btnCloseConfirmDialog" aria-label="Close confirmation dialog">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p id="confirmDialogMessage" style="margin:0;color:var(--ink-secondary);font-size:13.5px;"></p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="btnCancelConfirm" autofocus>Cancel</button>
+      <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Delete Case</button>
+    </div>
+  </dialog>
+
+  <!-- Hard AI Privacy Wall Notice Dialog -->
+  <dialog id="aiPrivacyDialog" class="dialog-sm" closedby="any" aria-labelledby="aiPrivacyTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="aiPrivacyTitle">Pastoral Vault AI Indexing Disabled</h1>
+      <button type="button" class="btn sm icon-only quiet" id="btnCloseAiPrivacy" aria-label="Close AI privacy notice">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div class="acl-lock-hero" style="padding:14px;">
+        <div class="acl-lock-icon" style="width:36px;height:36px;font-size:15px;"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
+        <div>
+          <h2 style="font-size:14.5px;">Hard Privacy Wall Enforced</h2>
+          <p style="font-size:12.5px;">Per clergy-penitent privilege and GDPR Article 9, <code style="font-size:11px;">CLERGY_CONFIDENTIAL</code> narratives and counseling notes are strictly excluded from workspace RAG prompts and AI assistants.</p>
+        </div>
+      </div>
+      <p style="margin:0;font-size:12.5px;color:var(--muted);">
+        Pastoral-safe operational AI questions (assimilation follow-ups and volunteer rotation gaps) remain available on Congregation Hub and Assimilation &amp; Groups.
+      </p>
+    </div>
+    <div class="dialog-foot">
+      <a href="#/assimilation-groups" class="btn">Open Assimilation &amp; Groups</a>
+      <button type="button" class="btn primary" id="btnDismissAiPrivacy" style="color: #ffffff !important;">Understood</button>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script data-collapsible-sidebar>
+    (function () {
+      const STORAGE_KEY = 'rapider_sidebar_collapsed';
+      const sidebar = document.getElementById('suiteSidebar');
+      const shell = document.getElementById('appShell');
+      const shade = document.getElementById('mobileShade');
+
+      function setCollapsed(collapsed) {
+        if (!sidebar || !shell) return;
+        sidebar.classList.toggle('sidebar-collapsed', collapsed);
+        shell.classList.toggle('sidebar-collapsed', collapsed);
+        try { localStorage.setItem(STORAGE_KEY, collapsed ? '1' : '0'); } catch (_) {}
+      }
+
+      function setMobileOpen(open) {
+        if (!sidebar || !shade) return;
+        sidebar.classList.toggle('mobile-open', open);
+        shade.classList.toggle('mobile-open', open);
+      }
+
+      try {
+        if (localStorage.getItem(STORAGE_KEY) === '1') {
+          setCollapsed(true);
+        }
+      } catch (_) {}
+
+      window.addEventListener('click', function (ev) {
+        const target = ev.target;
+        if (!target || typeof target.closest !== 'function') return;
+
+        const collapseBtn = target.closest('[data-action="collapse-sidebar"], .sidebar-collapse-btn');
+        if (collapseBtn) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          setCollapsed(true);
+          return;
+        }
+
+        const expandBtn = target.closest('[data-action="expand-sidebar"], .brand');
+        if (expandBtn && sidebar && sidebar.classList.contains('sidebar-collapsed')) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          setCollapsed(false);
+          return;
+        }
+
+        const menuBtn = target.closest('[data-action="menu"], .mobile-menu');
+        if (menuBtn) {
+          ev.preventDefault();
+          setMobileOpen(true);
+          return;
+        }
+
+        const closeMenuBtn = target.closest('[data-action="close-menu"]');
+        if (closeMenuBtn) {
+          ev.preventDefault();
+          setMobileOpen(false);
+        }
+      }, true);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const CATEGORY_META = {
+        BENEVOLENCE_AID: { label: 'Benevolence Aid', icon: 'fa-hand-holding-heart', tone: 'tag-warning' },
+        HOSPITAL_VISIT: { label: 'Hospital Visit', icon: 'fa-hospital', tone: 'tag-info' },
+        BEREAVEMENT: { label: 'Bereavement', icon: 'fa-dove', tone: 'tag-neutral' },
+        MARRIAGE_COUNSELING: { label: 'Marriage Counseling', icon: 'fa-rings-wedding', tone: 'tag-primary' },
+        CRISIS_SPIRITUAL: { label: 'Spiritual Crisis', icon: 'fa-life-ring', tone: 'tag-danger' },
+        CONFIDENTIAL_PRAYER: { label: 'Confidential Prayer', icon: 'fa-hands-praying', tone: 'tag-success' }
+      };
+
+      const TIER_META = {
+        CLERGY_CONFIDENTIAL: { label: 'Clergy Confidential', tone: 'tag-danger', icon: 'fa-lock' },
+        CARE_TEAM_RESTRICTED: { label: 'Care Team Restricted', tone: 'tag-info', icon: 'fa-user-shield' }
+      };
+
+      const STATUS_META = {
+        OPEN: { label: 'Open', tone: 'tag-primary' },
+        FOLLOW_UP_SCHEDULED: { label: 'Follow-Up Scheduled', tone: 'tag-info' },
+        AID_PENDING_APPROVAL: { label: 'Aid Pending Approval', tone: 'tag-warning' },
+        CLOSED: { label: 'Closed', tone: 'tag-success' }
+      };
+
+      const CLERGY_DIRECTORY = [
+        { id: 'prev-clergy-brooks', suffix: 'a35a4abace8f', name: 'Rev. Nathaniel Brooks', title: 'Senior Pastor' },
+        { id: 'prev-clergy-goldstein', suffix: '9304033b9859', name: 'Rabbi Miriam Goldstein', title: 'Senior Rabbi' },
+        { id: 'prev-clergy-alhassan', suffix: 'ae3c8396873b', name: 'Imam Tariq Al-Hassan', title: 'Resident Imam' }
+      ];
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function fmtCurrency(val, code) {
+        const num = Number(val || 0);
+        const formatted = num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return '$' + formatted + (code && code !== 'USD' ? ' ' + code : '');
+      }
+
+      function initialsOf(name) {
+        const parts = String(name || 'PC').trim().split(/\s+/).filter(Boolean);
+        if (parts.length === 0) return 'PC';
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      function showToast(message, type) {
+        const msg = String(message || '').trim();
+        if (!msg) return;
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type || 'info', message: msg });
+          return;
+        }
+        const region = document.getElementById('toastRegion');
+        if (!region) return;
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        region.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3600);
+      }
+      window.showToast = showToast;
+
+      function navigateToCongregant(congregantId) {
+        if (!congregantId) return;
+        const targetId = String(congregantId);
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(['congregant-detail', targetId]);
+          return;
+        }
+        window.location.hash = '#/congregant-detail/' + encodeURIComponent(targetId);
+      }
+
+      function clearSwrCaches() {
+        const models = ['IndPastoralCareCase', 'FinSupplierBill', 'IndCongregantProfile', 'CrmAccount', 'IndRestrictedFund'];
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+            models.forEach(function (m) { window.rapiderApi.clearCache(m); });
+          }
+        } catch (_) {}
+        try {
+          const keys = [];
+          for (let i = 0; i < sessionStorage.length; i++) {
+            const k = sessionStorage.key(i);
+            if (k && (k.startsWith('swr_find_') || k.startsWith('swr_count_'))) {
+              keys.push(k);
+            }
+          }
+          keys.forEach(function (k) { sessionStorage.removeItem(k); });
+        } catch (_) {}
+      }
+
+      // Authentic preview fallback aligned with sample-data.json (non-zero preview IDs)
+      const PREVIEW_DATA = {
+        accounts: [
+          { id: 'prev-hh-001', accountCode: 'HH-2026-001', name: 'Miller Household', accountType: 'HOUSEHOLD', isDeleted: false },
+          { id: 'prev-hh-002', accountCode: 'HH-2026-002', name: 'Cho Household', accountType: 'HOUSEHOLD', isDeleted: false },
+          { id: 'prev-hh-005', accountCode: 'HH-2026-005', name: 'Goldstein Household', accountType: 'HOUSEHOLD', isDeleted: false },
+          { id: 'prev-hh-007', accountCode: 'HH-2026-007', name: 'Okafor Household', accountType: 'HOUSEHOLD', isDeleted: false },
+          { id: 'prev-hh-008', accountCode: 'HH-2026-008', name: 'Morales & Sterling Household', accountType: 'HOUSEHOLD', isDeleted: false },
+          { id: 'prev-vnd-util-01', accountCode: 'VND-UTIL-01', name: 'Pacific Coast Electric Utility', accountType: 'PARTNER', paymentTerms: 'NET_15', isDeleted: false },
+          { id: 'prev-vnd-rent-02', accountCode: 'VND-RENT-02', name: 'Oakridge Community Housing LLC', accountType: 'PARTNER', paymentTerms: 'DUE_ON_RECEIPT', isDeleted: false }
+        ],
+        congregants: [
+          { id: 'prev-mem-101', memberCode: 'MEM-2026-101', fullName: 'Sarah Miller', householdAccountId: 'prev-hh-001', isDeleted: false },
+          { id: 'prev-mem-111', memberCode: 'MEM-2026-111', fullName: 'Chidi Okafor', householdAccountId: 'prev-hh-007', isDeleted: false },
+          { id: 'prev-mem-107', memberCode: 'MEM-2026-107', fullName: 'Rabbi Miriam Goldstein', householdAccountId: 'prev-hh-005', isDeleted: false },
+          { id: 'prev-mem-112', memberCode: 'MEM-2026-112', fullName: 'Amara Okafor', householdAccountId: 'prev-hh-007', isDeleted: false },
+          { id: 'prev-mem-113', memberCode: 'MEM-2026-113', fullName: 'Elena Morales', householdAccountId: 'prev-hh-008', isDeleted: false },
+          { id: 'prev-mem-115', memberCode: 'MEM-2026-115', fullName: 'Grace Kim', householdAccountId: 'prev-hh-002', isDeleted: false }
+        ],
+        bills: [
+          {
+            id: 'prev-bill-ben-01',
+            billNumber: 'BILL-BEN-2026-01',
+            supplierId: 'prev-vnd-util-01',
+            vendorNumber: 'VND-UTIL-01',
+            poNumber: 'BEN-CARE-0312',
+            billDate: '2026-11-26',
+            dueDate: '2026-12-11',
+            currency: 'USD',
+            totalAmount: 650,
+            status: 'PENDING_APPROVAL',
+            approvalStatus: 'PENDING',
+            paymentStatus: 'UNPAID',
+            category: 'Benevolence Utility Aid',
+            notes: 'Direct utility assistance disbursement for Benevolence Reference CARE-0312 (Account #8839-441).',
+            isDeleted: false
+          },
+          {
+            id: 'prev-bill-ben-02',
+            billNumber: 'BILL-BEN-2026-02',
+            supplierId: 'prev-vnd-rent-02',
+            vendorNumber: 'VND-RENT-02',
+            poNumber: 'BEN-CARE-0316',
+            billDate: '2026-11-24',
+            dueDate: '2026-12-01',
+            currency: 'USD',
+            totalAmount: 1200,
+            status: 'APPROVED',
+            approvalStatus: 'APPROVED',
+            paymentStatus: 'SCHEDULED',
+            category: 'Benevolence Housing Aid',
+            notes: 'Direct housing assistance disbursement for Benevolence Reference CARE-0316 (Unit 4B).',
+            isDeleted: false
+          }
+        ],
+        funds: [
+          {
+            id: 'prev-fund-ben-02',
+            fundCode: 'FUND-BEN-02',
+            name: 'Benevolence & Mercy Care Fund',
+            availableRestrictedBalance: 9150,
+            currencyCode: 'USD',
+            isDeleted: false
+          }
+        ],
+        cases: [
+          {
+            id: 'prev-care-0312',
+            caseNumber: 'CARE-0312',
+            careCategory: 'BENEVOLENCE_AID',
+            visibilityTier: 'CLERGY_CONFIDENTIAL',
+            confidentialSummary: 'Congregant facing temporary hospital recovery and reduced shift hours; requested direct electric-utility assistance so household keeps power through December.',
+            benevolenceRequestedAmt: 650,
+            currencyCode: 'USD',
+            payeeVendorAccountId: 'prev-vnd-util-01',
+            congregantId: 'prev-mem-101',
+            assignedClergyUserId: 'prev-clergy-brooks',
+            benevolenceWorkItemId: 'prev-wi-0312',
+            benevolenceBillId: 'prev-bill-ben-01',
+            status: 'AID_PENDING_APPROVAL',
+            version: 2,
+            isDeleted: false
+          },
+          {
+            id: 'prev-care-0313',
+            caseNumber: 'CARE-0313',
+            careCategory: 'HOSPITAL_VISIT',
+            visibilityTier: 'CARE_TEAM_RESTRICTED',
+            confidentialSummary: 'Post-operative inpatient visit scheduled at Mass General Pavilion Room 614; family welcomed Care Team meal train for 5 days.',
+            benevolenceRequestedAmt: 0,
+            currencyCode: 'USD',
+            payeeVendorAccountId: null,
+            congregantId: 'prev-mem-111',
+            assignedClergyUserId: 'prev-clergy-brooks',
+            benevolenceWorkItemId: null,
+            benevolenceBillId: null,
+            status: 'OPEN',
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'prev-care-0314',
+            caseNumber: 'CARE-0314',
+            careCategory: 'BEREAVEMENT',
+            visibilityTier: 'CLERGY_CONFIDENTIAL',
+            confidentialSummary: 'Grief counseling follow-up ahead of first annual Yahrzeit anniversary; private pastoral check-in scheduled for Thursday afternoon.',
+            benevolenceRequestedAmt: 0,
+            currencyCode: 'USD',
+            payeeVendorAccountId: null,
+            congregantId: 'prev-mem-107',
+            assignedClergyUserId: 'prev-clergy-goldstein',
+            benevolenceWorkItemId: null,
+            benevolenceBillId: null,
+            status: 'FOLLOW_UP_SCHEDULED',
+            version: 2,
+            isDeleted: false
+          },
+          {
+            id: 'prev-care-0315',
+            caseNumber: 'CARE-0315',
+            careCategory: 'MARRIAGE_COUNSELING',
+            visibilityTier: 'CLERGY_CONFIDENTIAL',
+            confidentialSummary: 'Quarterly relational check-in and conflict-communication mentorship session; strictly clergy-privileged notes.',
+            benevolenceRequestedAmt: 0,
+            currencyCode: 'USD',
+            payeeVendorAccountId: null,
+            congregantId: 'prev-mem-112',
+            assignedClergyUserId: 'prev-clergy-brooks',
+            benevolenceWorkItemId: null,
+            benevolenceBillId: null,
+            status: 'OPEN',
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'prev-care-0316',
+            caseNumber: 'CARE-0316',
+            careCategory: 'CRISIS_SPIRITUAL',
+            visibilityTier: 'CLERGY_CONFIDENTIAL',
+            confidentialSummary: 'Acute family transition crisis with one-time December rent bridge approved directly to Oakridge Community Housing LLC.',
+            benevolenceRequestedAmt: 1200,
+            currencyCode: 'USD',
+            payeeVendorAccountId: 'prev-vnd-rent-02',
+            congregantId: 'prev-mem-113',
+            assignedClergyUserId: 'prev-clergy-alhassan',
+            benevolenceWorkItemId: 'prev-wi-0316',
+            benevolenceBillId: 'prev-bill-ben-02',
+            status: 'FOLLOW_UP_SCHEDULED',
+            version: 3,
+            isDeleted: false
+          },
+          {
+            id: 'prev-care-0317',
+            caseNumber: 'CARE-0317',
+            careCategory: 'CONFIDENTIAL_PRAYER',
+            visibilityTier: 'CARE_TEAM_RESTRICTED',
+            confidentialSummary: 'Requested intercessory prayer for family health discernment; care team check-in completed with gratitude.',
+            benevolenceRequestedAmt: 0,
+            currencyCode: 'USD',
+            payeeVendorAccountId: null,
+            congregantId: 'prev-mem-115',
+            assignedClergyUserId: 'prev-clergy-brooks',
+            benevolenceWorkItemId: null,
+            benevolenceBillId: null,
+            status: 'CLOSED',
+            version: 2,
+            isDeleted: false
+          }
+        ]
+      };
+
+      const state = {
+        cases: [],
+        congregants: [],
+        accounts: [],
+        bills: [],
+        funds: [],
+        activeRole: 'CLERGY',
+        selectedCaseId: null,
+        editingCaseId: null,
+        benevolenceTargetCaseId: null,
+        pendingConfirmFn: null,
+        filters: {
+          search: '',
+          category: 'ALL',
+          tier: 'ALL',
+          status: 'ALL'
+        }
+      };
+
+      function resolveCongregant(id) {
+        return state.congregants.find(function (c) { return c.id === id; }) || null;
+      }
+
+      function resolveAccount(id) {
+        return state.accounts.find(function (a) { return a.id === id; }) || null;
+      }
+
+      function resolveBill(id) {
+        return state.bills.find(function (b) { return b.id === id; }) || null;
+      }
+
+      function resolveClergy(userId) {
+        const raw = String(userId || '');
+        const hit = CLERGY_DIRECTORY.find(function (c) {
+          return c.id === raw || (c.suffix && raw.endsWith(c.suffix));
+        });
+        return hit || { id: raw, name: 'Assigned Ordained Clergy', title: 'Clergy Lead' };
+      }
+
+      function getVendors() {
+        return state.accounts.filter(function (a) {
+          return a && a.isDeleted !== true && (a.accountType === 'PARTNER' || String(a.accountCode || '').startsWith('VND-'));
+        });
+      }
+
+      function getRoleVisibleCases() {
+        if (state.activeRole === 'UNAUTHORIZED') return [];
+        if (state.activeRole === 'CARE_TEAM') {
+          return state.cases.filter(function (c) { return c.visibilityTier === 'CARE_TEAM_RESTRICTED'; });
+        }
+        return state.cases.slice();
+      }
+
+      function getFilteredCases() {
+        const base = getRoleVisibleCases();
+        const term = state.filters.search.trim().toLowerCase();
+        return base.filter(function (c) {
+          if (state.filters.category !== 'ALL' && c.careCategory !== state.filters.category) return false;
+          if (state.filters.tier !== 'ALL' && c.visibilityTier !== state.filters.tier) return false;
+          if (state.filters.status !== 'ALL' && c.status !== state.filters.status) return false;
+          if (term) {
+            const person = resolveCongregant(c.congregantId);
+            const household = person ? resolveAccount(person.householdAccountId) : null;
+            const vendor = c.payeeVendorAccountId ? resolveAccount(c.payeeVendorAccountId) : null;
+            const haystack = [
+              c.caseNumber,
+              c.careCategory,
+              c.visibilityTier,
+              c.status,
+              c.confidentialSummary,
+              person ? person.fullName : '',
+              person ? person.memberCode : '',
+              household ? household.name : '',
+              vendor ? vendor.name : '',
+              vendor ? vendor.accountCode : ''
+            ].join(' ').toLowerCase();
+            if (!haystack.includes(term)) return false;
+          }
+          return true;
+        });
+      }
+
+      function nextCaseNumber() {
+        let maxNum = 317;
+        state.cases.forEach(function (c) {
+          const m = String(c.caseNumber || '').match(/CARE-(\d+)/i);
+          if (m) {
+            const n = parseInt(m[1], 10);
+            if (n > maxNum) maxNum = n;
+          }
+        });
+        return 'CARE-' + String(maxNum + 1).padStart(4, '0');
+      }
+
+      function nextBillNumber() {
+        let maxNum = 2;
+        state.bills.forEach(function (b) {
+          const m = String(b.billNumber || '').match(/BILL-BEN-2026-(\d+)/i);
+          if (m) {
+            const n = parseInt(m[1], 10);
+            if (n > maxNum) maxNum = n;
+          }
+        });
+        return 'BILL-BEN-2026-' + String(maxNum + 1).padStart(2, '0');
+      }
+
+      async function loadVaultData() {
+        const api = window.rapiderApi;
+        if (api && typeof api.findSWR === 'function') {
+          try {
+            const [casesRes, congRes, accRes, billsRes, fundsRes] = await Promise.all([
+              api.findSWR('IndPastoralCareCase', { order: ['caseNumber ASC'] }).catch(function () { return []; }),
+              api.findSWR('IndCongregantProfile', { order: ['fullName ASC'] }).catch(function () { return []; }),
+              api.findSWR('CrmAccount', { order: ['name ASC'] }).catch(function () { return []; }),
+              api.findSWR('FinSupplierBill', { order: ['billDate DESC'] }).catch(function () { return []; }),
+              api.findSWR('IndRestrictedFund', { order: ['fundCode ASC'] }).catch(function () { return []; })
+            ]);
+            const clean = function (arr) {
+              return Array.isArray(arr) ? arr.filter(function (r) { return r && r.isDeleted !== true; }) : [];
+            };
+            const liveCases = clean(casesRes);
+            const liveCong = clean(congRes);
+            const liveAcc = clean(accRes);
+            const liveBills = clean(billsRes);
+            const liveFunds = clean(fundsRes);
+
+            state.congregants = liveCong.length ? liveCong : PREVIEW_DATA.congregants.slice();
+            state.accounts = liveAcc.length ? liveAcc : PREVIEW_DATA.accounts.slice();
+            state.bills = liveBills.length ? liveBills : PREVIEW_DATA.bills.slice();
+            state.funds = liveFunds.length ? liveFunds : PREVIEW_DATA.funds.slice();
+            state.cases = liveCases.length ? liveCases : PREVIEW_DATA.cases.slice();
+          } catch (_) {
+            hydratePreview();
+          }
+        } else {
+          hydratePreview();
+        }
+
+        if (!state.selectedCaseId && state.cases.length > 0) {
+          state.selectedCaseId = state.cases[0].id;
+        }
+        populateSelectOptions();
+        renderAll();
+      }
+
+      function hydratePreview() {
+        state.accounts = PREVIEW_DATA.accounts.map(function (a) { return Object.assign({}, a); });
+        state.congregants = PREVIEW_DATA.congregants.map(function (c) { return Object.assign({}, c); });
+        state.bills = PREVIEW_DATA.bills.map(function (b) { return Object.assign({}, b); });
+        state.funds = PREVIEW_DATA.funds.map(function (f) { return Object.assign({}, f); });
+        state.cases = PREVIEW_DATA.cases.map(function (c) { return Object.assign({}, c); });
+      }
+
+      function populateSelectOptions() {
+        const congSel = document.getElementById('caseCongregantSelect');
+        if (congSel) {
+          congSel.innerHTML = '<option value="">Select congregant...</option>' + state.congregants.map(function (c) {
+            const hh = resolveAccount(c.householdAccountId);
+            return '<option value="' + esc(c.id) + '">' + esc(c.fullName) + ' (' + esc(c.memberCode || 'MEM') + (hh ? ' · ' + esc(hh.name) : '') + ')</option>';
+          }).join('');
+        }
+
+        const vendors = getVendors();
+        const vendorOpts = vendors.map(function (v) {
+          return '<option value="' + esc(v.id) + '">' + esc(v.name) + ' (' + esc(v.accountCode || 'VND') + ')</option>';
+        }).join('');
+
+        const caseVendorSel = document.getElementById('caseBenevolenceVendorSelect');
+        if (caseVendorSel) {
+          caseVendorSel.innerHTML = '<option value="">None (Pastoral care only)</option>' + vendorOpts;
+        }
+
+        const benVendorSel = document.getElementById('benVendorSelect');
+        if (benVendorSel) {
+          benVendorSel.innerHTML = '<option value="">Select approved vendor...</option>' + vendorOpts;
+        }
+      }
+
+      function renderHeroAndFund() {
+        const visible = getRoleVisibleCases();
+        const clergyOnlyCount = visible.filter(function (c) { return c.visibilityTier === 'CLERGY_CONFIDENTIAL'; }).length;
+        const careTeamCount = visible.filter(function (c) { return c.visibilityTier === 'CARE_TEAM_RESTRICTED'; }).length;
+        const openFollowCount = visible.filter(function (c) { return c.status !== 'CLOSED'; }).length;
+
+        const heroCountEl = document.getElementById('heroVisibleCount');
+        const heroRoleNoteEl = document.getElementById('heroRoleNote');
+        const privacyPillEl = document.getElementById('heroPrivacyPill');
+        const privacyTextEl = document.getElementById('heroPrivacyPillText');
+
+        if (state.activeRole === 'UNAUTHORIZED') {
+          heroCountEl.textContent = '0 Visible Cases';
+          heroRoleNoteEl.textContent = 'Blocked for Finance / Youth / Coordinator roles';
+          privacyPillEl.classList.add('locked');
+          privacyTextEl.textContent = 'Clergy Privilege Lock Enforced';
+        } else if (state.activeRole === 'CARE_TEAM') {
+          heroCountEl.textContent = visible.length + ' Visible Case' + (visible.length === 1 ? '' : 's');
+          heroRoleNoteEl.textContent = 'Care Team ACL · CLERGY_CONFIDENTIAL cases hidden';
+          privacyPillEl.classList.remove('locked');
+          privacyTextEl.textContent = '0 Clergy-Only Leaks · AI RAG Excluded';
+        } else {
+          heroCountEl.textContent = visible.length + ' Visible Case' + (visible.length === 1 ? '' : 's');
+          heroRoleNoteEl.textContent = 'Ordained Clergy ACL · Full pastoral vault unlocked';
+          privacyPillEl.classList.remove('locked');
+          privacyTextEl.textContent = '0 Unauthorized Exposures · AI RAG Excluded';
+        }
+
+        document.getElementById('statClergyOnlyCount').textContent = String(clergyOnlyCount);
+        document.getElementById('statCareTeamCount').textContent = String(careTeamCount);
+        document.getElementById('statOpenFollowUpCount').textContent = String(openFollowCount);
+
+        const benFund = state.funds.find(function (f) { return f.fundCode === 'FUND-BEN-02'; }) || state.funds[0];
+        if (benFund) {
+          document.getElementById('fundCodeLabel').textContent = (benFund.fundCode || 'FUND-BEN-02') + ' · Restricted Mercy Fund';
+          document.getElementById('fundNameLabel').textContent = benFund.name || 'Benevolence & Mercy Care Fund';
+          document.getElementById('fundAvailableAmt').textContent = fmtCurrency(benFund.availableRestrictedBalance || 0, benFund.currencyCode);
+        }
+
+        const benCases = state.cases.filter(function (c) { return Number(c.benevolenceRequestedAmt || 0) > 0; });
+        const totalAid = benCases.reduce(function (sum, c) { return sum + Number(c.benevolenceRequestedAmt || 0); }, 0);
+        document.getElementById('activeBenevolenceTotal').textContent = fmtCurrency(totalAid, 'USD');
+        document.getElementById('activeBenevolenceSub').textContent = benCases.length + ' direct-to-vendor request' + (benCases.length === 1 ? '' : 's');
+      }
+
+      function renderActiveFilterTags() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        if (!bar) return;
+        const chips = [];
+
+        if (state.filters.search.trim()) {
+          chips.push({
+            key: 'search',
+            label: 'Search: "' + state.filters.search.trim() + '"'
+          });
+        }
+        if (state.filters.category !== 'ALL') {
+          const catLbl = (CATEGORY_META[state.filters.category] || {}).label || state.filters.category;
+          chips.push({ key: 'category', label: 'Category: "' + catLbl + '"' });
+        }
+        if (state.filters.tier !== 'ALL') {
+          const tierLbl = (TIER_META[state.filters.tier] || {}).label || state.filters.tier;
+          chips.push({ key: 'tier', label: 'Tier: "' + tierLbl + '"' });
+        }
+        if (state.filters.status !== 'ALL') {
+          const stLbl = (STATUS_META[state.filters.status] || {}).label || state.filters.status;
+          chips.push({ key: 'status', label: 'Status: "' + stLbl + '"' });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        bar.innerHTML =
+          '<span class="active-label">Active:</span>' +
+          chips.map(function (ch) {
+            return '<span class="filter-chip">' +
+              '<span>' + esc(ch.label) + '</span>' +
+              '<button type="button" data-clear-filter="' + esc(ch.key) + '" aria-label="Remove ' + esc(ch.label) + ' filter">' +
+              '<i class="fas fa-times" aria-hidden="true"></i>' +
+              '</button>' +
+              '</span>';
+          }).join('') +
+          '<button type="button" class="clear-all-btn" id="btnClearAllFilters">' +
+          '<i class="fas fa-times-circle" aria-hidden="true"></i>' +
+          '<span>Clear all</span>' +
+          '</button>';
+      }
+
+      window.clearAllFilters = function () {
+        state.filters = { search: '', category: 'ALL', tier: 'ALL', status: 'ALL' };
+        document.getElementById('searchInput').value = '';
+        document.getElementById('filterCategory').value = 'ALL';
+        document.getElementById('filterTier').value = 'ALL';
+        syncStatusPills();
+        renderAll();
+      };
+
+      function syncStatusPills() {
+        document.querySelectorAll('#statusFilterPills .status-pill-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.status === state.filters.status);
+        });
+      }
+
+      function renderUnauthorizedState() {
+        const container = document.getElementById('unauthorizedRedactedBills');
+        if (!container) return;
+        const benBills = state.bills.filter(function (b) {
+          return String(b.billNumber || '').startsWith('BILL-BEN-') || String(b.category || '').toLowerCase().includes('benevolence');
+        });
+
+        container.innerHTML = benBills.map(function (bill) {
+          const vendor = resolveAccount(bill.supplierId);
+          const statusTone = bill.status === 'APPROVED' || bill.status === 'PAID' ? 'tag-success' : 'tag-warning';
+          return '<article class="redacted-bill-card">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+              '<strong style="font-size:14px;">' + esc(bill.billNumber) + '</strong>' +
+              '<span class="tag ' + statusTone + '">' + esc(bill.status) + '</span>' +
+            '</div>' +
+            '<div style="font-size:13px;font-weight:600;color:var(--ink);">' + esc(vendor ? vendor.name : 'Approved Vendor') + ' <span style="color:var(--muted);font-weight:500;">(' + esc(bill.vendorNumber || (vendor ? vendor.accountCode : 'VND')) + ')</span></div>' +
+            '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">' +
+              '<span class="tabular" style="font-size:18px;font-weight:700;color:var(--ink);">' + esc(fmtCurrency(bill.totalAmount, bill.currency)) + '</span>' +
+              '<span style="font-size:11.5px;color:var(--muted);">Due ' + esc(bill.dueDate || 'Net 15') + '</span>' +
+            '</div>' +
+            '<div style="font-size:12px;color:var(--ink-secondary);padding-top:6px;border-top:1px dashed var(--line);">' + esc(bill.notes) + '</div>' +
+            '<div class="redacted-bar"><i class="fas fa-lock" aria-hidden="true"></i><span>PASTORAL COUNSELING SUMMARY REDACTED</span></div>' +
+          '</article>';
+        }).join('');
+      }
+
+      function renderQueueAndInspector() {
+        const isBlocked = state.activeRole === 'UNAUTHORIZED';
+        document.getElementById('filterPanel').hidden = isBlocked;
+        document.getElementById('vaultSplitPane').hidden = isBlocked;
+        document.getElementById('aclBlockedState').hidden = !isBlocked;
+        document.getElementById('btnNewCase').hidden = isBlocked;
+
+        if (isBlocked) {
+          renderUnauthorizedState();
+          return;
+        }
+
+        const filtered = getFilteredCases();
+        const badge = document.getElementById('queueCountBadge');
+        badge.textContent = filtered.length + ' case' + (filtered.length === 1 ? '' : 's');
+
+        const queueList = document.getElementById('caseQueueList');
+        const emptyQueue = document.getElementById('emptyQueueState');
+        const inspectorGrid = document.getElementById('caseInspectorGrid');
+
+        if (filtered.length === 0) {
+          queueList.innerHTML = '';
+          emptyQueue.hidden = false;
+          inspectorGrid.hidden = true;
+          return;
+        }
+
+        emptyQueue.hidden = true;
+        inspectorGrid.hidden = false;
+
+        if (!filtered.some(function (c) { return c.id === state.selectedCaseId; })) {
+          state.selectedCaseId = filtered[0].id;
+        }
+
+        queueList.innerHTML = filtered.map(function (c) {
+          const person = resolveCongregant(c.congregantId);
+          const hh = person ? resolveAccount(person.householdAccountId) : null;
+          const cat = CATEGORY_META[c.careCategory] || { label: c.careCategory, icon: 'fa-folder', tone: 'tag-neutral' };
+          const tier = TIER_META[c.visibilityTier] || { label: c.visibilityTier, tone: 'tag-neutral', icon: 'fa-lock' };
+          const st = STATUS_META[c.status] || { label: c.status, tone: 'tag-neutral' };
+          const isSelected = c.id === state.selectedCaseId;
+          const amt = Number(c.benevolenceRequestedAmt || 0);
+
+          return '<button type="button" class="case-queue-card' + (isSelected ? ' selected' : '') + '" data-select-case="' + esc(c.id) + '">' +
+            '<div class="queue-card-top">' +
+              '<span class="case-code-badge tabular">' + esc(c.caseNumber) + '</span>' +
+              '<span class="tag ' + st.tone + '">' + esc(st.label) + '</span>' +
+            '</div>' +
+            '<div class="queue-person-row">' +
+              '<span class="queue-person-name">' + esc(person ? person.fullName : 'Congregant') + '</span>' +
+              '<span class="queue-household">' + esc(hh ? hh.name : '') + '</span>' +
+            '</div>' +
+            '<div class="queue-summary-clamp">' + esc(c.confidentialSummary) + '</div>' +
+            '<div class="queue-tags-row">' +
+              '<div class="queue-tags-left">' +
+                '<span class="tag ' + cat.tone + '"><i class="fas ' + cat.icon + '" aria-hidden="true"></i><span>' + esc(cat.label) + '</span></span>' +
+                '<span class="tag ' + tier.tone + '"><i class="fas ' + tier.icon + '" aria-hidden="true"></i><span>' + esc(c.visibilityTier === 'CLERGY_CONFIDENTIAL' ? 'Clergy Only' : 'Care Team') + '</span></span>' +
+              '</div>' +
+              (amt > 0 ? '<span class="benevolence-amt-pill tabular">' + esc(fmtCurrency(amt, c.currencyCode)) + '</span>' : '') +
+            '</div>' +
+          '</button>';
+        }).join('');
+
+        const selected = filtered.find(function (c) { return c.id === state.selectedCaseId; }) || filtered[0];
+        renderInspectorDossier(selected);
+        renderBenevolenceRail(selected);
+        renderAclMatrix(selected);
+      }
+
+      function renderInspectorDossier(c) {
+        const person = resolveCongregant(c.congregantId);
+        const hh = person ? resolveAccount(person.householdAccountId) : null;
+        const clergy = resolveClergy(c.assignedClergyUserId);
+        const cat = CATEGORY_META[c.careCategory] || { label: c.careCategory, icon: 'fa-folder', tone: 'tag-neutral' };
+        const tier = TIER_META[c.visibilityTier] || { label: c.visibilityTier, tone: 'tag-neutral', icon: 'fa-lock' };
+        const st = STATUS_META[c.status] || { label: c.status, tone: 'tag-neutral' };
+
+        document.getElementById('dossierHead').innerHTML =
+          '<div class="dossier-title-group">' +
+            '<div class="dossier-code-row">' +
+              '<span class="dossier-case-num tabular">' + esc(c.caseNumber) + '</span>' +
+              '<span class="tag ' + tier.tone + '"><i class="fas ' + tier.icon + '" aria-hidden="true"></i><span>' + esc(tier.label) + '</span></span>' +
+              '<span class="tag ' + cat.tone + '"><i class="fas ' + cat.icon + '" aria-hidden="true"></i><span>' + esc(cat.label) + '</span></span>' +
+              '<span class="tag ' + st.tone + '">' + esc(st.label) + '</span>' +
+            '</div>' +
+            '<div style="font-size:12px;color:var(--muted);">Record Version <span class="tabular">v' + esc(c.version || 1) + '</span> · Server-side visibility interceptor active</div>' +
+          '</div>' +
+          '<div class="dossier-actions">' +
+            '<button type="button" class="btn sm" data-action="edit-case" data-case-id="' + esc(c.id) + '">' +
+              '<i class="fas fa-edit mr-1" aria-hidden="true"></i><span>Edit</span>' +
+            '</button>' +
+            '<button type="button" class="btn sm danger-ghost icon-only" data-action="delete-case" data-case-id="' + esc(c.id) + '" title="Delete" aria-label="Delete">' +
+              '<i class="fas fa-trash-alt" aria-hidden="true"></i>' +
+            '</button>' +
+          '</div>';
+
+        const steps = [
+          { key: 'OPEN', label: 'Open' },
+          { key: 'FOLLOW_UP_SCHEDULED', label: 'Follow-Up' },
+          { key: 'AID_PENDING_APPROVAL', label: 'Aid Pending' },
+          { key: 'CLOSED', label: 'Closed' }
+        ];
+
+        const linkedBill = c.benevolenceBillId ? resolveBill(c.benevolenceBillId) : null;
+        const timelineItems = [
+          {
+            icon: 'fa-lock',
+            title: 'Vault Case Opened (' + c.caseNumber + ')',
+            meta: 'Assigned to ' + clergy.name + ' · Tier: ' + c.visibilityTier
+          }
+        ];
+        if (Number(c.benevolenceRequestedAmt || 0) > 0) {
+          const vendor = resolveAccount(c.payeeVendorAccountId);
+          timelineItems.push({
+            icon: 'fa-file-invoice-dollar',
+            title: 'Redacted Benevolence Request (' + fmtCurrency(c.benevolenceRequestedAmt, c.currencyCode) + ')',
+            meta: 'Direct payee: ' + (vendor ? vendor.name : 'Approved Vendor') + (linkedBill ? ' · ' + linkedBill.billNumber + ' (' + linkedBill.status + ')' : ' · Ready to dispatch')
+          });
+        }
+        if (c.status === 'CLOSED') {
+          timelineItems.push({
+            icon: 'fa-check',
+            title: 'Pastoral Follow-Up Completed & Case Closed',
+            meta: 'Archived inside clergy-only encrypted storage'
+          });
+        }
+
+        document.getElementById('dossierBody').innerHTML =
+          '<div class="subject-banner">' +
+            '<div class="subject-identity">' +
+              '<div class="avatar">' + esc(initialsOf(person ? person.fullName : 'PC')) + '</div>' +
+              '<div>' +
+                '<button type="button" class="primary-id-link" data-nav-congregant="' + esc(c.congregantId) + '">' + esc(person ? person.fullName : 'Congregant Profile') + '</button>' +
+                '<div class="subject-sub">' + esc(person ? person.memberCode : 'MEM') + (hh ? ' · ' + esc(hh.name) + ' (' + esc(hh.accountCode) + ')' : '') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="clergy-owner-chip">' +
+              '<span>Assigned Clergy</span>' +
+              '<strong>' + esc(clergy.name) + '</strong>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="status-stepper-box">' +
+            '<div class="section-label"><span>Case Lifecycle Transition</span><span style="font-weight:500;text-transform:none;">Click any stage to update</span></div>' +
+            '<div class="stepper-row">' +
+              steps.map(function (s) {
+                return '<button type="button" class="step-btn' + (c.status === s.key ? ' active' : '') + '" data-set-status="' + esc(s.key) + '" data-case-id="' + esc(c.id) + '">' + esc(s.label) + '</button>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+
+          '<div class="narrative-vault-box">' +
+            '<div class="section-label">' +
+              '<span><i class="fas fa-shield-halved" style="color:var(--accent);margin-right:5px;" aria-hidden="true"></i>Confidential Pastoral Narrative</span>' +
+              '<span class="tag tag-primary">Excluded from AI RAG</span>' +
+            '</div>' +
+            '<p class="narrative-text">' + esc(c.confidentialSummary) + '</p>' +
+            '<form class="note-append-form" id="appendNoteForm">' +
+              '<input type="text" id="appendNoteInput" placeholder="Append private clergy follow-up note..." aria-label="Append private clergy follow-up note" />' +
+              '<button type="submit" class="btn sm" id="btnAppendNote">Add Note</button>' +
+            '</form>' +
+          '</div>' +
+
+          '<div>' +
+            '<div class="section-label" style="margin-bottom:8px;"><span>Vault Audit &amp; Handoff Timeline</span></div>' +
+            '<div class="timeline-list">' +
+              timelineItems.map(function (it) {
+                return '<div class="timeline-item">' +
+                  '<div class="timeline-dot"><i class="fas ' + it.icon + '" aria-hidden="true"></i></div>' +
+                  '<div><div style="font-weight:600;color:var(--ink);">' + esc(it.title) + '</div><div style="color:var(--muted);">' + esc(it.meta) + '</div></div>' +
+                '</div>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+      }
+
+      function renderBenevolenceRail(c) {
+        const rail = document.getElementById('benevolenceRailCard');
+        const amt = Number(c.benevolenceRequestedAmt || 0);
+        const vendor = c.payeeVendorAccountId ? resolveAccount(c.payeeVendorAccountId) : null;
+        const bill = c.benevolenceBillId ? resolveBill(c.benevolenceBillId) : null;
+
+        if (amt <= 0) {
+          rail.innerHTML =
+            '<div class="rail-card-head">' +
+              '<h3><i class="fas fa-hand-holding-dollar" style="color:var(--accent);" aria-hidden="true"></i><span>Benevolence Direct Pay</span></h3>' +
+              '<span class="tag tag-neutral">None Requested</span>' +
+            '</div>' +
+            '<div class="rail-card-body">' +
+              '<p style="margin:0;font-size:12.5px;color:var(--muted);">Need to pay an electric utility, landlord, or emergency vendor on this family\'s behalf? Dispatch a redacted Home <code style="font-size:11px;">WorkItem</code> without exposing pastoral notes.</p>' +
+              '<button type="button" class="btn primary sm" data-action="open-benevolence" data-case-id="' + esc(c.id) + '" style="color: #ffffff !important;">' +
+                '<i class="fas fa-paper-plane" aria-hidden="true"></i><span>+ Request Direct-to-Vendor Aid</span>' +
+              '</button>' +
+            '</div>';
+          return;
+        }
+
+        const billStatusTone = bill && (bill.status === 'APPROVED' || bill.status === 'PAID') ? 'tag-success' : 'tag-warning';
+        const billNotes = bill && bill.notes
+          ? bill.notes
+          : ('Direct vendor assistance disbursement for Benevolence Reference ' + c.caseNumber + '.');
+
+        let actionHtml = '';
+        if (!bill) {
+          actionHtml = '<button type="button" class="btn primary sm" data-action="dispatch-redacted-bill" data-case-id="' + esc(c.id) + '" style="color: #ffffff !important;">' +
+            '<i class="fas fa-paper-plane" aria-hidden="true"></i><span>Dispatch Redacted WorkItem</span>' +
+          '</button>';
+        } else if (bill.status === 'PENDING_APPROVAL' || c.status === 'AID_PENDING_APPROVAL') {
+          actionHtml = '<button type="button" class="btn ok-ghost sm" data-action="approve-benevolence-bill" data-case-id="' + esc(c.id) + '">' +
+            '<i class="fas fa-check-circle" aria-hidden="true"></i><span>Approve &amp; Schedule Bill (' + esc(bill.billNumber) + ')</span>' +
+          '</button>';
+        }
+
+        rail.innerHTML =
+          '<div class="rail-card-head">' +
+            '<h3><i class="fas fa-file-shield" style="color:var(--warn);" aria-hidden="true"></i><span>Redacted AP Handoff</span></h3>' +
+            (bill ? '<span class="tag ' + billStatusTone + '">' + esc(bill.billNumber) + '</span>' : '<span class="tag tag-warning">Draft Aid</span>') +
+          '</div>' +
+          '<div class="rail-card-body">' +
+            '<div class="vendor-payout-summary">' +
+              '<div class="vendor-payout-amt tabular">' + esc(fmtCurrency(amt, c.currencyCode || 'USD')) + '</div>' +
+              '<div class="vendor-payout-payee">' + esc(vendor ? vendor.name : 'Approved Direct Vendor') + ' (' + esc(vendor ? vendor.accountCode : 'VND') + ')</div>' +
+              '<div style="font-size:11.5px;color:var(--ink-secondary);">' +
+                (bill ? ('Bill Status: ' + esc(bill.status) + ' · Payment: ' + esc(bill.paymentStatus || 'UNPAID')) : 'Ready to route to Finance via redacted Home WorkItem') +
+              '</div>' +
+            '</div>' +
+
+            '<div class="redaction-sheet">' +
+              '<div class="redaction-sheet-title">' +
+                '<span>Finance Redaction Preview</span>' +
+                '<span class="tag tag-success">Safe</span>' +
+              '</div>' +
+              '<div class="redaction-row">' +
+                '<span class="redaction-key">Case Reference</span>' +
+                '<span class="redaction-val tabular">' + esc(c.caseNumber) + '</span>' +
+              '</div>' +
+              '<div class="redaction-row">' +
+                '<span class="redaction-key">Payee Account</span>' +
+                '<span class="redaction-val">' + esc(vendor ? vendor.name + ' (' + vendor.accountCode + ')' : 'Approved Vendor') + '</span>' +
+              '</div>' +
+              '<div class="redaction-row">' +
+                '<span class="redaction-key">AP Bill Memo</span>' +
+                '<span class="redaction-val">' + esc(billNotes) + '</span>' +
+              '</div>' +
+              '<div class="redaction-row">' +
+                '<span class="redaction-key">Pastoral Narrative</span>' +
+                '<span class="redacted-bar"><i class="fas fa-lock" aria-hidden="true"></i><span>[REDACTED BY CLERGY PRIVILEGE]</span></span>' +
+              '</div>' +
+            '</div>' +
+
+            '<div style="display:flex;flex-direction:column;gap:7px;">' +
+              actionHtml +
+              '<button type="button" class="btn sm" data-action="open-benevolence" data-case-id="' + esc(c.id) + '">' +
+                '<i class="fas fa-pen-to-square" aria-hidden="true"></i><span>Modify Direct Vendor Aid</span>' +
+              '</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      function renderAclMatrix(c) {
+        const card = document.getElementById('aclMatrixCard');
+        const isClergyOnly = c.visibilityTier === 'CLERGY_CONFIDENTIAL';
+        card.innerHTML =
+          '<div class="rail-card-head">' +
+            '<h3><i class="fas fa-user-lock" style="color:var(--accent);" aria-hidden="true"></i><span>Record ACL Boundaries</span></h3>' +
+          '</div>' +
+          '<div class="rail-card-body">' +
+            '<div class="acl-matrix-list">' +
+              '<div class="acl-row"><span>Ordained Clergy</span><span class="tag tag-success">Full Access</span></div>' +
+              '<div class="acl-row"><span>Care Team Leaders</span><span class="tag ' + (isClergyOnly ? 'tag-danger' : 'tag-info') + '">' + (isClergyOnly ? 'Hidden' : 'Visible') + '</span></div>' +
+              '<div class="acl-row"><span>Finance / Youth / Staff</span><span class="tag tag-danger">Blocked (0 Rows)</span></div>' +
+              '<div class="acl-row"><span>Workspace AI Prompts</span><span class="tag tag-danger">Hard Wall Excluded</span></div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      function renderAll() {
+        renderHeroAndFund();
+        renderActiveFilterTags();
+        renderQueueAndInspector();
+      }
+
+      function openCaseModal(caseRecord) {
+        const dialog = document.getElementById('caseModal');
+        const title = document.getElementById('caseModalTitle');
+        const form = document.getElementById('caseForm');
+        form.reset();
+        resetValidationState(form);
+
+        if (caseRecord) {
+          state.editingCaseId = caseRecord.id;
+          title.textContent = 'Edit Pastoral Case ' + caseRecord.caseNumber;
+          document.getElementById('caseCongregantSelect').value = caseRecord.congregantId || '';
+          document.getElementById('caseCategorySelect').value = caseRecord.careCategory || 'HOSPITAL_VISIT';
+          document.getElementById('caseVisibilitySelect').value = caseRecord.visibilityTier || 'CLERGY_CONFIDENTIAL';
+          const clergy = resolveClergy(caseRecord.assignedClergyUserId);
+          document.getElementById('caseClergySelect').value = clergy.id || 'prev-clergy-brooks';
+          document.getElementById('caseSummaryInput').value = caseRecord.confidentialSummary || '';
+          document.getElementById('caseBenevolenceVendorSelect').value = caseRecord.payeeVendorAccountId || '';
+          document.getElementById('caseBenevolenceAmtInput').value = String(caseRecord.benevolenceRequestedAmt || 0);
+        } else {
+          state.editingCaseId = null;
+          title.textContent = 'Log Confidential Pastoral Case';
+          document.getElementById('caseCategorySelect').value = 'HOSPITAL_VISIT';
+          document.getElementById('caseVisibilitySelect').value = 'CLERGY_CONFIDENTIAL';
+          document.getElementById('caseClergySelect').value = 'prev-clergy-brooks';
+          document.getElementById('caseBenevolenceAmtInput').value = '0';
+        }
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+      }
+
+      function openBenevolenceModal(caseRecord) {
+        if (!caseRecord) return;
+        const dialog = document.getElementById('benevolenceModal');
+        const form = document.getElementById('benevolenceForm');
+        form.reset();
+        resetValidationState(form);
+
+        state.benevolenceTargetCaseId = caseRecord.id;
+        document.getElementById('benModalCaseRef').textContent = caseRecord.caseNumber;
+        const vendors = getVendors();
+        document.getElementById('benVendorSelect').value = caseRecord.payeeVendorAccountId || (vendors[0] ? vendors[0].id : '');
+        document.getElementById('benAmountInput').value = String(Number(caseRecord.benevolenceRequestedAmt || 650).toFixed(2));
+        document.getElementById('benAccountRefInput').value = 'Account #8839-441';
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+      }
+
+      function openConfirmDelete(caseRecord) {
+        if (!caseRecord) return;
+        const dialog = document.getElementById('confirmDialog');
+        document.getElementById('confirmDialogMessage').textContent =
+          'Are you sure you want to delete confidential pastoral case "' + caseRecord.caseNumber + '"? This removes the case from the clergy vault.';
+        state.pendingConfirmFn = async function () {
+          const targetId = caseRecord.id;
+          const prev = state.cases.slice();
+          state.cases = state.cases.filter(function (item) { return item.id !== targetId; });
+          if (state.selectedCaseId === targetId) {
+            state.selectedCaseId = state.cases[0] ? state.cases[0].id : null;
+          }
+          renderAll();
+
+          try {
+            if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function' && !String(targetId).startsWith('prev-')) {
+              await window.rapiderApi.deleteById('IndPastoralCareCase', targetId);
+            }
+            clearSwrCaches();
+            if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'IndPastoralCareCase', id: targetId });
+            }
+            showToast('Deleted pastoral case ' + caseRecord.caseNumber + '.', 'success');
+          } catch (err) {
+            state.cases = prev;
+            renderAll();
+            showToast('Could not delete case: ' + (err && err.message ? err.message : 'network error'), 'error');
+          }
+        };
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+      }
+
+      async function transitionCaseStatus(caseId, newStatus) {
+        const idx = state.cases.findIndex(function (c) { return c.id === caseId; });
+        if (idx === -1) return;
+        const prev = Object.assign({}, state.cases[idx]);
+        const nextVersion = Number(prev.version || 1) + 1;
+        state.cases[idx] = Object.assign({}, prev, { status: newStatus, version: nextVersion });
+        renderAll();
+
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function' && !String(caseId).startsWith('prev-')) {
+            await window.rapiderApi.updateById('IndPastoralCareCase', caseId, { status: newStatus, version: nextVersion });
+          }
+          clearSwrCaches();
+          showToast('Updated ' + prev.caseNumber + ' to ' + ((STATUS_META[newStatus] || {}).label || newStatus) + '.', 'success');
+        } catch (err) {
+          state.cases[idx] = prev;
+          renderAll();
+          showToast('Status update failed: ' + (err && err.message ? err.message : 'error'), 'error');
+        }
+      }
+
+      async function dispatchOrUpdateBenevolence(caseRecord, vendorId, amount, accountRef) {
+        const vendor = resolveAccount(vendorId);
+        const billNum = nextBillNumber();
+        const billNote = 'Direct assistance disbursement for Benevolence Reference ' + caseRecord.caseNumber + ' (' + accountRef + ').';
+        const billPayload = {
+          billNumber: billNum,
+          supplierId: vendorId,
+          vendorNumber: vendor ? vendor.accountCode : 'VND-BEN',
+          poNumber: 'BEN-' + caseRecord.caseNumber,
+          billDate: new Date().toISOString().slice(0, 10),
+          dueDate: new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10),
+          currency: 'USD',
+          subtotal: amount,
+          taxAmount: 0,
+          totalAmount: amount,
+          status: 'PENDING_APPROVAL',
+          matchedStatus: 'MATCHED',
+          approvalStatus: 'PENDING',
+          paymentStatus: 'UNPAID',
+          category: 'Benevolence Direct Aid',
+          notes: billNote,
+          isDeleted: false
+        };
+
+        let createdBill = Object.assign({ id: 'prev-bill-' + Date.now() }, billPayload);
+        if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+          try {
+            const res = await window.rapiderApi.create('FinSupplierBill', billPayload);
+            if (res && res.id) createdBill = res;
+          } catch (_) {}
+        }
+        state.bills.unshift(createdBill);
+
+        const nextVer = Number(caseRecord.version || 1) + 1;
+        const patch = {
+          benevolenceRequestedAmt: amount,
+          currencyCode: 'USD',
+          payeeVendorAccountId: vendorId,
+          benevolenceBillId: createdBill.id,
+          benevolenceWorkItemId: 'wi-' + Date.now(),
+          status: 'AID_PENDING_APPROVAL',
+          version: nextVer
+        };
+
+        state.cases = state.cases.map(function (c) {
+          return c.id === caseRecord.id ? Object.assign({}, c, patch) : c;
+        });
+
+        if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function' && !String(caseRecord.id).startsWith('prev-')) {
+          try {
+            await window.rapiderApi.updateById('IndPastoralCareCase', caseRecord.id, patch);
+          } catch (_) {}
+        }
+        clearSwrCaches();
+        renderAll();
+        showToast('Dispatched redacted ' + billNum + ' (' + fmtCurrency(amount, 'USD') + ') to ' + (vendor ? vendor.name : 'vendor') + ' with 0 pastoral notes exposed.', 'success');
+      }
+
+      async function approveLinkedBenevolenceBill(caseRecord) {
+        const bill = resolveBill(caseRecord.benevolenceBillId);
+        if (!bill) return;
+        const billPatch = { status: 'APPROVED', approvalStatus: 'APPROVED', paymentStatus: 'SCHEDULED' };
+        state.bills = state.bills.map(function (b) {
+          return b.id === bill.id ? Object.assign({}, b, billPatch) : b;
+        });
+
+        const casePatch = { status: 'FOLLOW_UP_SCHEDULED', version: Number(caseRecord.version || 1) + 1 };
+        state.cases = state.cases.map(function (c) {
+          return c.id === caseRecord.id ? Object.assign({}, c, casePatch) : c;
+        });
+        renderAll();
+
+        if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+          try {
+            if (!String(bill.id).startsWith('prev-')) await window.rapiderApi.updateById('FinSupplierBill', bill.id, billPatch);
+            if (!String(caseRecord.id).startsWith('prev-')) await window.rapiderApi.updateById('IndPastoralCareCase', caseRecord.id, casePatch);
+          } catch (_) {}
+        }
+        clearSwrCaches();
+        showToast(bill.billNumber + ' approved and scheduled for direct vendor payment.', 'success');
+      }
+
+      // Consistent ARIA + post-interaction validation (modern-web-guidance: validate-input-after-interaction)
+      const announcer = document.createElement('div');
+      announcer.setAttribute('aria-live', 'polite');
+      announcer.classList.add('visually-hidden');
+      document.body.appendChild(announcer);
+      let announceTimer;
+
+      function linkError(el, shown) {
+        const errorId = el.dataset ? el.dataset.error : '';
+        if (!errorId) return;
+        const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(function (id) { return id && id !== errorId; });
+        if (shown) ids.push(errorId);
+        if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+        else el.removeAttribute('aria-describedby');
+      }
+
+      function resetValidationState(form) {
+        if (!form) return;
+        form.querySelectorAll('input, select, textarea').forEach(function (el) {
+          el.classList.remove('user-invalid-fallback');
+          el.setAttribute('aria-invalid', 'false');
+          linkError(el, false);
+        });
+      }
+
+      function setupAccessibleValidation(form) {
+        if (!form) return;
+        const dirtyState = new WeakMap();
+        const syncEl = function (el, forceShow, announce) {
+          if (!el || !el.checkValidity) return true;
+          const valid = el.validity.valid;
+          const st = dirtyState.get(el) || { interacted: false, blurred: false };
+          const shouldShow = forceShow || (st.interacted && st.blurred);
+          if (!shouldShow && valid) {
+            el.classList.remove('user-invalid-fallback');
+            el.setAttribute('aria-invalid', 'false');
+            linkError(el, false);
+            return true;
+          }
+          if (shouldShow) {
+            el.classList.toggle('user-invalid-fallback', !valid);
+            el.setAttribute('aria-invalid', valid ? 'false' : 'true');
+            linkError(el, !valid);
+            if (!valid && announce && el.dataset.error) {
+              const errEl = document.getElementById(el.dataset.error);
+              if (errEl) {
+                clearTimeout(announceTimer);
+                announceTimer = setTimeout(function () { announcer.textContent = errEl.textContent.trim(); }, 350);
+              }
+            }
+          }
+          return valid;
+        };
+
+        form.querySelectorAll('input, select, textarea').forEach(function (el) {
+          el.setAttribute('aria-invalid', 'false');
+        });
+        form.addEventListener('blur', function (ev) {
+          const st = dirtyState.get(ev.target) || { interacted: false, blurred: false };
+          st.blurred = true;
+          dirtyState.set(ev.target, st);
+          if (st.interacted) syncEl(ev.target, false, true);
+        }, true);
+        form.addEventListener('input', function (ev) {
+          const st = dirtyState.get(ev.target) || { interacted: false, blurred: false };
+          st.interacted = true;
+          dirtyState.set(ev.target, st);
+          if (st.blurred) syncEl(ev.target, false, false);
+        });
+        form.addEventListener('change', function (ev) {
+          const st = dirtyState.get(ev.target) || { interacted: false, blurred: false };
+          st.interacted = true;
+          st.blurred = true;
+          dirtyState.set(ev.target, st);
+          syncEl(ev.target, true, true);
+        });
+      }
+
+      function validateFormNow(form) {
+        let firstInvalid = null;
+        form.querySelectorAll('input, select, textarea').forEach(function (el) {
+          if (!el.checkValidity) return;
+          const valid = el.validity.valid;
+          el.classList.toggle('user-invalid-fallback', !valid);
+          el.setAttribute('aria-invalid', valid ? 'false' : 'true');
+          linkError(el, !valid);
+          if (!valid && !firstInvalid) firstInvalid = el;
+        });
+        if (firstInvalid) firstInvalid.focus();
+        return !firstInvalid;
+      }
+
+      function bindLightDismissFallback() {
+        document.querySelectorAll('dialog').forEach(function (dialog) {
+          dialog.addEventListener('close', function () {
+            dialog.returnValue = '';
+          });
+        });
+
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          const outside = function (e, dialog) {
+            const r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          document.querySelectorAll('dialog[closedby="any"]').forEach(function (dialog) {
+            let pressedOutside = false;
+            dialog.addEventListener('pointerdown', function (e) { pressedOutside = outside(e, dialog); });
+            dialog.addEventListener('pointerup', function (e) {
+              if (pressedOutside && outside(e, dialog)) dialog.close();
+            });
+          });
+        }
+      }
+
+      function bindEvents() {
+        bindLightDismissFallback();
+        setupAccessibleValidation(document.getElementById('caseForm'));
+        setupAccessibleValidation(document.getElementById('benevolenceForm'));
+
+        // Role ACL Preview Switcher
+        document.getElementById('rolePreviewSwitch').addEventListener('click', function (ev) {
+          const btn = ev.target.closest('[data-role]');
+          if (!btn) return;
+          state.activeRole = btn.dataset.role;
+          document.querySelectorAll('#rolePreviewSwitch .seg-btn').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          renderAll();
+        });
+
+        document.getElementById('btnRestoreClergyRole').addEventListener('click', function () {
+          state.activeRole = 'CLERGY';
+          document.querySelectorAll('#rolePreviewSwitch .seg-btn').forEach(function (b) {
+            b.classList.toggle('active', b.dataset.role === 'CLERGY');
+          });
+          renderAll();
+        });
+
+        // Search & Filter Controls
+        document.getElementById('searchInput').addEventListener('input', function (ev) {
+          state.filters.search = ev.target.value;
+          renderAll();
+        });
+        document.getElementById('filterCategory').addEventListener('change', function (ev) {
+          state.filters.category = ev.target.value;
+          renderAll();
+        });
+        document.getElementById('filterTier').addEventListener('change', function (ev) {
+          state.filters.tier = ev.target.value;
+          renderAll();
+        });
+        document.getElementById('statusFilterPills').addEventListener('click', function (ev) {
+          const btn = ev.target.closest('[data-status]');
+          if (!btn) return;
+          state.filters.status = btn.dataset.status;
+          syncStatusPills();
+          renderAll();
+        });
+
+        document.getElementById('activeFilterTagsBar').addEventListener('click', function (ev) {
+          const clearAll = ev.target.closest('#btnClearAllFilters');
+          if (clearAll) {
+            window.clearAllFilters();
+            return;
+          }
+          const chipBtn = ev.target.closest('[data-clear-filter]');
+          if (!chipBtn) return;
+          const k = chipBtn.dataset.clearFilter;
+          if (k === 'search') {
+            state.filters.search = '';
+            document.getElementById('searchInput').value = '';
+          } else if (k === 'category') {
+            state.filters.category = 'ALL';
+            document.getElementById('filterCategory').value = 'ALL';
+          } else if (k === 'tier') {
+            state.filters.tier = 'ALL';
+            document.getElementById('filterTier').value = 'ALL';
+          } else if (k === 'status') {
+            state.filters.status = 'ALL';
+            syncStatusPills();
+          }
+          renderAll();
+        });
+
+        document.getElementById('btnEmptyResetFilters').addEventListener('click', window.clearAllFilters);
+        document.getElementById('btnEmptyNewCase').addEventListener('click', function () { openCaseModal(null); });
+        document.getElementById('btnNewCase').addEventListener('click', function () { openCaseModal(null); });
+
+        // Queue & Inspector Delegated Actions
+        document.getElementById('caseQueueList').addEventListener('click', function (ev) {
+          const card = ev.target.closest('[data-select-case]');
+          if (!card) return;
+          state.selectedCaseId = card.dataset.selectCase;
+          renderQueueAndInspector();
+        });
+
+        document.getElementById('caseInspectorGrid').addEventListener('click', function (ev) {
+          const navBtn = ev.target.closest('[data-nav-congregant]');
+          if (navBtn) {
+            navigateToCongregant(navBtn.dataset.navCongregant);
+            return;
+          }
+
+          const stepBtn = ev.target.closest('[data-set-status]');
+          if (stepBtn) {
+            transitionCaseStatus(stepBtn.dataset.caseId, stepBtn.dataset.setStatus);
+            return;
+          }
+
+          const actBtn = ev.target.closest('[data-action]');
+          if (!actBtn) return;
+          const action = actBtn.dataset.action;
+          const targetCase = state.cases.find(function (c) { return c.id === actBtn.dataset.caseId; });
+          if (!targetCase) return;
+
+          if (action === 'edit-case') openCaseModal(targetCase);
+          else if (action === 'delete-case') openConfirmDelete(targetCase);
+          else if (action === 'open-benevolence') openBenevolenceModal(targetCase);
+          else if (action === 'approve-benevolence-bill') approveLinkedBenevolenceBill(targetCase);
+          else if (action === 'dispatch-redacted-bill') {
+            dispatchOrUpdateBenevolence(
+              targetCase,
+              targetCase.payeeVendorAccountId,
+              Number(targetCase.benevolenceRequestedAmt || 0),
+              'Account #8839-441'
+            );
+          }
+        });
+
+        document.getElementById('caseInspectorGrid').addEventListener('submit', async function (ev) {
+          if (ev.target && ev.target.id === 'appendNoteForm') {
+            ev.preventDefault();
+            const input = document.getElementById('appendNoteInput');
+            const btn = document.getElementById('btnAppendNote');
+            const note = input ? input.value.trim() : '';
+            if (!note) {
+              showToast('Enter a private clergy note before saving.', 'warning');
+              return;
+            }
+            const targetCase = state.cases.find(function (c) { return c.id === state.selectedCaseId; });
+            if (!targetCase) return;
+
+            const origText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+            try {
+              const stamp = new Date().toISOString().slice(0, 10);
+              const updatedSummary = targetCase.confidentialSummary + '\n[' + stamp + ' Clergy Note] ' + note;
+              const nextVer = Number(targetCase.version || 1) + 1;
+              state.cases = state.cases.map(function (c) {
+                return c.id === targetCase.id
+                  ? Object.assign({}, c, { confidentialSummary: updatedSummary, version: nextVer })
+                  : c;
+              });
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function' && !String(targetCase.id).startsWith('prev-')) {
+                await window.rapiderApi.updateById('IndPastoralCareCase', targetCase.id, {
+                  confidentialSummary: updatedSummary,
+                  version: nextVer
+                });
+              }
+              clearSwrCaches();
+              renderAll();
+              showToast('Appended encrypted follow-up note to ' + targetCase.caseNumber + '.', 'success');
+            } finally {
+              btn.disabled = false;
+              btn.textContent = origText;
+            }
+          }
+        });
+
+        // Case Modal Form Submit
+        const caseModal = document.getElementById('caseModal');
+        document.getElementById('btnCloseCaseModal').addEventListener('click', function () { caseModal.close(); });
+        document.getElementById('btnCancelCaseModal').addEventListener('click', function () { caseModal.close(); });
+        document.getElementById('caseForm').addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          if (!validateFormNow(ev.target)) return;
+
+          const btn = document.getElementById('btnSaveCase');
+          const origText = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Saving...';
+
+          try {
+            const congId = document.getElementById('caseCongregantSelect').value;
+            const category = document.getElementById('caseCategorySelect').value;
+            const tier = document.getElementById('caseVisibilitySelect').value;
+            const clergyId = document.getElementById('caseClergySelect').value;
+            const summary = document.getElementById('caseSummaryInput').value.trim();
+            const vendorId = document.getElementById('caseBenevolenceVendorSelect').value || null;
+            const reqAmt = Math.max(0, Number(document.getElementById('caseBenevolenceAmtInput').value || 0));
+
+            if (state.editingCaseId) {
+              const existing = state.cases.find(function (c) { return c.id === state.editingCaseId; });
+              const nextVer = Number((existing && existing.version) || 1) + 1;
+              const patch = {
+                congregantId: congId,
+                careCategory: category,
+                visibilityTier: tier,
+                assignedClergyUserId: clergyId,
+                confidentialSummary: summary,
+                payeeVendorAccountId: reqAmt > 0 ? vendorId : null,
+                benevolenceRequestedAmt: reqAmt,
+                version: nextVer
+              };
+              state.cases = state.cases.map(function (c) {
+                return c.id === state.editingCaseId ? Object.assign({}, c, patch) : c;
+              });
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function' && !String(state.editingCaseId).startsWith('prev-')) {
+                await window.rapiderApi.updateById('IndPastoralCareCase', state.editingCaseId, patch);
+              }
+              showToast('Updated pastoral case ' + (existing ? existing.caseNumber : '') + '.', 'success');
+            } else {
+              const newCaseNum = nextCaseNumber();
+              const payload = {
+                caseNumber: newCaseNum,
+                careCategory: category,
+                visibilityTier: tier,
+                confidentialSummary: summary,
+                benevolenceRequestedAmt: reqAmt,
+                currencyCode: 'USD',
+                payeeVendorAccountId: reqAmt > 0 ? vendorId : null,
+                congregantId: congId,
+                assignedClergyUserId: clergyId,
+                benevolenceWorkItemId: null,
+                benevolenceBillId: null,
+                status: reqAmt > 0 ? 'AID_PENDING_APPROVAL' : 'OPEN',
+                version: 1,
+                isDeleted: false
+              };
+              let created = Object.assign({ id: 'prev-care-' + Date.now() }, payload);
+              if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+                const res = await window.rapiderApi.create('IndPastoralCareCase', payload);
+                if (res && res.id) created = res;
+              }
+              state.cases.unshift(created);
+              state.selectedCaseId = created.id;
+              showToast('Logged confidential case ' + newCaseNum + '.', 'success');
+            }
+
+            clearSwrCaches();
+            if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'IndPastoralCareCase' });
+            }
+            renderAll();
+            caseModal.close();
+          } catch (err) {
+            showToast('Could not save case: ' + (err && err.message ? err.message : 'error'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = origText;
+          }
+        });
+
+        // Benevolence Aid Modal Events
+        const benevolenceModal = document.getElementById('benevolenceModal');
+        document.getElementById('btnCloseBenevolenceModal').addEventListener('click', function () { benevolenceModal.close(); });
+        document.getElementById('btnCancelBenevolenceModal').addEventListener('click', function () { benevolenceModal.close(); });
+        document.getElementById('benevolenceForm').addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          if (!validateFormNow(ev.target)) return;
+
+          const btn = document.getElementById('btnSubmitBenevolence');
+          const origText = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Dispatching...';
+          try {
+            const targetCase = state.cases.find(function (c) { return c.id === state.benevolenceTargetCaseId; });
+            if (!targetCase) return;
+            const vendorId = document.getElementById('benVendorSelect').value;
+            const amount = Number(document.getElementById('benAmountInput').value || 0);
+            const accountRef = document.getElementById('benAccountRefInput').value.trim();
+
+            const benFund = state.funds.find(function (f) { return f.fundCode === 'FUND-BEN-02'; }) || state.funds[0];
+            if (benFund && amount > Number(benFund.availableRestrictedBalance || 0)) {
+              showToast('Amount exceeds available FUND-BEN-02 balance (' + fmtCurrency(benFund.availableRestrictedBalance, 'USD') + ').', 'warning');
+              return;
+            }
+
+            await dispatchOrUpdateBenevolence(targetCase, vendorId, amount, accountRef);
+            benevolenceModal.close();
+          } finally {
+            btn.disabled = false;
+            btn.textContent = origText;
+          }
+        });
+
+        // Confirm Delete Dialog Events
+        const confirmDialog = document.getElementById('confirmDialog');
+        document.getElementById('btnCloseConfirmDialog').addEventListener('click', function () { confirmDialog.close(); });
+        document.getElementById('btnCancelConfirm').addEventListener('click', function () { confirmDialog.close(); });
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          const btn = document.getElementById('rapiderConfirmOkBtn');
+          const origText = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Removing...';
+          try {
+            if (typeof state.pendingConfirmFn === 'function') {
+              await state.pendingConfirmFn();
+            }
+            confirmDialog.close();
+          } finally {
+            state.pendingConfirmFn = null;
+            btn.disabled = false;
+            btn.textContent = origText;
+          }
+        });
+
+        // AI Hard Privacy Wall Dialog Events
+        const aiPrivacyDialog = document.getElementById('aiPrivacyDialog');
+        document.getElementById('btnAiPrivacyNotice').addEventListener('click', function () {
+          if (typeof aiPrivacyDialog.showModal === 'function') aiPrivacyDialog.showModal();
+        });
+        document.getElementById('btnCloseAiPrivacy').addEventListener('click', function () { aiPrivacyDialog.close(); });
+        document.getElementById('btnDismissAiPrivacy').addEventListener('click', function () { aiPrivacyDialog.close(); });
+
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          window.rapiderApi.on('RECORD_CREATED', loadVaultData);
+          window.rapiderApi.on('RECORD_UPDATED', loadVaultData);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        bindEvents();
+        loadVaultData();
+      });
+    })();
+  </script>
+</body>
+</html>

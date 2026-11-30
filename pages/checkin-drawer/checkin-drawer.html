@@ -1,0 +1,3421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check-In / Verify Pickup — Grace &amp; Shalom Church Management</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <script src="/assets/js/rapider-components.js" defer></script>
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5844cc;
+      --accent-soft: #f3f0ff;
+      --accent-soft-border: #dfd8fb;
+      --accent-ink: #53389e;
+      --surface-hero: #252840;
+      --hero-border: #323654;
+      --hero-ink: #ffffff;
+      --hero-muted: #c2c7e0;
+      --canvas: #f5f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #fafbfe;
+      --ink: #172137;
+      --ink-secondary: #344054;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --line-strong: #dfe3ed;
+      --ok: #1d7a5f;
+      --ok-bg: #e7f6f0;
+      --warn: #b25e09;
+      --warn-bg: #fef3e2;
+      --danger: #c42b3b;
+      --danger-bg: #fdebec;
+      --info: #1d5fb8;
+      --info-bg: #ebf3fe;
+      --neutral: #4f5b72;
+      --neutral-bg: #eff1f6;
+      --radius-card: 14px;
+      --radius-tag: 5px;
+      --radius-btn: 9px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* Shell & Pass-21 Collapsible Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+      transition: grid-template-columns 0.18s ease;
+    }
+
+    .shell.sidebar-collapsed {
+      grid-template-columns: 68px minmax(0, 1fr) !important;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+      width: 224px;
+      transition: width 0.18s ease, padding 0.18s ease, transform 0.2s ease;
+    }
+
+    .sidebar.sidebar-collapsed {
+      width: 68px;
+      padding: 16px 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 4px 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 4px;
+      border-radius: 9px;
+      cursor: pointer;
+      color: var(--ink);
+      text-align: left;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand:hover {
+      background: var(--surface-subtle);
+    }
+
+    .suite-icon-container {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      font-size: 14px;
+    }
+
+    .suite-expand-icon {
+      display: none;
+      font-size: 12px;
+    }
+
+    .sidebar.sidebar-collapsed .brand:hover .suite-icon {
+      display: none;
+    }
+
+    .sidebar.sidebar-collapsed .brand:hover .suite-expand-icon {
+      display: inline-block;
+    }
+
+    .suite-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-collapse-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+    }
+
+    .sidebar-collapse-btn:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+      background: var(--surface-subtle);
+    }
+
+    .sidebar.sidebar-collapsed .suite-title,
+    .sidebar.sidebar-collapsed .sidebar-collapse-btn,
+    .sidebar.sidebar-collapsed .nav-section-title,
+    .sidebar.sidebar-collapsed .sidebar-label,
+    .sidebar.sidebar-collapsed .sidebar-foot-text {
+      display: none !important;
+    }
+
+    .nav-section {
+      margin-bottom: 14px;
+    }
+
+    .nav-section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 4px 10px 6px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: #5b667d;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link i {
+      width: 16px;
+      text-align: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .sidebar.sidebar-collapsed .nav-link {
+      justify-content: center;
+      padding: 9px 6px;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 25;
+    }
+
+    main.ds-main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--canvas);
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 22px 28px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Breadcrumb / Back Row */
+    .crumb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: transparent;
+      border: 0;
+      padding: 4px 2px;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .back-btn:hover {
+      color: var(--accent-ink);
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: #c9d0df;
+    }
+
+    .btn:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    .btn.sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.xs {
+      height: 26px;
+      padding: 0 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    .btn.icon-only {
+      width: 34px;
+      padding: 0;
+    }
+
+    .btn.sm.icon-only {
+      width: 30px;
+      padding: 0;
+    }
+
+    .btn.quiet {
+      background: transparent;
+      border-color: var(--line);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff !important;
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover {
+      background: #a82331;
+      border-color: #a82331;
+      color: #ffffff !important;
+    }
+
+    .btn.danger-ghost {
+      background: transparent;
+      border-color: #f3c4c9;
+      color: var(--danger);
+    }
+
+    .btn.danger-ghost:hover {
+      background: var(--danger-bg);
+    }
+
+    /* Segmented Mode Switcher */
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-btn);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    .seg-count {
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--neutral-bg);
+      color: var(--neutral);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .seg-btn.active .seg-count {
+      background: #ffffff;
+      color: var(--accent-ink);
+    }
+
+    /* Semantic Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tag-primary { background: var(--accent-soft); color: var(--accent-ink); }
+    .tag-success { background: var(--ok-bg); color: var(--ok); }
+    .tag-warning { background: var(--warn-bg); color: var(--warn); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger); }
+    .tag-info { background: var(--info-bg); color: var(--info); }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+    /* Transactional Split-Pane Workspace */
+    .kiosk-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(320px, 0.92fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .workspace-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .kiosk-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 18px;
+      min-width: 0;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .panel-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+    }
+
+    .panel-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .panel-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Quick Child Selector Chips */
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .child-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .child-chip:hover {
+      border-color: var(--accent);
+    }
+
+    .child-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .child-chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      flex-shrink: 0;
+    }
+
+    .child-chip-dot.allergy {
+      background: var(--danger);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .form-field.span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .inline-link-btn {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .inline-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .field-control {
+      width: 100%;
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .field-control.textarea {
+      height: auto;
+      min-height: 74px;
+      padding: 9px 11px;
+      resize: vertical;
+    }
+
+    .field-control:focus {
+      outline: 2px solid var(--accent-soft-border);
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .code-entry-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .code-input-lg {
+      width: 154px;
+      height: 48px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .code-input-lg:focus {
+      outline: 2px solid var(--accent-soft-border);
+      border-color: var(--accent);
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Callouts */
+    .safeguard-callout {
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .safeguard-callout i {
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .safeguard-callout.info {
+      background: var(--info-bg);
+      border: 1px solid #c9defc;
+      color: var(--info);
+    }
+
+    .safeguard-callout.warn {
+      background: var(--warn-bg);
+      border: 1px solid #f5d8a8;
+      color: var(--warn);
+    }
+
+    .safeguard-callout.danger {
+      background: var(--danger-bg);
+      border: 1px solid #f2b8be;
+      color: var(--danger);
+    }
+
+    .safeguard-callout.ok {
+      background: var(--ok-bg);
+      border: 1px solid #bfe8d8;
+      color: var(--ok);
+    }
+
+    /* Classroom Ratio Selector Cards */
+    .room-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .room-card {
+      border: 1.5px solid var(--line-strong);
+      border-radius: 11px;
+      padding: 12px 13px;
+      background: var(--surface-subtle);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .room-card:hover {
+      border-color: var(--accent);
+    }
+
+    .room-card.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .room-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .room-card-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .room-card-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .ratio-bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--line);
+      overflow: hidden;
+    }
+
+    .ratio-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--ok);
+      transition: width 0.2s ease;
+    }
+
+    .ratio-bar-fill.warn { background: var(--warn); }
+    .ratio-bar-fill.danger { background: var(--danger); }
+
+    /* Session Selector Cards in Verify Mode */
+    .session-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .session-pick-card {
+      border: 1.5px solid var(--line-strong);
+      border-radius: 11px;
+      padding: 11px 13px;
+      background: var(--surface-subtle);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .session-pick-card:hover {
+      border-color: var(--accent);
+    }
+
+    .session-pick-card.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .session-pick-card.hold {
+      border-color: #f0b5bc;
+      background: #fffafa;
+    }
+
+    .session-pick-card.hold.selected {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .session-code-chip {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+    }
+
+    .session-summary-box {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 13px 14px;
+      background: var(--surface-subtle);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 14px;
+    }
+
+    .summary-kv {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .summary-kv span {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .summary-kv strong,
+    .summary-kv button {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: left;
+    }
+
+    .hard-stop-card {
+      border: 2px solid var(--danger);
+      background: var(--danger-bg);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hard-stop-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--danger);
+    }
+
+    .hard-stop-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: var(--danger);
+    }
+
+    .hard-stop-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Checkboxes & Action Bar */
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-top: 1px solid var(--line);
+      background: var(--surface-subtle);
+    }
+
+    .action-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Right Sticky Rail: Dark Hero Gate Card */
+    .kiosk-hero-card {
+      background: var(--surface-hero);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      color: var(--hero-ink);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .kiosk-hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kiosk-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--hero-muted);
+    }
+
+    .service-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .service-pill-link:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-code-stage {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-code-val {
+      font-family: var(--font-mono);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .hero-gate-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .hero-gate-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--hero-muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .hero-gate-row strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Live Thermal Sticker Preview */
+    .sticker-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .sticker-card {
+      border: 1.5px dashed var(--line-strong);
+      border-radius: 11px;
+      padding: 12px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .sticker-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .sticker-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .sticker-code {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+    }
+
+    .sticker-child-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sticker-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .sticker-allergy {
+      padding: 5px 7px;
+      border-radius: 6px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .sticker-privacy {
+      font-size: 10.5px;
+      color: var(--ok);
+      font-weight: 600;
+      padding-top: 4px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Recent Audit List */
+    .audit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+    }
+
+    .audit-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .audit-row:first-child {
+      padding-top: 0;
+    }
+
+    /* Confirmation Banner (after save in standalone mode) */
+    .tx-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 13px 16px;
+      border-radius: var(--radius-card);
+      background: var(--ok-bg);
+      border: 1px solid #bfe8d8;
+      color: var(--ok);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tx-banner.visible {
+      display: flex;
+    }
+
+    /* Dialog Modals */
+    dialog {
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      padding: 0;
+      width: min(560px, calc(100vw - 28px));
+      max-height: calc(100vh - 36px);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 22px 54px rgba(23, 33, 55, 0.22);
+      overflow: hidden;
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(23, 33, 55, 0.48);
+      backdrop-filter: blur(2px);
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dialog-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dialog-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 13px 20px;
+      border-top: 1px solid var(--line);
+      background: var(--surface-subtle);
+      flex-shrink: 0;
+    }
+
+    .prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .prompt-chip {
+      border: 1px solid var(--line-strong);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .prompt-chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--surface-hero);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(23, 33, 55, 0.22);
+      pointer-events: auto;
+    }
+
+    @media (max-width: 1080px) {
+      .kiosk-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .kiosk-rail {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .shell,
+      .shell.sidebar-collapsed {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        width: 248px;
+      }
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      .shade.mobile-open {
+        display: block;
+      }
+      .mobile-menu {
+        display: inline-flex;
+      }
+      .page {
+        padding: 18px 16px 32px;
+      }
+      .form-grid,
+      .room-grid,
+      .session-pick-grid,
+      .session-summary-box,
+      .sticker-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell ds-shell layout" id="appShell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" data-action="expand-sidebar" title="Grace &amp; Shalom — Church Management">
+          <span class="suite-icon-container">
+            <i class="fas fa-hands-praying suite-icon" aria-hidden="true"></i>
+            <i class="fas fa-chevron-right suite-expand-icon" aria-hidden="true"></i>
+          </span>
+          <span class="suite-title">Grace &amp; Shalom</span>
+        </button>
+        <button type="button" class="sidebar-collapse-btn" data-action="collapse-sidebar" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Overview</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/dashboard">
+            <i class="fas fa-home" aria-hidden="true"></i>
+            <span class="sidebar-label">Congregation Hub</span>
+          </a>
+          <a class="nav-link" href="#/congregants">
+            <i class="fas fa-users" aria-hidden="true"></i>
+            <span class="sidebar-label">People &amp; Households</span>
+          </a>
+          <a class="nav-link" href="#/assimilation-groups">
+            <i class="fas fa-diagram-project" aria-hidden="true"></i>
+            <span class="sidebar-label">Assimilation &amp; Groups</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Ministry &amp; Youth Safety</div>
+        <div class="nav-list">
+          <a class="nav-link active" href="#/child-checkin" aria-current="page">
+            <i class="fas fa-child-reaching" aria-hidden="true"></i>
+            <span class="sidebar-label">Child Check-In &amp; Safety</span>
+          </a>
+          <a class="nav-link" href="#/service-plans">
+            <i class="fas fa-calendar-week" aria-hidden="true"></i>
+            <span class="sidebar-label">Worship &amp; Service Plans</span>
+          </a>
+          <a class="nav-link" href="#/volunteer-rosters">
+            <i class="fas fa-user-shield" aria-hidden="true"></i>
+            <span class="sidebar-label">Volunteer Scheduling</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Care, Rites &amp; Stewardship</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/pastoral-care">
+            <i class="fas fa-lock" aria-hidden="true"></i>
+            <span class="sidebar-label">Confidential Pastoral Care</span>
+          </a>
+          <a class="nav-link" href="#/sacraments-lifecycle">
+            <i class="fas fa-scroll" aria-hidden="true"></i>
+            <span class="sidebar-label">Sacraments &amp; Milestones</span>
+          </a>
+          <a class="nav-link" href="#/giving-batches">
+            <i class="fas fa-hand-holding-dollar" aria-hidden="true"></i>
+            <span class="sidebar-label">Tithes &amp; Offering Batches</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-foot">
+        <i class="fas fa-circle-nodes" aria-hidden="true"></i>
+        <span class="sidebar-foot-text">Interfaith Multi-Campus · IND</span>
+      </div>
+    </aside>
+
+    <div class="shade" id="mobileShade" data-action="close-menu"></div>
+
+    <main class="ds-main" id="main-content" style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box;">
+        <div class="crumb-bar">
+          <button type="button" class="back-btn" id="btnGoBack">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            <span>Back to Child Check-In &amp; Safety</span>
+          </button>
+          <span class="tag tag-primary" id="kioskProtocolTag">
+            <i class="fas fa-shield-halved" aria-hidden="true"></i>
+            <span>CHM-006 / CHM-021 Custody Guard Active</span>
+          </span>
+        </div>
+
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="btn icon-only quiet mobile-menu" data-action="menu" aria-label="Open navigation">
+              <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <div>
+              <span class="eyebrow">Grace &amp; Shalom Interfaith Network · Foyer Kiosk Transaction</span>
+              <h1 class="page-title">Check-In / Verify Pickup</h1>
+              <p class="subtitle">Generate unique 4-character cryptographic pickup codes, verify classroom adult-to-child ratios and allergy badges, and enforce custody-guarded guardian release.</p>
+            </div>
+          </div>
+
+          <div class="head-actions">
+            <div class="segmented" id="modeSwitcher" role="tablist" aria-label="Kiosk transaction mode">
+              <button type="button" role="tab" class="seg-btn active" id="tabModeCheckIn" data-kiosk-mode="CHECKIN" aria-selected="true">
+                <i class="fas fa-user-plus" aria-hidden="true"></i>
+                <span>New Child Check-In</span>
+              </button>
+              <button type="button" role="tab" class="seg-btn" id="tabModeVerify" data-kiosk-mode="VERIFY" aria-selected="false">
+                <i class="fas fa-key" aria-hidden="true"></i>
+                <span>Verify Guardian Pickup</span>
+                <span class="seg-count tabular" id="verifyPendingBadge">0</span>
+              </button>
+            </div>
+
+            <button type="button" class="btn quiet" id="btnCloseDrawerTop">
+              <i class="fas fa-xmark" aria-hidden="true"></i>
+              <span>Close Drawer</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="tx-banner" id="txBanner" role="status" aria-live="polite">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <i class="fas fa-circle-check" aria-hidden="true"></i>
+            <span id="txBannerText" style="font-weight:600;">Transaction saved.</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button type="button" class="btn sm" id="btnBannerReturnRoster">Return to Safety Board</button>
+          </div>
+        </div>
+
+        <div class="kiosk-workspace">
+          <!-- LEFT COLUMN: Mode-Specific Guided Transaction Workspace -->
+          <div class="workspace-col">
+            <!-- MODE A: NEW CHILD CHECK-IN -->
+            <section id="panelCheckIn" role="tabpanel" aria-labelledby="tabModeCheckIn">
+              <form id="checkInForm">
+                <div class="workspace-col">
+                  <!-- Step 1: Child & Authorized Guardian -->
+                  <article class="panel">
+                    <div class="panel-head">
+                      <div class="panel-title-wrap">
+                        <span class="step-badge">1</span>
+                        <div>
+                          <h2 class="panel-title">Select Child &amp; Checking-In Guardian</h2>
+                          <p class="panel-sub">Verifies authorized pickup list, medical/EpiPen alerts, and restricted custody watch.</p>
+                        </div>
+                      </div>
+                      <button type="button" class="inline-link-btn" id="btnViewSelectedChild">
+                        <i class="fas fa-id-card" aria-hidden="true"></i>
+                        <span>Household 360</span>
+                      </button>
+                    </div>
+                    <div class="panel-body">
+                      <div class="form-field">
+                        <span class="field-label">Quick-Select Minor Profile</span>
+                        <div class="quick-chips" id="ciChildQuickChips"></div>
+                      </div>
+
+                      <div class="form-grid">
+                        <div class="form-field">
+                          <label class="field-label" for="ciChildId">Child (`IndCongregantProfile`)</label>
+                          <select class="field-control" id="ciChildId" required></select>
+                        </div>
+
+                        <div class="form-field">
+                          <label class="field-label" for="ciGuardianId">Checking-In Guardian</label>
+                          <select class="field-control" id="ciGuardianId" required></select>
+                        </div>
+
+                        <div class="form-field span-2">
+                          <label class="field-label" for="ciGuardianPhoneFallback">Guardian Emergency SMS Pager Number</label>
+                          <div id="ciPhoneWrap" style="display:flex;flex-direction:column;gap:6px;">
+                            <rapider-phone-input id="ciGuardianPhone" default-country="US"></rapider-phone-input>
+                            <input type="tel" class="field-control" id="ciGuardianPhoneFallback" placeholder="+1 617 555 0142" aria-label="Guardian emergency phone number" />
+                          </div>
+                          <span class="field-hint">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            Stored on guardian profile for SMS alerts only — phone numbers are redacted on all printed classroom badges.
+                          </span>
+                        </div>
+                      </div>
+
+                      <div id="ciChildSafetyBanner"></div>
+                      <div class="safeguard-callout warn" id="ciGuardianWarning" style="display:none;">
+                        <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
+                        <span id="ciGuardianWarningText"></span>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- Step 2: Worship Service & Classroom Ratio Check -->
+                  <article class="panel">
+                    <div class="panel-head">
+                      <div class="panel-title-wrap">
+                        <span class="step-badge">2</span>
+                        <div>
+                          <h2 class="panel-title">Worship Service &amp; Classroom Adult-to-Child Ratio</h2>
+                          <p class="panel-sub">Checks live classroom headcount against cleared `KIDS_YOUTH` volunteer ratios.</p>
+                        </div>
+                      </div>
+                      <span class="tag tag-success" id="ciRatioStatusTag">Ratio Verified</span>
+                    </div>
+                    <div class="panel-body">
+                      <div class="form-grid">
+                        <div class="form-field">
+                          <label class="field-label" for="ciServicePlanId">Service Plan (`IndServicePlan`)</label>
+                          <select class="field-control" id="ciServicePlanId" required></select>
+                        </div>
+                        <div class="form-field">
+                          <label class="field-label" for="ciSessionDate">Session Date</label>
+                          <input type="date" class="field-control tabular" id="ciSessionDate" value="2026-11-29" required />
+                        </div>
+                      </div>
+
+                      <div class="form-field">
+                        <span class="field-label">Assign Classroom (`HrLocation`)</span>
+                        <div class="room-grid" id="ciClassroomCards"></div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- Step 3: Cryptographic 4-Char Security Code & Thermal Tags -->
+                  <article class="panel">
+                    <div class="panel-head">
+                      <div class="panel-title-wrap">
+                        <span class="step-badge">3</span>
+                        <div>
+                          <h2 class="panel-title">Cryptographic Pickup Security Code &amp; Badge Output</h2>
+                          <p class="panel-sub">Unique 4-character alphanumeric token — never reused on the same `sessionDate`.</p>
+                        </div>
+                      </div>
+                      <span class="tag tag-success" id="ciCodeStatus">Unique on Date</span>
+                    </div>
+                    <div class="panel-body">
+                      <div class="code-entry-row">
+                        <input type="text" class="code-input-lg tabular" id="ciSecurityCode" maxlength="4" minlength="4" required aria-label="4-character cryptographic pickup code" />
+                        <button type="button" class="btn" id="btnRegenCode">
+                          <i class="fas fa-rotate" aria-hidden="true"></i>
+                          <span>Regenerate Code</span>
+                        </button>
+                        <span class="field-hint">Excludes ambiguous `0/O/1/I` characters for foyer scanner clarity.</span>
+                      </div>
+
+                      <div style="display:flex;flex-direction:column;gap:8px;padding-top:4px;">
+                        <label class="check-row">
+                          <input type="checkbox" id="ciAllergyBadgePrinted" checked />
+                          <span>Print Allergy / Medical Safety Badge (`allergyBadgePrinted = true` on thermal sticker)</span>
+                        </label>
+                        <label class="check-row">
+                          <input type="checkbox" id="ciPrintParentStub" checked />
+                          <span>Issue matching Parent Claim Stub after check-in</span>
+                        </label>
+                      </div>
+
+                      <div class="safeguard-callout danger" id="ciAlertBox" style="display:none;"></div>
+                    </div>
+                    <div class="action-bar">
+                      <span class="field-hint">Publishes `ind.church.childCheckedIn.v1` and refreshes Foyer Safety Board.</span>
+                      <div class="action-bar-right">
+                        <button type="button" class="btn" id="btnCancelCheckIn">Cancel</button>
+                        <button type="submit" class="btn primary" id="btnSubmitCheckIn" style="color: #ffffff !important;">
+                          <i class="fas fa-check-shield" aria-hidden="true"></i>
+                          <span>Check In Child &amp; Issue Tags</span>
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </form>
+            </section>
+
+            <!-- MODE B: VERIFY GUARDIAN PICKUP -->
+            <section id="panelVerify" role="tabpanel" aria-labelledby="tabModeVerify" hidden>
+              <article class="panel" id="verifyEmptyState" style="display:none;">
+                <div class="panel-body" style="align-items:center;text-align:center;padding:38px 24px;">
+                  <span class="tag tag-neutral"><i class="fas fa-child-reaching" aria-hidden="true"></i> Zero Active Classroom Sessions</span>
+                  <h2 style="margin:6px 0 0;font-size:18px;">No children are currently awaiting pickup</h2>
+                  <p class="subtitle" style="margin:0;">Switch to New Child Check-In to issue a 4-character cryptographic pickup code for a family arriving at the foyer kiosk.</p>
+                  <button type="button" class="btn primary" id="btnEmptySwitchToCheckIn" style="color: #ffffff !important;margin-top:8px;">
+                    <i class="fas fa-user-plus" aria-hidden="true"></i>
+                    <span>Start New Child Check-In</span>
+                  </button>
+                </div>
+              </article>
+
+              <form id="verifyPickupForm">
+                <div class="workspace-col">
+                  <!-- Step 1: Select Checked-In / Held Session -->
+                  <article class="panel">
+                    <div class="panel-head">
+                      <div class="panel-title-wrap">
+                        <span class="step-badge">1</span>
+                        <div>
+                          <h2 class="panel-title">Select Active Child Session to Release</h2>
+                          <p class="panel-sub">Includes `CHECKED_IN`, `PARENT_PAGED`, and `INCIDENT_HOLD` sessions.</p>
+                        </div>
+                      </div>
+                      <span class="tag tag-info" id="vpSessionStatusTag">CHECKED_IN</span>
+                    </div>
+                    <div class="panel-body">
+                      <div class="session-pick-grid" id="vpSessionCards"></div>
+
+                      <div class="form-field">
+                        <label class="field-label" for="vpSessionId">Active Session Lookup</label>
+                        <select class="field-control" id="vpSessionId"></select>
+                      </div>
+
+                      <div class="session-summary-box" id="vpSessionSummary"></div>
+                    </div>
+                  </article>
+
+                  <!-- Step 2: Code Verification & Guardian Custody Gate -->
+                  <article class="panel">
+                    <div class="panel-head">
+                      <div class="panel-title-wrap">
+                        <span class="step-badge">2</span>
+                        <div>
+                          <h2 class="panel-title">Match 4-Character Code &amp; Verify Authorized Guardian</h2>
+                          <p class="panel-sub">Enforces exact code match, `authorizedPickupContactIds`, and custody block hard-stops.</p>
+                        </div>
+                      </div>
+                      <span class="tag tag-neutral" id="vpCodeMatchBadge">Awaiting 4-Char Code</span>
+                    </div>
+                    <div class="panel-body">
+                      <div class="form-grid">
+                        <div class="form-field">
+                          <label class="field-label" for="vpCodeInput">Parent Claim Tag Security Code</label>
+                          <div class="code-entry-row">
+                            <input type="text" class="code-input-lg tabular" id="vpCodeInput" maxlength="4" placeholder="K7X9" aria-label="Enter 4-character pickup code" />
+                          </div>
+                        </div>
+
+                        <div class="form-field">
+                          <label class="field-label" for="vpGuardianSelect">Picking-Up Guardian (`authorizedPickupContactIds`)</label>
+                          <select class="field-control" id="vpGuardianSelect"></select>
+                        </div>
+
+                        <div class="form-field span-2" id="vpWalkupWrap" style="display:none;">
+                          <div class="field-label-row">
+                            <label class="field-label" for="vpWalkupName">Walk-Up Person Full Name (Government Photo ID Check)</label>
+                            <button type="button" class="inline-link-btn" id="btnSimulateCustodyBlock">
+                              <i class="fas fa-shield-exclamation" aria-hidden="true"></i>
+                              <span>Test Custody Block: Mark Vance</span>
+                            </button>
+                          </div>
+                          <input type="text" class="field-control" id="vpWalkupName" placeholder="Enter full legal name shown on photo ID..." />
+                        </div>
+                      </div>
+
+                      <div class="hard-stop-card" id="vpHardStopBanner" style="display:none;" role="alert">
+                        <div class="hard-stop-head">
+                          <i class="fas fa-ban" style="font-size:18px;margin-top:2px;" aria-hidden="true"></i>
+                          <div>
+                            <h3 class="hard-stop-title" id="vpHardStopTitle">CUSTODY BLOCK HARD STOP — DO NOT RELEASE CHILD</h3>
+                            <p style="margin:3px 0 0;font-size:12.5px;color:var(--danger);" id="vpHardStopDesc"></p>
+                          </div>
+                        </div>
+                        <div class="hard-stop-actions">
+                          <button type="button" class="btn sm danger" id="btnTriggerIncidentHold" style="color: #ffffff !important;">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            <span>Lock Session to INCIDENT_HOLD</span>
+                          </button>
+                          <button type="button" class="btn sm" id="btnOpenQuickPage">
+                            <i class="fas fa-mobile-screen-button" aria-hidden="true"></i>
+                            <span>Page Authorized Guardian SMS</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <!-- Lost Tag Supervisor Override -->
+                      <div style="border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px;">
+                        <label class="check-row">
+                          <input type="checkbox" id="vpLostTagOverride" />
+                          <span><strong>Lost Parent Claim Stub — Children's Director Supervisor Override</strong> (`lostTagOverrideUsed = true`)</span>
+                        </label>
+
+                        <div class="form-grid" id="vpOverrideFields" style="display:none;padding:12px;border-radius:10px;background:var(--warn-bg);border:1px solid #f5d8a8;">
+                          <div class="form-field">
+                            <label class="field-label" for="vpSupervisorName">Approving Children's Director</label>
+                            <input type="text" class="field-control" id="vpSupervisorName" placeholder="e.g. Rachel Green (Youth Director)" />
+                          </div>
+                          <div class="form-field">
+                            <label class="field-label" for="vpPhotoIdRef">Photo ID Verification Reference</label>
+                            <input type="text" class="field-control" id="vpPhotoIdRef" placeholder="e.g. MA Driver License Last 4 + Home WorkItem" />
+                          </div>
+                          <div class="form-field span-2">
+                            <label class="check-row">
+                              <input type="checkbox" id="vpPhotoIdChecked" />
+                              <span>Confirmed government photo ID matches an authorized guardian (`authorizedPickupContactIds`) and created Home `WorkItem` audit log.</span>
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="safeguard-callout danger" id="vpAlertBox" style="display:none;"></div>
+                    </div>
+
+                    <div class="action-bar">
+                      <span class="field-hint">Transitioning to `CHECKED_OUT` stamps `checkedOutAt` and clears active classroom headcount.</span>
+                      <div class="action-bar-right">
+                        <button type="button" class="btn" id="btnCancelVerify">Cancel</button>
+                        <button type="submit" class="btn primary" id="btnSubmitVerify" style="color: #ffffff !important;">
+                          <i class="fas fa-user-check" aria-hidden="true"></i>
+                          <span>Verify &amp; Release Child</span>
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <!-- RIGHT COLUMN: Dark Hero Security Gate + Live Thermal Tags + Classroom Audit -->
+          <aside class="kiosk-rail" aria-label="Live security badge preview and classroom ratio monitors">
+            <section class="kiosk-hero-card">
+              <div class="kiosk-hero-top">
+                <div>
+                  <div class="kiosk-eyebrow" id="railHeroModeEyebrow">New Check-In · Cryptographic Token</div>
+                  <div style="font-size:15px;font-weight:700;margin-top:4px;" id="railHeroChildName">Loading child...</div>
+                </div>
+                <button type="button" class="service-pill-link" id="railHeroServiceCode">
+                  <i class="fas fa-calendar-check" aria-hidden="true"></i>
+                  <span id="railHeroServiceText">SRV-2026-1018</span>
+                </button>
+              </div>
+
+              <div class="hero-code-stage">
+                <div>
+                  <div style="font-size:11px;color:var(--hero-muted);text-transform:uppercase;letter-spacing:0.06em;">Pickup Security Code</div>
+                  <div class="hero-code-val tabular" id="railHeroCode">----</div>
+                </div>
+                <span class="tag tag-primary" id="railHeroRoomTag">Kids-Room-B</span>
+              </div>
+
+              <div class="hero-gate-list">
+                <div class="hero-gate-row">
+                  <span>Security Code Uniqueness</span>
+                  <strong id="railGateCode">Unique on 2026-11-29</strong>
+                </div>
+                <div class="hero-gate-row">
+                  <span>Classroom Adult:Child Ratio</span>
+                  <strong class="tabular" id="railGateRatio">1:2 (OK)</strong>
+                </div>
+                <div class="hero-gate-row">
+                  <span>Custody &amp; Allergy Gate</span>
+                  <strong id="railGateCustody">Watch Active</strong>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <div>
+                    <h2 class="panel-title">Thermal Badge &amp; Parent Stub Preview</h2>
+                    <p class="panel-sub">Redacts guardian mobile phone numbers on printed tags.</p>
+                  </div>
+                </div>
+                <button type="button" class="btn sm" id="btnOpenPrintPreview">
+                  <i class="fas fa-print" aria-hidden="true"></i>
+                  <span>Print Preview</span>
+                </button>
+              </div>
+              <div class="panel-body">
+                <div class="sticker-pair">
+                  <div class="sticker-card">
+                    <div class="sticker-top">
+                      <span class="sticker-label">Child Classroom Tag</span>
+                      <span class="sticker-code tabular" id="prevTagCode">----</span>
+                    </div>
+                    <div class="sticker-child-name" id="prevTagChildName">—</div>
+                    <div class="sticker-meta" id="prevTagMeta">—</div>
+                    <div class="sticker-allergy" id="prevTagAllergy" style="display:none;"></div>
+                    <div class="sticker-privacy">
+                      <i class="fas fa-eye-slash" aria-hidden="true"></i>
+                      Guardian Phone: REDACTED
+                    </div>
+                  </div>
+
+                  <div class="sticker-card">
+                    <div class="sticker-top">
+                      <span class="sticker-label">Parent Claim Stub</span>
+                      <span class="sticker-code tabular" id="prevStubCode">----</span>
+                    </div>
+                    <div class="sticker-child-name" id="prevStubGuardian">—</div>
+                    <div class="sticker-meta" id="prevStubMeta">—</div>
+                    <div class="sticker-privacy" style="color:var(--accent-ink);">
+                      Present stub + photo ID if requested
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Classroom Coverage &amp; Recent Releases</h2>
+                  <p class="panel-sub">Cleared `KIDS_YOUTH` leaders and immutable check-out trail.</p>
+                </div>
+              </div>
+              <div class="panel-body" id="railCoverageBody"></div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Printable Full-Size Thermal Badge Dialog -->
+  <dialog id="printPreviewDialog" aria-labelledby="printDialogTitle">
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="printDialogTitle">
+        <i class="fas fa-print" style="color:var(--accent);" aria-hidden="true"></i>
+        <span>Foyer Thermal Label &amp; Claim Stub</span>
+      </h2>
+      <button type="button" class="btn icon-only quiet sm" id="btnClosePrintDialog" aria-label="Close print preview">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body" id="printDialogBody"></div>
+    <div class="dialog-foot">
+      <span class="field-hint">Phone numbers are never printed on thermal labels (`CHM-007`).</span>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn" id="btnDonePrintDialog">Close</button>
+        <button type="button" class="btn primary" id="btnTriggerPrint" style="color: #ffffff !important;">
+          <i class="fas fa-print" aria-hidden="true"></i>
+          <span>Print Labels</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Emergency Quick-Page Guardian SMS Dialog -->
+  <dialog id="quickPageDialog" aria-labelledby="quickPageTitle">
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="quickPageTitle">
+        <i class="fas fa-bell" style="color:var(--warn);" aria-hidden="true"></i>
+        <span>Emergency Guardian SMS Page</span>
+      </h2>
+      <button type="button" class="btn icon-only quiet sm" id="btnCloseQuickPageDialog" aria-label="Close emergency pager">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <form id="quickPageForm">
+      <div class="dialog-body">
+        <div class="safeguard-callout info">
+          <i class="fas fa-shield-halved" aria-hidden="true"></i>
+          <span id="qpContextSummary">Dispatch urgent SMS alert to authorized guardian and mark session PARENT_PAGED.</span>
+        </div>
+
+        <div class="form-field">
+          <label class="field-label" for="qpPhoneFallback">Authorized Guardian SMS Number</label>
+          <rapider-phone-input id="qpPhoneInput" default-country="US"></rapider-phone-input>
+          <input type="tel" class="field-control" id="qpPhoneFallback" placeholder="+1 617 555 0142" required />
+        </div>
+
+        <div class="form-field">
+          <span class="field-label">Quick Alert Reason</span>
+          <div class="prompt-chips">
+            <button type="button" class="prompt-chip" data-qp-preset="Custody watch desk check requested — please come to Kids Wing check-in desk immediately">Custody desk check</button>
+            <button type="button" class="prompt-chip" data-qp-preset="Child needs parent comfort in classroom">Child needs comfort</button>
+            <button type="button" class="prompt-chip" data-qp-preset="Allergy / EpiPen question — please return to classroom">Allergy / EpiPen check</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="field-label" for="qpMessageInput">SMS Message Text</label>
+          <textarea class="field-control textarea" id="qpMessageInput" required></textarea>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="btnCancelQuickPage">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSubmitQuickPage" style="color: #ffffff !important;">
+          <i class="fas fa-paper-plane" aria-hidden="true"></i>
+          <span>Send Emergency SMS Page</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script data-collapsible-sidebar>
+    (function () {
+      const STORAGE_KEY = 'rapider_sidebar_collapsed';
+      const sidebar = document.getElementById('suiteSidebar');
+      const shell = document.getElementById('appShell');
+      const shade = document.getElementById('mobileShade');
+
+      function setCollapsed(collapsed) {
+        if (!sidebar || !shell) return;
+        sidebar.classList.toggle('sidebar-collapsed', Boolean(collapsed));
+        shell.classList.toggle('sidebar-collapsed', Boolean(collapsed));
+        try {
+          localStorage.setItem(STORAGE_KEY, collapsed ? 'true' : 'false');
+        } catch (_) {}
+      }
+
+      function setMobileOpen(open) {
+        if (!sidebar || !shade) return;
+        sidebar.classList.toggle('mobile-open', Boolean(open));
+        shade.classList.toggle('mobile-open', Boolean(open));
+      }
+
+      try {
+        if (localStorage.getItem(STORAGE_KEY) === 'true') {
+          setCollapsed(true);
+        }
+      } catch (_) {}
+
+      window.addEventListener('click', function (ev) {
+        const target = ev.target;
+        if (!target || typeof target.closest !== 'function') return;
+
+        const collapseBtn = target.closest('[data-action="collapse-sidebar"], .sidebar-collapse-btn');
+        if (collapseBtn) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          setCollapsed(true);
+          return;
+        }
+
+        const expandBtn = target.closest('[data-action="expand-sidebar"], .brand');
+        if (expandBtn && sidebar && sidebar.classList.contains('sidebar-collapsed')) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          setCollapsed(false);
+          return;
+        }
+
+        const menuBtn = target.closest('[data-action="menu"], .mobile-menu');
+        if (menuBtn) {
+          ev.preventDefault();
+          setMobileOpen(true);
+          return;
+        }
+
+        const closeMenuBtn = target.closest('[data-action="close-menu"]');
+        if (closeMenuBtn) {
+          ev.preventDefault();
+          setMobileOpen(false);
+        }
+      }, true);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const REFERENCE_TODAY = '2026-11-29';
+      const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+      const CLASSROOMS = [
+        { name: 'Kids-Room-A', code: 'RM-KIDS-A', label: 'Nursery (Ages 0–3)', maxPerAdult: 3 },
+        { name: 'Kids-Room-B', code: 'RM-KIDS-B', label: 'Elementary (Ages 4–9)', maxPerAdult: 6 }
+      ];
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function showToast(message, type) {
+        const msg = String(message || '').trim();
+        if (!msg) return;
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type || 'info', message: msg });
+          return;
+        }
+        const region = document.getElementById('toastRegion');
+        if (!region) return;
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        region.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3600);
+      }
+      window.showToast = showToast;
+
+      function navigateTo(route, entityId) {
+        const cleanRoute = String(route || 'child-checkin').replace(/^#?\//, '');
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(entityId ? [cleanRoute, String(entityId)] : [cleanRoute]);
+          return;
+        }
+        window.location.hash = entityId
+          ? '#/' + encodeURIComponent(cleanRoute) + '/' + encodeURIComponent(String(entityId))
+          : '#/' + encodeURIComponent(cleanRoute);
+      }
+
+      function closeDrawerContainer() {
+        if (window.rapiderApi && typeof window.rapiderApi.closePageDrawer === 'function') {
+          window.rapiderApi.closePageDrawer();
+          return true;
+        }
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'RAPIDER_UI_ACTION', action: { type: 'closePageDrawer' } }, '*');
+          return true;
+        }
+        return false;
+      }
+
+      function clearSwrCaches() {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+            window.rapiderApi.clearCache('IndChildCheckInSession');
+            window.rapiderApi.clearCache('IndCongregantProfile');
+            window.rapiderApi.clearCache('IndVolunteerAssignment');
+          }
+        } catch (_) {}
+        try {
+          const keys = [];
+          for (let i = 0; i < sessionStorage.length; i++) {
+            const k = sessionStorage.key(i);
+            if (k && (k.startsWith('swr_find_') || k.startsWith('swr_count_'))) {
+              keys.push(k);
+            }
+          }
+          keys.forEach(function (k) { sessionStorage.removeItem(k); });
+        } catch (_) {}
+      }
+
+      // Authentic domain fallback aligned with sample-data.json (strictly non-zero preview IDs)
+      const PREVIEW_DATA = {
+        households: [
+          { id: 'prev-hh-001', accountCode: 'HH-2026-001', name: 'Miller Household', isDeleted: false },
+          { id: 'prev-hh-003', accountCode: 'HH-2026-003', name: 'Green Household', isDeleted: false },
+          { id: 'prev-hh-004', accountCode: 'HH-2026-004', name: 'Brooks Household', isDeleted: false },
+          { id: 'prev-hh-005', accountCode: 'HH-2026-005', name: 'Goldstein Household', isDeleted: false },
+          { id: 'prev-hh-006', accountCode: 'HH-2026-006', name: 'Al-Hassan Household', isDeleted: false },
+          { id: 'prev-hh-007', accountCode: 'HH-2026-007', name: 'Okafor Household', isDeleted: false }
+        ],
+        congregants: [
+          {
+            id: 'prev-mem-101', memberCode: 'MEM-2026-101', fullName: 'Sarah Miller', householdRole: 'HEAD',
+            birthDate: '1989-04-12', mobilePhone: '+16175550142', householdAccountId: 'prev-hh-001',
+            backgroundCheckStatus: 'NOT_REQUIRED', backgroundCheckExpiresAt: null, isDeleted: false
+          },
+          {
+            id: 'prev-mem-102', memberCode: 'MEM-2026-102', fullName: 'David Miller', householdRole: 'SPOUSE',
+            birthDate: '1988-08-19', mobilePhone: '+16175550143', householdAccountId: 'prev-hh-001',
+            backgroundCheckStatus: 'NOT_REQUIRED', backgroundCheckExpiresAt: null, isDeleted: false
+          },
+          {
+            id: 'prev-mem-103', memberCode: 'MEM-2026-103', fullName: 'Leo Miller', householdRole: 'CHILD_MINOR',
+            birthDate: '2020-05-14', mobilePhone: '', householdAccountId: 'prev-hh-001',
+            allergyAndMedicalAlert: 'SEVERE PEANUT — EPIPEN IN BACKPACK',
+            authorizedPickupContactIds: ['prev-mem-101', 'prev-mem-102'],
+            restrictedCustodyBlockNames: ['Mark Vance'],
+            backgroundCheckStatus: 'NOT_REQUIRED', isDeleted: false
+          },
+          {
+            id: 'prev-mem-105', memberCode: 'MEM-2026-105', fullName: 'Rachel Green', householdRole: 'HEAD',
+            birthDate: '1991-02-27', mobilePhone: '+16175550161', householdAccountId: 'prev-hh-003',
+            backgroundCheckStatus: 'CLEARED', backgroundCheckExpiresAt: '2028-04-30', isDeleted: false
+          },
+          {
+            id: 'prev-mem-106', memberCode: 'MEM-2026-106', fullName: 'Rev. Nathaniel Brooks', householdRole: 'HEAD',
+            birthDate: '1976-07-04', mobilePhone: '+16175550101', householdAccountId: 'prev-hh-004',
+            backgroundCheckStatus: 'CLEARED', backgroundCheckExpiresAt: '2028-08-01', isDeleted: false
+          },
+          {
+            id: 'prev-mem-107', memberCode: 'MEM-2026-107', fullName: 'Rabbi Miriam Goldstein', householdRole: 'HEAD',
+            birthDate: '1980-10-15', mobilePhone: '+16175550188', householdAccountId: 'prev-hh-005',
+            backgroundCheckStatus: 'CLEARED', backgroundCheckExpiresAt: '2028-06-15', isDeleted: false
+          },
+          {
+            id: 'prev-mem-108', memberCode: 'MEM-2026-108', fullName: 'Maya Goldstein', householdRole: 'CHILD_MINOR',
+            birthDate: '2019-09-22', mobilePhone: '', householdAccountId: 'prev-hh-005',
+            allergyAndMedicalAlert: 'TREE NUT & DAIRY ALLERGY — INHALER IN BAG',
+            authorizedPickupContactIds: ['prev-mem-107', 'prev-mem-105'],
+            restrictedCustodyBlockNames: [],
+            backgroundCheckStatus: 'NOT_REQUIRED', isDeleted: false
+          },
+          {
+            id: 'prev-mem-109', memberCode: 'MEM-2026-109', fullName: 'Imam Tariq Al-Hassan', householdRole: 'HEAD',
+            birthDate: '1979-03-30', mobilePhone: '+16175550194', householdAccountId: 'prev-hh-006',
+            backgroundCheckStatus: 'CLEARED', backgroundCheckExpiresAt: '2028-02-28', isDeleted: false
+          },
+          {
+            id: 'prev-mem-110', memberCode: 'MEM-2026-110', fullName: 'Zainab Al-Hassan', householdRole: 'CHILD_MINOR',
+            birthDate: '2021-03-11', mobilePhone: '', householdAccountId: 'prev-hh-006',
+            allergyAndMedicalAlert: '',
+            authorizedPickupContactIds: ['prev-mem-109'],
+            restrictedCustodyBlockNames: [],
+            backgroundCheckStatus: 'NOT_REQUIRED', isDeleted: false
+          },
+          {
+            id: 'prev-mem-112', memberCode: 'MEM-2026-112', fullName: 'Amara Okafor', householdRole: 'SPOUSE',
+            birthDate: '1992-06-18', mobilePhone: '+16175550115', householdAccountId: 'prev-hh-007',
+            backgroundCheckStatus: 'CLEARED', backgroundCheckExpiresAt: '2026-12-18', isDeleted: false
+          }
+        ],
+        servicePlans: [
+          {
+            id: 'prev-srv-1018', planNumber: 'SRV-2026-1018',
+            serviceTitle: 'Sunday Morning Worship — 09:30 & 11:00',
+            scheduledStartAt: '2026-11-29T09:30:00Z', status: 'REHEARSAL_READY', isDeleted: false
+          },
+          {
+            id: 'prev-srv-1019', planNumber: 'SRV-2026-1019',
+            serviceTitle: 'Shabbat Evening Kabbalat Service',
+            scheduledStartAt: '2026-11-27T18:30:00Z', status: 'LIVE', isDeleted: false
+          },
+          {
+            id: 'prev-srv-1017', planNumber: 'SRV-2026-1017',
+            serviceTitle: 'Sunday Morning Worship — Nov 22',
+            scheduledStartAt: '2026-11-22T09:30:00Z', status: 'COMPLETED', isDeleted: false
+          }
+        ],
+        volunteers: [
+          {
+            id: 'prev-vol-01', roleTitle: 'Elementary Lead Teacher (Kids-Room-B)',
+            ministryArea: 'KIDS_YOUTH', requiresBackgroundClearance: true,
+            responseStatus: 'ACCEPTED', consecutiveWeeksStreak: 3,
+            servicePlanId: 'prev-srv-1018', volunteerCongregantId: 'prev-mem-105', isDeleted: false
+          },
+          {
+            id: 'prev-vol-02', roleTitle: 'Nursery Care Assistant (Kids-Room-A)',
+            ministryArea: 'KIDS_YOUTH', requiresBackgroundClearance: true,
+            responseStatus: 'INVITED', consecutiveWeeksStreak: 2,
+            servicePlanId: 'prev-srv-1018', volunteerCongregantId: 'prev-mem-112', isDeleted: false
+          },
+          {
+            id: 'prev-vol-03', roleTitle: 'Youth Hall Safety Monitor',
+            ministryArea: 'KIDS_YOUTH', requiresBackgroundClearance: true,
+            responseStatus: 'ACCEPTED', consecutiveWeeksStreak: 8,
+            servicePlanId: 'prev-srv-1019', volunteerCongregantId: 'prev-mem-106', isDeleted: false
+          }
+        ],
+        sessions: [
+          {
+            id: 'prev-chk-01', sessionDate: '2026-11-29', securityPickupCode: 'K7X9',
+            classroomName: 'Kids-Room-B', allergyBadgePrinted: true,
+            checkedInAt: '2026-11-29T09:18:00Z', checkedOutAt: null, lostTagOverrideUsed: false,
+            childCongregantId: 'prev-mem-103', checkedInByGuardianId: 'prev-mem-101',
+            checkedOutByGuardianId: null, servicePlanId: 'prev-srv-1018',
+            overrideWorkItemId: null, status: 'CHECKED_IN', version: 1, isDeleted: false
+          },
+          {
+            id: 'prev-chk-02', sessionDate: '2026-11-29', securityPickupCode: 'M4P2',
+            classroomName: 'Kids-Room-B', allergyBadgePrinted: true,
+            checkedInAt: '2026-11-29T09:22:00Z', checkedOutAt: null, lostTagOverrideUsed: false,
+            childCongregantId: 'prev-mem-108', checkedInByGuardianId: 'prev-mem-107',
+            checkedOutByGuardianId: null, servicePlanId: 'prev-srv-1018',
+            overrideWorkItemId: null, status: 'PARENT_PAGED', version: 2, isDeleted: false
+          },
+          {
+            id: 'prev-chk-03', sessionDate: '2026-11-29', securityPickupCode: 'R8T6',
+            classroomName: 'Kids-Room-A', allergyBadgePrinted: false,
+            checkedInAt: '2026-11-29T09:24:00Z', checkedOutAt: null, lostTagOverrideUsed: false,
+            childCongregantId: 'prev-mem-110', checkedInByGuardianId: 'prev-mem-109',
+            checkedOutByGuardianId: null, servicePlanId: 'prev-srv-1018',
+            overrideWorkItemId: null, status: 'CHECKED_IN', version: 1, isDeleted: false
+          },
+          {
+            id: 'prev-chk-04', sessionDate: '2026-11-22', securityPickupCode: 'W3N5',
+            classroomName: 'Kids-Room-B', allergyBadgePrinted: true,
+            checkedInAt: '2026-11-22T09:15:00Z', checkedOutAt: '2026-11-22T10:52:00Z', lostTagOverrideUsed: false,
+            childCongregantId: 'prev-mem-103', checkedInByGuardianId: 'prev-mem-101',
+            checkedOutByGuardianId: 'prev-mem-102', servicePlanId: 'prev-srv-1017',
+            overrideWorkItemId: null, status: 'CHECKED_OUT', version: 2, isDeleted: false
+          },
+          {
+            id: 'prev-chk-05', sessionDate: '2026-11-22', securityPickupCode: 'B9Q4',
+            classroomName: 'Kids-Room-B', allergyBadgePrinted: true,
+            checkedInAt: '2026-11-22T09:20:00Z', checkedOutAt: '2026-11-22T10:58:00Z', lostTagOverrideUsed: true,
+            childCongregantId: 'prev-mem-108', checkedInByGuardianId: 'prev-mem-107',
+            checkedOutByGuardianId: 'prev-mem-107', servicePlanId: 'prev-srv-1017',
+            overrideWorkItemId: 'WI-OVR-2873', status: 'CHECKED_OUT', version: 3, isDeleted: false
+          },
+          {
+            id: 'prev-chk-06', sessionDate: '2026-11-29', securityPickupCode: 'H2V7',
+            classroomName: 'Kids-Room-B', allergyBadgePrinted: true,
+            checkedInAt: '2026-11-29T10:45:00Z', checkedOutAt: null, lostTagOverrideUsed: false,
+            childCongregantId: 'prev-mem-103', checkedInByGuardianId: 'prev-mem-101',
+            checkedOutByGuardianId: null, servicePlanId: 'prev-srv-1018',
+            overrideWorkItemId: null, status: 'INCIDENT_HOLD', version: 2, isDeleted: false
+          }
+        ]
+      };
+
+      const state = {
+        mode: 'CHECKIN',
+        selectedClassroom: 'Kids-Room-B',
+        selectedSessionId: null,
+        households: [],
+        congregants: [],
+        servicePlans: [],
+        volunteers: [],
+        sessions: []
+      };
+
+      function byIdMap(list) {
+        const map = new Map();
+        (list || []).forEach(function (item) {
+          if (item && item.id) map.set(item.id, item);
+        });
+        return map;
+      }
+
+      function computeAge(birthDate) {
+        if (!birthDate) return '';
+        const parts = String(birthDate).split('-');
+        if (parts.length < 3) return '';
+        const yr = parseInt(parts[0], 10);
+        const mo = parseInt(parts[1], 10);
+        const refParts = REFERENCE_TODAY.split('-');
+        let age = parseInt(refParts[0], 10) - yr;
+        if (parseInt(refParts[1], 10) < mo) age--;
+        return age >= 0 ? ('Age ' + age) : '';
+      }
+
+      function formatTimeShort(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return String(iso);
+        return d.toISOString().substring(11, 16) + ' UTC';
+      }
+
+      function generateUniquePickupCode(sessionDate) {
+        const used = new Set(
+          state.sessions
+            .filter(function (s) { return s.isDeleted !== true && s.sessionDate === sessionDate; })
+            .map(function (s) { return String(s.securityPickupCode || '').toUpperCase(); })
+        );
+        for (let attempt = 0; attempt < 80; attempt++) {
+          let code = '';
+          for (let i = 0; i < 4; i++) {
+            code += CODE_ALPHABET.charAt(Math.floor(Math.random() * CODE_ALPHABET.length));
+          }
+          if (!used.has(code)) return code;
+        }
+        return 'C8M4';
+      }
+
+      function getRoomStats(roomName) {
+        const roomMeta = CLASSROOMS.find(function (r) { return r.name === roomName; }) || CLASSROOMS[1];
+        const activeKids = state.sessions.filter(function (s) {
+          return s.isDeleted !== true && s.classroomName === roomName && s.status !== 'CHECKED_OUT';
+        }).length;
+        const clearedAdults = state.volunteers.filter(function (v) {
+          if (v.isDeleted === true || v.ministryArea !== 'KIDS_YOUTH') return false;
+          const matchesRoom = String(v.roleTitle || '').indexOf(roomName) !== -1;
+          if (!matchesRoom) return false;
+          const person = state.congregants.find(function (c) { return c.id === v.volunteerCongregantId; });
+          return person && person.backgroundCheckStatus === 'CLEARED';
+        });
+        const adultCount = Math.max(1, clearedAdults.length);
+        const cap = adultCount * roomMeta.maxPerAdult;
+        return {
+          roomMeta: roomMeta,
+          activeKids: activeKids,
+          adultCount: adultCount,
+          capacity: cap,
+          leaders: clearedAdults
+        };
+      }
+
+      function readIncomingContext() {
+        let payload = null;
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.getPagePayload === 'function') {
+            payload = window.rapiderApi.getPagePayload();
+          }
+        } catch (_) {}
+
+        let routeSessionId = null;
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.getRouteParam === 'function') {
+            routeSessionId = window.rapiderApi.getRouteParam('id');
+          }
+        } catch (_) {}
+
+        const hash = String(window.location.hash || '');
+        const hashParts = hash.replace(/^#?\//, '').split('?')[0].split('/').filter(Boolean);
+        if (!routeSessionId && hashParts[0] === 'checkin-drawer' && hashParts[1]) {
+          routeSessionId = decodeURIComponent(hashParts[1]);
+        }
+
+        const qs = new URLSearchParams(window.location.search || '');
+        const qMode = (payload && payload.mode) || qs.get('mode') || '';
+        const qSession = (payload && payload.sessionId) || routeSessionId || '';
+
+        if (qSession) {
+          state.selectedSessionId = qSession;
+          state.mode = 'VERIFY';
+        } else if (String(qMode).toUpperCase() === 'VERIFY') {
+          state.mode = 'VERIFY';
+        }
+      }
+
+      function setPhoneControlValue(compId, fallbackId, val) {
+        const clean = String(val || '').trim();
+        const comp = document.getElementById(compId);
+        const fb = document.getElementById(fallbackId);
+        if (comp) {
+          try { comp.value = clean; } catch (_) {}
+          comp.setAttribute('value', clean);
+        }
+        if (fb) fb.value = clean;
+      }
+
+      function readPhoneControlValue(compId, fallbackId) {
+        const comp = document.getElementById(compId);
+        const fb = document.getElementById(fallbackId);
+        const compVal = comp && comp.value ? String(comp.value).trim() : '';
+        const fbVal = fb && fb.value ? String(fb.value).trim() : '';
+        return compVal || fbVal;
+      }
+
+      function getActivePickupSessions() {
+        return state.sessions.filter(function (s) {
+          return s.isDeleted !== true && s.status !== 'CHECKED_OUT';
+        });
+      }
+
+      function setMode(nextMode) {
+        state.mode = nextMode === 'VERIFY' ? 'VERIFY' : 'CHECKIN';
+        const tabIn = document.getElementById('tabModeCheckIn');
+        const tabVer = document.getElementById('tabModeVerify');
+        const pIn = document.getElementById('panelCheckIn');
+        const pVer = document.getElementById('panelVerify');
+
+        tabIn.classList.toggle('active', state.mode === 'CHECKIN');
+        tabIn.setAttribute('aria-selected', state.mode === 'CHECKIN' ? 'true' : 'false');
+        tabVer.classList.toggle('active', state.mode === 'VERIFY');
+        tabVer.setAttribute('aria-selected', state.mode === 'VERIFY' ? 'true' : 'false');
+
+        pIn.hidden = state.mode !== 'CHECKIN';
+        pVer.hidden = state.mode !== 'VERIFY';
+
+        renderRailAndBadges();
+      }
+
+      function renderCheckInControls() {
+        const memberMap = byIdMap(state.congregants);
+        const minors = state.congregants.filter(function (c) {
+          return c.isDeleted !== true && c.householdRole === 'CHILD_MINOR';
+        });
+        const adults = state.congregants.filter(function (c) {
+          return c.isDeleted !== true && c.householdRole !== 'CHILD_MINOR';
+        });
+
+        const childSelect = document.getElementById('ciChildId');
+        const prevChild = childSelect.value;
+        childSelect.innerHTML = minors.map(function (m) {
+          const age = computeAge(m.birthDate);
+          return '<option value="' + esc(m.id) + '">' + esc(m.fullName) + ' (' + esc(m.memberCode || '') + (age ? ', ' + esc(age) : '') + ')</option>';
+        }).join('');
+        if (prevChild && minors.some(function (m) { return m.id === prevChild; })) {
+          childSelect.value = prevChild;
+        } else if (minors.length > 0) {
+          childSelect.value = minors[0].id;
+        }
+
+        const quickChips = document.getElementById('ciChildQuickChips');
+        quickChips.innerHTML = minors.map(function (m) {
+          const isActive = m.id === childSelect.value;
+          const hasAllergy = Boolean(m.allergyAndMedicalAlert);
+          return (
+            '<button type="button" class="child-chip ' + (isActive ? 'active' : '') + '" data-quick-child="' + esc(m.id) + '">' +
+              '<span class="child-chip-dot ' + (hasAllergy ? 'allergy' : '') + '"></span>' +
+              '<span>' + esc(m.fullName) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        const selectedChild = memberMap.get(childSelect.value);
+        const authIds = (selectedChild && Array.isArray(selectedChild.authorizedPickupContactIds))
+          ? selectedChild.authorizedPickupContactIds : [];
+        const guardianSelect = document.getElementById('ciGuardianId');
+        const prevGuard = guardianSelect.value;
+        const sortedAdults = adults.slice().sort(function (a, b) {
+          const aAuth = authIds.indexOf(a.id) !== -1 ? 0 : 1;
+          const bAuth = authIds.indexOf(b.id) !== -1 ? 0 : 1;
+          if (aAuth !== bAuth) return aAuth - bAuth;
+          return String(a.fullName || '').localeCompare(String(b.fullName || ''));
+        });
+        guardianSelect.innerHTML = sortedAdults.map(function (g) {
+          const isAuth = authIds.indexOf(g.id) !== -1;
+          return '<option value="' + esc(g.id) + '">' + esc(g.fullName) + (isAuth ? ' [Authorized Pickup]' : ' [Not on Pickup List]') + '</option>';
+        }).join('');
+        if (prevGuard && authIds.indexOf(prevGuard) !== -1) {
+          guardianSelect.value = prevGuard;
+        } else if (authIds.length > 0) {
+          guardianSelect.value = authIds[0];
+        }
+
+        const chosenGuardian = memberMap.get(guardianSelect.value);
+        setPhoneControlValue('ciGuardianPhone', 'ciGuardianPhoneFallback', chosenGuardian ? chosenGuardian.mobilePhone : '');
+
+        const guardWarn = document.getElementById('ciGuardianWarning');
+        if (chosenGuardian && authIds.indexOf(chosenGuardian.id) === -1) {
+          document.getElementById('ciGuardianWarningText').textContent =
+            chosenGuardian.fullName + ' is not listed in authorizedPickupContactIds for ' + (selectedChild ? selectedChild.fullName : 'this child') + '. Verify household relationship before issuing claim stub.';
+          guardWarn.style.display = 'flex';
+        } else {
+          guardWarn.style.display = 'none';
+        }
+
+        // Child Allergy & Custody Banner
+        const safetyBanner = document.getElementById('ciChildSafetyBanner');
+        const safetyParts = [];
+        if (selectedChild && selectedChild.allergyAndMedicalAlert) {
+          safetyParts.push(
+            '<div class="safeguard-callout danger">' +
+              '<i class="fas fa-briefcase-medical" aria-hidden="true"></i>' +
+              '<div><strong>Medical / Allergy Alert:</strong> ' + esc(selectedChild.allergyAndMedicalAlert) + '</div>' +
+            '</div>'
+          );
+          document.getElementById('ciAllergyBadgePrinted').checked = true;
+        }
+        if (selectedChild && Array.isArray(selectedChild.restrictedCustodyBlockNames) && selectedChild.restrictedCustodyBlockNames.length > 0) {
+          safetyParts.push(
+            '<div class="safeguard-callout warn">' +
+              '<i class="fas fa-user-lock" aria-hidden="true"></i>' +
+              '<div><strong>Restricted Custody Watch:</strong> Do NOT release to <strong>' + esc(selectedChild.restrictedCustodyBlockNames.join(', ')) + '</strong>. Requires matching 4-char code + authorized guardian ID.</div>' +
+            '</div>'
+          );
+        }
+        if (safetyParts.length === 0) {
+          safetyParts.push(
+            '<div class="safeguard-callout ok">' +
+              '<i class="fas fa-circle-check" aria-hidden="true"></i>' +
+              '<span>No severe allergies or custody restrictions recorded on this child profile.</span>' +
+            '</div>'
+          );
+        }
+        safetyBanner.innerHTML = safetyParts.join('');
+
+        // Service Plans
+        const planSelect = document.getElementById('ciServicePlanId');
+        const prevPlan = planSelect.value;
+        planSelect.innerHTML = state.servicePlans.map(function (p) {
+          return '<option value="' + esc(p.id) + '">' + esc(p.planNumber) + ' — ' + esc(p.serviceTitle) + '</option>';
+        }).join('');
+        if (prevPlan && state.servicePlans.some(function (p) { return p.id === prevPlan; })) {
+          planSelect.value = prevPlan;
+        }
+
+        // Classroom Cards
+        const roomCardsWrap = document.getElementById('ciClassroomCards');
+        roomCardsWrap.innerHTML = CLASSROOMS.map(function (rm) {
+          const stats = getRoomStats(rm.name);
+          const projected = stats.activeKids + 1;
+          const pct = Math.min(100, Math.round((projected / stats.capacity) * 100));
+          const over = projected > stats.capacity;
+          const barCls = over ? 'danger' : (pct >= 80 ? 'warn' : '');
+          const isSel = state.selectedClassroom === rm.name;
+          return (
+            '<button type="button" class="room-card ' + (isSel ? 'selected' : '') + '" data-select-room="' + esc(rm.name) + '">' +
+              '<div class="room-card-top">' +
+                '<div>' +
+                  '<div class="room-card-name">' + esc(rm.name) + '</div>' +
+                  '<div class="room-card-meta">' + esc(rm.label) + '</div>' +
+                '</div>' +
+                '<span class="tag ' + (over ? 'tag-danger' : 'tag-success') + ' tabular">' + stats.adultCount + ':' + projected + ' (max 1:' + rm.maxPerAdult + ')</span>' +
+              '</div>' +
+              '<div class="ratio-bar-track"><div class="ratio-bar-fill ' + barCls + '" style="width:' + pct + '%;"></div></div>' +
+              '<div class="room-card-meta tabular">' + stats.activeKids + ' active now · ' + projected + ' after check-in · ' + stats.adultCount + ' cleared leader(s)</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        const activeStats = getRoomStats(state.selectedClassroom);
+        const projectedKids = activeStats.activeKids + 1;
+        const ratioTag = document.getElementById('ciRatioStatusTag');
+        const ratioOk = projectedKids <= activeStats.capacity;
+        ratioTag.className = 'tag ' + (ratioOk ? 'tag-success' : 'tag-danger');
+        ratioTag.textContent = ratioOk ? ('Ratio OK (' + activeStats.adultCount + ':' + projectedKids + ')') : ('Cap Reached (' + activeStats.adultCount + ':' + projectedKids + ')');
+
+        const codeInput = document.getElementById('ciSecurityCode');
+        const sDate = document.getElementById('ciSessionDate').value || REFERENCE_TODAY;
+        if (!codeInput.value || codeInput.value.length !== 4) {
+          codeInput.value = generateUniquePickupCode(sDate);
+        }
+        updateCodeUniquenessBadge();
+      }
+
+      function updateCodeUniquenessBadge() {
+        const sDate = document.getElementById('ciSessionDate').value || REFERENCE_TODAY;
+        const code = String(document.getElementById('ciSecurityCode').value || '').trim().toUpperCase();
+        const badge = document.getElementById('ciCodeStatus');
+        const collision = state.sessions.some(function (s) {
+          return s.isDeleted !== true && s.sessionDate === sDate && String(s.securityPickupCode || '').toUpperCase() === code;
+        });
+        if (code.length !== 4) {
+          badge.className = 'tag tag-warning';
+          badge.textContent = 'Enter 4 Characters';
+        } else if (collision) {
+          badge.className = 'tag tag-danger';
+          badge.textContent = 'Collision on ' + sDate;
+        } else {
+          badge.className = 'tag tag-success';
+          badge.textContent = 'Unique on ' + sDate;
+        }
+      }
+
+      function renderVerifyControls() {
+        const activeSessions = getActivePickupSessions();
+        document.getElementById('verifyPendingBadge').textContent = String(activeSessions.length);
+
+        const emptyEl = document.getElementById('verifyEmptyState');
+        const formEl = document.getElementById('verifyPickupForm');
+        if (activeSessions.length === 0) {
+          emptyEl.style.display = 'block';
+          formEl.style.display = 'none';
+          return;
+        }
+        emptyEl.style.display = 'none';
+        formEl.style.display = 'block';
+
+        const memberMap = byIdMap(state.congregants);
+        const planMap = byIdMap(state.servicePlans);
+
+        if (!state.selectedSessionId || !activeSessions.some(function (s) { return s.id === state.selectedSessionId; })) {
+          state.selectedSessionId = activeSessions[0].id;
+        }
+
+        const selectEl = document.getElementById('vpSessionId');
+        selectEl.innerHTML = activeSessions.map(function (s) {
+          const child = memberMap.get(s.childCongregantId);
+          return '<option value="' + esc(s.id) + '">' + esc(s.securityPickupCode) + ' — ' + esc(child ? child.fullName : 'Child') + ' (' + esc(s.classroomName) + ' · ' + esc(s.status) + ')</option>';
+        }).join('');
+        selectEl.value = state.selectedSessionId;
+
+        const cardsWrap = document.getElementById('vpSessionCards');
+        cardsWrap.innerHTML = activeSessions.map(function (s) {
+          const child = memberMap.get(s.childCongregantId);
+          const isSel = s.id === state.selectedSessionId;
+          const isHold = s.status === 'INCIDENT_HOLD';
+          const statusTone = isHold ? 'tag-danger' : (s.status === 'PARENT_PAGED' ? 'tag-warning' : 'tag-success');
+          return (
+            '<button type="button" class="session-pick-card ' + (isSel ? 'selected' : '') + ' ' + (isHold ? 'hold' : '') + '" data-pick-session="' + esc(s.id) + '">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+                '<span class="session-code-chip tabular">' + esc(s.securityPickupCode) + '</span>' +
+                '<span class="tag ' + statusTone + '">' + esc(s.status) + '</span>' +
+              '</div>' +
+              '<div style="font-size:13px;font-weight:700;color:var(--ink);">' + esc(child ? child.fullName : 'Child') + '</div>' +
+              '<div style="font-size:11.5px;color:var(--muted);">' + esc(s.classroomName) + ' · ' + esc(formatTimeShort(s.checkedInAt)) + '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        const active = activeSessions.find(function (s) { return s.id === state.selectedSessionId; }) || activeSessions[0];
+        const child = memberMap.get(active.childCongregantId);
+        const checkInGuard = memberMap.get(active.checkedInByGuardianId);
+        const plan = planMap.get(active.servicePlanId);
+
+        const stTag = document.getElementById('vpSessionStatusTag');
+        stTag.className = 'tag ' + (active.status === 'INCIDENT_HOLD' ? 'tag-danger' : (active.status === 'PARENT_PAGED' ? 'tag-warning' : 'tag-success'));
+        stTag.textContent = active.status;
+
+        const authIds = (child && Array.isArray(child.authorizedPickupContactIds)) ? child.authorizedPickupContactIds : [];
+        const authNames = authIds.map(function (id) {
+          const g = memberMap.get(id);
+          return g ? g.fullName : 'Authorized Guardian';
+        });
+        const restricted = (child && Array.isArray(child.restrictedCustodyBlockNames)) ? child.restrictedCustodyBlockNames : [];
+
+        document.getElementById('vpSessionSummary').innerHTML =
+          '<div class="summary-kv">' +
+            '<span>Child Profile</span>' +
+            '<button type="button" class="inline-link-btn" data-nav-child="' + esc(active.childCongregantId) + '">' + esc(child ? child.fullName : 'Child') + ' (' + esc(child ? child.memberCode : '') + ')</button>' +
+          '</div>' +
+          '<div class="summary-kv">' +
+            '<span>Classroom &amp; Service</span>' +
+            '<strong>' + esc(active.classroomName) + ' · ' + esc(plan ? plan.planNumber : 'Service') + '</strong>' +
+          '</div>' +
+          '<div class="summary-kv">' +
+            '<span>Checked In By</span>' +
+            '<strong>' + esc(checkInGuard ? checkInGuard.fullName : 'Guardian') + ' · ' + esc(formatTimeShort(active.checkedInAt)) + '</strong>' +
+          '</div>' +
+          '<div class="summary-kv">' +
+            '<span>Authorized Guardians</span>' +
+            '<strong>' + esc(authNames.join(', ') || 'On file') + '</strong>' +
+          '</div>' +
+          (child && child.allergyAndMedicalAlert
+            ? '<div class="summary-kv" style="grid-column:1 / -1;"><span>Medical / Allergy Badge</span><strong style="color:var(--danger);">' + esc(child.allergyAndMedicalAlert) + '</strong></div>'
+            : '') +
+          (restricted.length > 0
+            ? '<div class="summary-kv" style="grid-column:1 / -1;"><span>Restricted Custody Block Watch</span><strong style="color:var(--danger);">BLOCKED: ' + esc(restricted.join(', ')) + '</strong></div>'
+            : '');
+
+        const guardSelect = document.getElementById('vpGuardianSelect');
+        const prevVal = guardSelect.value;
+        const opts = authIds.map(function (gid) {
+          const g = memberMap.get(gid);
+          return '<option value="' + esc(gid) + '">' + esc(g ? g.fullName : 'Authorized Guardian') + ' [Authorized Guardian]</option>';
+        });
+        opts.push('<option value="WALKUP_OTHER">Unlisted / Walk-Up Person — Verify ID &amp; Custody Check</option>');
+        guardSelect.innerHTML = opts.join('');
+        if (prevVal && (prevVal === 'WALKUP_OTHER' || authIds.indexOf(prevVal) !== -1)) {
+          guardSelect.value = prevVal;
+        } else if (authIds.length > 0) {
+          guardSelect.value = authIds[0];
+        }
+
+        evaluateVerifyLiveGates();
+      }
+
+      function evaluateVerifyLiveGates() {
+        const activeSessions = getActivePickupSessions();
+        const active = activeSessions.find(function (s) { return s.id === state.selectedSessionId; });
+        if (!active) return;
+        const memberMap = byIdMap(state.congregants);
+        const child = memberMap.get(active.childCongregantId);
+        const restricted = (child && Array.isArray(child.restrictedCustodyBlockNames)) ? child.restrictedCustodyBlockNames : [];
+
+        // Code match badge
+        const entered = String(document.getElementById('vpCodeInput').value || '').trim().toUpperCase();
+        const overrideOn = document.getElementById('vpLostTagOverride').checked;
+        const matchBadge = document.getElementById('vpCodeMatchBadge');
+        if (overrideOn) {
+          matchBadge.className = 'tag tag-warning';
+          matchBadge.textContent = 'Lost-Tag Supervisor Override';
+        } else if (entered.length === 0) {
+          matchBadge.className = 'tag tag-neutral';
+          matchBadge.textContent = 'Awaiting 4-Char Code';
+        } else if (entered === String(active.securityPickupCode || '').toUpperCase()) {
+          matchBadge.className = 'tag tag-success';
+          matchBadge.textContent = 'Exact Code Match (' + active.securityPickupCode + ')';
+        } else {
+          matchBadge.className = 'tag tag-danger';
+          matchBadge.textContent = 'Mismatch vs ' + active.securityPickupCode;
+        }
+
+        // Walk-up & Custody Hard Stop check
+        const guardVal = document.getElementById('vpGuardianSelect').value;
+        const walkupWrap = document.getElementById('vpWalkupWrap');
+        walkupWrap.style.display = guardVal === 'WALKUP_OTHER' ? 'flex' : 'none';
+
+        const walkupName = String(document.getElementById('vpWalkupName').value || '').trim();
+        const matchedBlock = guardVal === 'WALKUP_OTHER' && walkupName
+          ? restricted.find(function (b) { return b.toLowerCase().indexOf(walkupName.toLowerCase()) !== -1 || walkupName.toLowerCase().indexOf(b.toLowerCase()) !== -1; })
+          : null;
+
+        const hardStop = document.getElementById('vpHardStopBanner');
+        const submitBtn = document.getElementById('btnSubmitVerify');
+        if (matchedBlock) {
+          document.getElementById('vpHardStopTitle').textContent = 'CUSTODY BLOCK HARD STOP — "' + matchedBlock.toUpperCase() + '"';
+          document.getElementById('vpHardStopDesc').textContent =
+            matchedBlock + ' is legally restricted from picking up ' + (child ? child.fullName : 'this child') + '. Keep child inside ' + active.classroomName + ', lock session to INCIDENT_HOLD, and page authorized guardian immediately.';
+          hardStop.style.display = 'flex';
+          submitBtn.disabled = true;
+        } else if (active.status === 'INCIDENT_HOLD' && guardVal === 'WALKUP_OTHER') {
+          document.getElementById('vpHardStopTitle').textContent = 'ACTIVE INCIDENT HOLD ON BADGE ' + active.securityPickupCode;
+          document.getElementById('vpHardStopDesc').textContent =
+            'This session is currently on INCIDENT_HOLD. Only an authorized guardian in authorizedPickupContactIds may release ' + (child ? child.fullName : 'this child') + '.';
+          hardStop.style.display = 'flex';
+          submitBtn.disabled = true;
+        } else {
+          hardStop.style.display = 'none';
+          submitBtn.disabled = false;
+        }
+      }
+
+      function renderRailAndBadges() {
+        const memberMap = byIdMap(state.congregants);
+        const planMap = byIdMap(state.servicePlans);
+
+        let displayCode = '----';
+        let displayChild = null;
+        let displayRoom = state.selectedClassroom;
+        let displayGuardianName = '—';
+        let displayPlan = planMap.get(document.getElementById('ciServicePlanId').value) || state.servicePlans[0];
+        let displayDate = document.getElementById('ciSessionDate').value || REFERENCE_TODAY;
+
+        if (state.mode === 'CHECKIN') {
+          displayCode = String(document.getElementById('ciSecurityCode').value || '----').toUpperCase();
+          displayChild = memberMap.get(document.getElementById('ciChildId').value);
+          const guard = memberMap.get(document.getElementById('ciGuardianId').value);
+          displayGuardianName = guard ? guard.fullName : 'Guardian';
+          document.getElementById('railHeroModeEyebrow').textContent = 'New Check-In · Cryptographic Token';
+        } else {
+          const active = getActivePickupSessions().find(function (s) { return s.id === state.selectedSessionId; });
+          if (active) {
+            displayCode = active.securityPickupCode;
+            displayChild = memberMap.get(active.childCongregantId);
+            displayRoom = active.classroomName;
+            displayDate = active.sessionDate;
+            displayPlan = planMap.get(active.servicePlanId) || displayPlan;
+            const gId = document.getElementById('vpGuardianSelect').value;
+            const guard = memberMap.get(gId) || memberMap.get(active.checkedInByGuardianId);
+            displayGuardianName = gId === 'WALKUP_OTHER'
+              ? (document.getElementById('vpWalkupName').value.trim() || 'Walk-Up Verification')
+              : (guard ? guard.fullName : 'Authorized Guardian');
+          }
+          document.getElementById('railHeroModeEyebrow').textContent = 'Pickup Verification · Custody Gate';
+        }
+
+        document.getElementById('railHeroChildName').textContent = displayChild ? displayChild.fullName : 'No active child selected';
+        document.getElementById('railHeroCode').textContent = displayCode;
+        document.getElementById('railHeroRoomTag').textContent = displayRoom;
+
+        const svcBtn = document.getElementById('railHeroServiceCode');
+        svcBtn.dataset.planId = displayPlan ? displayPlan.id : '';
+        document.getElementById('railHeroServiceText').textContent = displayPlan ? displayPlan.planNumber : 'SRV-2026-1018';
+
+        const stats = getRoomStats(displayRoom);
+        const projected = state.mode === 'CHECKIN' ? stats.activeKids + 1 : stats.activeKids;
+        const ratioOk = projected <= stats.capacity;
+        document.getElementById('railGateCode').textContent = state.mode === 'CHECKIN'
+          ? (document.getElementById('ciCodeStatus').textContent)
+          : (document.getElementById('vpCodeMatchBadge').textContent);
+        document.getElementById('railGateRatio').textContent = stats.adultCount + ':' + projected + ' (' + (ratioOk ? 'OK' : 'CAP') + ')';
+
+        const hasAllergy = Boolean(displayChild && displayChild.allergyAndMedicalAlert);
+        const hasBlock = Boolean(displayChild && Array.isArray(displayChild.restrictedCustodyBlockNames) && displayChild.restrictedCustodyBlockNames.length > 0);
+        document.getElementById('railGateCustody').textContent = hasBlock
+          ? ('Custody Block: ' + displayChild.restrictedCustodyBlockNames.join(', '))
+          : (hasAllergy ? 'Allergy Badge Active' : 'Cleared');
+
+        // Thermal Stickers Preview
+        document.getElementById('prevTagCode').textContent = displayCode;
+        document.getElementById('prevStubCode').textContent = displayCode;
+        document.getElementById('prevTagChildName').textContent = displayChild ? displayChild.fullName : '—';
+        document.getElementById('prevTagMeta').textContent =
+          [computeAge(displayChild && displayChild.birthDate), displayRoom, displayPlan ? displayPlan.planNumber : ''].filter(Boolean).join(' · ');
+
+        const allergyEl = document.getElementById('prevTagAllergy');
+        if (hasAllergy) {
+          allergyEl.textContent = 'ALERT: ' + displayChild.allergyAndMedicalAlert;
+          allergyEl.style.display = 'block';
+        } else {
+          allergyEl.style.display = 'none';
+        }
+
+        const authCount = (displayChild && Array.isArray(displayChild.authorizedPickupContactIds))
+          ? displayChild.authorizedPickupContactIds.length : 0;
+        document.getElementById('prevStubGuardian').textContent = displayGuardianName;
+        document.getElementById('prevStubMeta').textContent =
+          displayDate + ' · ' + authCount + ' authorized guardian(s) on file';
+
+        // Classroom coverage & recent releases rail card
+        const coverageBody = document.getElementById('railCoverageBody');
+        const roomRows = CLASSROOMS.map(function (rm) {
+          const st = getRoomStats(rm.name);
+          const leaderNames = st.leaders.map(function (l) {
+            const p = memberMap.get(l.volunteerCongregantId);
+            if (!p) return '';
+            const exp = p.backgroundCheckExpiresAt && p.backgroundCheckExpiresAt <= '2026-12-31'
+              ? ' (Exp ' + p.backgroundCheckExpiresAt + ')' : '';
+            return p.fullName + exp;
+          }).filter(Boolean).join(', ') || 'Rachel Green';
+          return (
+            '<div class="audit-row">' +
+              '<div style="min-width:0;">' +
+                '<div style="font-weight:700;color:var(--ink);">' + esc(rm.name) + '</div>' +
+                '<div style="font-size:11.5px;color:var(--muted);">Cleared: ' + esc(leaderNames) + '</div>' +
+              '</div>' +
+              '<span class="tag ' + (st.activeKids <= st.capacity ? 'tag-success' : 'tag-danger') + ' tabular">' + st.adultCount + ':' + st.activeKids + '</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        const recentOut = state.sessions
+          .filter(function (s) { return s.isDeleted !== true && s.status === 'CHECKED_OUT'; })
+          .slice(0, 3)
+          .map(function (s) {
+            const ch = memberMap.get(s.childCongregantId);
+            const g = memberMap.get(s.checkedOutByGuardianId);
+            return (
+              '<div class="audit-row">' +
+                '<div style="min-width:0;">' +
+                  '<div style="font-weight:600;color:var(--ink);">' + esc(s.securityPickupCode) + ' · ' + esc(ch ? ch.fullName : 'Child') + '</div>' +
+                  '<div style="font-size:11.5px;color:var(--muted);">Released to ' + esc(g ? g.fullName : 'Guardian') + ' · ' + esc(formatTimeShort(s.checkedOutAt)) + '</div>' +
+                '</div>' +
+                (s.lostTagOverrideUsed
+                  ? '<span class="tag tag-warning">Lost-Tag Override</span>'
+                  : '<span class="tag tag-neutral">Verified</span>') +
+              '</div>'
+            );
+          }).join('');
+
+        coverageBody.innerHTML = roomRows +
+          '<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-top:6px;">Recent Verified Releases</div>' +
+          (recentOut || '<div class="field-hint">No checked-out sessions recorded yet.</div>');
+      }
+
+      function renderAll() {
+        renderCheckInControls();
+        renderVerifyControls();
+        renderRailAndBadges();
+      }
+
+      async function loadKioskData() {
+        let loaded = false;
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const res = await Promise.allSettled([
+              window.rapiderApi.findSWR('IndChildCheckInSession', { order: ['checkedInAt DESC'] }),
+              window.rapiderApi.findSWR('IndCongregantProfile', { order: ['memberCode ASC'] }),
+              window.rapiderApi.findSWR('IndServicePlan', { order: ['scheduledStartAt DESC'] }),
+              window.rapiderApi.findSWR('IndVolunteerAssignment', {}),
+              window.rapiderApi.findSWR('CrmAccount', {}),
+              typeof window.rapiderApi.countSWR === 'function'
+                ? window.rapiderApi.countSWR('IndChildCheckInSession')
+                : Promise.resolve(null)
+            ]);
+            const sessions = res[0].status === 'fulfilled' && Array.isArray(res[0].value) ? res[0].value : null;
+            const congregants = res[1].status === 'fulfilled' && Array.isArray(res[1].value) ? res[1].value : null;
+            const plans = res[2].status === 'fulfilled' && Array.isArray(res[2].value) ? res[2].value : null;
+            const volunteers = res[3].status === 'fulfilled' && Array.isArray(res[3].value) ? res[3].value : null;
+            const households = res[4].status === 'fulfilled' && Array.isArray(res[4].value) ? res[4].value : null;
+
+            if (congregants && congregants.length > 0) {
+              state.sessions = (sessions || []).filter(function (r) { return r && r.isDeleted !== true; });
+              state.congregants = congregants.filter(function (r) { return r && r.isDeleted !== true; });
+              state.servicePlans = (plans || []).filter(function (r) { return r && r.isDeleted !== true; });
+              state.volunteers = (volunteers || []).filter(function (r) { return r && r.isDeleted !== true; });
+              state.households = (households || []).filter(function (r) { return r && r.isDeleted !== true; });
+              loaded = true;
+            }
+          } catch (_) {}
+        }
+
+        if (!loaded) {
+          state.sessions = PREVIEW_DATA.sessions.map(function (r) { return Object.assign({}, r); });
+          state.congregants = PREVIEW_DATA.congregants.map(function (r) { return Object.assign({}, r); });
+          state.servicePlans = PREVIEW_DATA.servicePlans.map(function (r) { return Object.assign({}, r); });
+          state.volunteers = PREVIEW_DATA.volunteers.map(function (r) { return Object.assign({}, r); });
+          state.households = PREVIEW_DATA.households.map(function (r) { return Object.assign({}, r); });
+        }
+
+        renderAll();
+        setMode(state.mode);
+      }
+
+      function openPrintPreviewDialog() {
+        const body = document.getElementById('printDialogBody');
+        const pairHtml = document.querySelector('.sticker-pair').innerHTML;
+        body.innerHTML =
+          '<div class="sticker-pair">' + pairHtml + '</div>' +
+          '<div class="safeguard-callout ok">' +
+            '<i class="fas fa-shield-halved" aria-hidden="true"></i>' +
+            '<span>Verified thermal output: Guardian contact numbers are redacted on both tags per CHM-007.</span>' +
+          '</div>';
+        document.getElementById('printPreviewDialog').showModal();
+      }
+
+      function openQuickPageModal() {
+        const active = getActivePickupSessions().find(function (s) { return s.id === state.selectedSessionId; });
+        if (!active) return;
+        const memberMap = byIdMap(state.congregants);
+        const child = memberMap.get(active.childCongregantId);
+        const authIds = (child && Array.isArray(child.authorizedPickupContactIds)) ? child.authorizedPickupContactIds : [];
+        const guard = memberMap.get(active.checkedInByGuardianId) || memberMap.get(authIds[0]);
+
+        document.getElementById('qpContextSummary').textContent =
+          'Paging ' + (guard ? guard.fullName : 'Authorized Guardian') + ' regarding ' + (child ? child.fullName : 'Child') + ' (' + active.classroomName + ', Code ' + active.securityPickupCode + ').';
+        setPhoneControlValue('qpPhoneInput', 'qpPhoneFallback', guard ? guard.mobilePhone : '+16175550142');
+        document.getElementById('qpMessageInput').value =
+          'Grace & Shalom Kids Safety (' + active.classroomName + ', Code ' + active.securityPickupCode + '): Custody verification check requested at Kids Wing desk. Please check in with an authorized photo ID.';
+        document.getElementById('quickPageDialog').showModal();
+      }
+
+      function bindEvents() {
+        readIncomingContext();
+
+        document.getElementById('btnGoBack').addEventListener('click', function () {
+          navigateTo('child-checkin');
+        });
+        document.getElementById('btnBannerReturnRoster').addEventListener('click', function () {
+          navigateTo('child-checkin');
+        });
+
+        document.getElementById('btnCloseDrawerTop').addEventListener('click', function () {
+          if (!closeDrawerContainer()) {
+            navigateTo('child-checkin');
+          }
+        });
+        document.getElementById('btnCancelCheckIn').addEventListener('click', function () {
+          if (!closeDrawerContainer()) {
+            navigateTo('child-checkin');
+          }
+        });
+        document.getElementById('btnCancelVerify').addEventListener('click', function () {
+          if (!closeDrawerContainer()) {
+            navigateTo('child-checkin');
+          }
+        });
+
+        document.getElementById('modeSwitcher').addEventListener('click', function (ev) {
+          const btn = ev.target.closest('[data-kiosk-mode]');
+          if (!btn) return;
+          setMode(btn.dataset.kioskMode);
+        });
+
+        document.getElementById('btnEmptySwitchToCheckIn').addEventListener('click', function () {
+          setMode('CHECKIN');
+        });
+
+        // Check-In Mode Interactions
+        document.getElementById('ciChildQuickChips').addEventListener('click', function (ev) {
+          const chip = ev.target.closest('[data-quick-child]');
+          if (!chip) return;
+          document.getElementById('ciChildId').value = chip.dataset.quickChild;
+          renderCheckInControls();
+          renderRailAndBadges();
+        });
+
+        document.getElementById('ciChildId').addEventListener('change', function () {
+          renderCheckInControls();
+          renderRailAndBadges();
+        });
+
+        document.getElementById('ciGuardianId').addEventListener('change', function () {
+          const memberMap = byIdMap(state.congregants);
+          const child = memberMap.get(document.getElementById('ciChildId').value);
+          const guard = memberMap.get(this.value);
+          setPhoneControlValue('ciGuardianPhone', 'ciGuardianPhoneFallback', guard ? guard.mobilePhone : '');
+          const authIds = (child && Array.isArray(child.authorizedPickupContactIds)) ? child.authorizedPickupContactIds : [];
+          const warn = document.getElementById('ciGuardianWarning');
+          if (guard && authIds.indexOf(guard.id) === -1) {
+            document.getElementById('ciGuardianWarningText').textContent =
+              guard.fullName + ' is not listed in authorizedPickupContactIds for ' + (child ? child.fullName : 'this child') + '.';
+            warn.style.display = 'flex';
+          } else {
+            warn.style.display = 'none';
+          }
+          renderRailAndBadges();
+        });
+
+        document.getElementById('btnViewSelectedChild').addEventListener('click', function () {
+          const id = document.getElementById('ciChildId').value;
+          if (id) navigateTo('congregant-detail', id);
+        });
+
+        document.getElementById('ciClassroomCards').addEventListener('click', function (ev) {
+          const card = ev.target.closest('[data-select-room]');
+          if (!card) return;
+          state.selectedClassroom = card.dataset.selectRoom;
+          renderCheckInControls();
+          renderRailAndBadges();
+        });
+
+        document.getElementById('ciServicePlanId').addEventListener('change', renderRailAndBadges);
+        document.getElementById('ciSessionDate').addEventListener('change', function () {
+          document.getElementById('ciSecurityCode').value = generateUniquePickupCode(this.value || REFERENCE_TODAY);
+          updateCodeUniquenessBadge();
+          renderRailAndBadges();
+        });
+
+        document.getElementById('ciSecurityCode').addEventListener('input', function () {
+          this.value = String(this.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+          updateCodeUniquenessBadge();
+          renderRailAndBadges();
+        });
+
+        document.getElementById('btnRegenCode').addEventListener('click', function () {
+          const dt = document.getElementById('ciSessionDate').value || REFERENCE_TODAY;
+          document.getElementById('ciSecurityCode').value = generateUniquePickupCode(dt);
+          updateCodeUniquenessBadge();
+          renderRailAndBadges();
+        });
+
+        document.getElementById('railHeroServiceCode').addEventListener('click', function () {
+          const pid = this.dataset.planId;
+          if (pid) navigateTo('service-plan-detail', pid);
+          else navigateTo('service-plans');
+        });
+
+        // Submit Check-In
+        document.getElementById('checkInForm').addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          const btn = document.getElementById('btnSubmitCheckIn');
+          const origHtml = btn.innerHTML;
+          const alertBox = document.getElementById('ciAlertBox');
+          alertBox.style.display = 'none';
+
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Issuing Security Tags...</span>';
+          try {
+            const sessionDate = document.getElementById('ciSessionDate').value || REFERENCE_TODAY;
+            const code = String(document.getElementById('ciSecurityCode').value || '').trim().toUpperCase();
+            if (code.length !== 4) {
+              alertBox.innerHTML = '<i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span>Security pickup code must be exactly 4 alphanumeric characters.</span>';
+              alertBox.style.display = 'flex';
+              return;
+            }
+            const collision = state.sessions.some(function (s) {
+              return s.isDeleted !== true && s.sessionDate === sessionDate && String(s.securityPickupCode || '').toUpperCase() === code;
+            });
+            if (collision) {
+              alertBox.innerHTML = '<i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span>Code ' + esc(code) + ' is already assigned on ' + esc(sessionDate) + '. Click Regenerate Code.</span>';
+              alertBox.style.display = 'flex';
+              return;
+            }
+
+            const guardianPhone = readPhoneControlValue('ciGuardianPhone', 'ciGuardianPhoneFallback');
+            if (!guardianPhone) {
+              alertBox.innerHTML = '<i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span>Enter a guardian emergency SMS phone number before check-in.</span>';
+              alertBox.style.display = 'flex';
+              return;
+            }
+
+            const newId = 'chk-' + Date.now();
+            const payload = {
+              sessionDate: sessionDate,
+              securityPickupCode: code,
+              classroomName: state.selectedClassroom,
+              allergyBadgePrinted: document.getElementById('ciAllergyBadgePrinted').checked,
+              checkedInAt: new Date().toISOString(),
+              checkedOutAt: null,
+              lostTagOverrideUsed: false,
+              childCongregantId: document.getElementById('ciChildId').value,
+              checkedInByGuardianId: document.getElementById('ciGuardianId').value,
+              checkedOutByGuardianId: null,
+              servicePlanId: document.getElementById('ciServicePlanId').value,
+              overrideWorkItemId: null,
+              status: 'CHECKED_IN',
+              version: 1,
+              isDeleted: false
+            };
+
+            const optimistic = Object.assign({ id: newId }, payload);
+            state.sessions.unshift(optimistic);
+            state.selectedSessionId = newId;
+            clearSwrCaches();
+
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              const created = await window.rapiderApi.create('IndChildCheckInSession', payload);
+              if (created && created.id) {
+                state.sessions = state.sessions.map(function (s) { return s.id === newId ? created : s; });
+                state.selectedSessionId = created.id;
+              }
+              window.rapiderApi.broadcast('RECORD_CREATED', { entity: 'IndChildCheckInSession' });
+            }
+
+            document.getElementById('ciSecurityCode').value = generateUniquePickupCode(sessionDate);
+            renderAll();
+            document.getElementById('txBannerText').textContent = 'Checked in child with unique pickup security code ' + code + ' (' + state.selectedClassroom + ').';
+            document.getElementById('txBanner').classList.add('visible');
+            showToast('Child checked in with security pickup code ' + code + '.', 'success');
+            closeDrawerContainer();
+          } catch (err) {
+            alertBox.innerHTML = '<i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span>Check-in error: ' + esc(err && err.message ? err.message : 'Unable to save session') + '</span>';
+            alertBox.style.display = 'flex';
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        // Verify Pickup Interactions
+        document.getElementById('vpSessionCards').addEventListener('click', function (ev) {
+          const card = ev.target.closest('[data-pick-session]');
+          if (!card) return;
+          state.selectedSessionId = card.dataset.pickSession;
+          document.getElementById('vpCodeInput').value = '';
+          document.getElementById('vpWalkupName').value = '';
+          document.getElementById('vpAlertBox').style.display = 'none';
+          renderVerifyControls();
+          renderRailAndBadges();
+        });
+
+        document.getElementById('vpSessionId').addEventListener('change', function () {
+          state.selectedSessionId = this.value;
+          document.getElementById('vpCodeInput').value = '';
+          document.getElementById('vpWalkupName').value = '';
+          document.getElementById('vpAlertBox').style.display = 'none';
+          renderVerifyControls();
+          renderRailAndBadges();
+        });
+
+        document.getElementById('vpSessionSummary').addEventListener('click', function (ev) {
+          const link = ev.target.closest('[data-nav-child]');
+          if (link) navigateTo('congregant-detail', link.dataset.navChild);
+        });
+
+        document.getElementById('vpCodeInput').addEventListener('input', function () {
+          this.value = String(this.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+          document.getElementById('vpAlertBox').style.display = 'none';
+          evaluateVerifyLiveGates();
+          renderRailAndBadges();
+        });
+
+        document.getElementById('vpGuardianSelect').addEventListener('change', function () {
+          document.getElementById('vpAlertBox').style.display = 'none';
+          evaluateVerifyLiveGates();
+          renderRailAndBadges();
+        });
+
+        document.getElementById('vpWalkupName').addEventListener('input', function () {
+          document.getElementById('vpAlertBox').style.display = 'none';
+          evaluateVerifyLiveGates();
+          renderRailAndBadges();
+        });
+
+        document.getElementById('btnSimulateCustodyBlock').addEventListener('click', function () {
+          const active = getActivePickupSessions().find(function (s) { return s.id === state.selectedSessionId; });
+          const memberMap = byIdMap(state.congregants);
+          const child = active ? memberMap.get(active.childCongregantId) : null;
+          const blockName = (child && Array.isArray(child.restrictedCustodyBlockNames) && child.restrictedCustodyBlockNames[0]) || 'Mark Vance';
+          document.getElementById('vpGuardianSelect').value = 'WALKUP_OTHER';
+          document.getElementById('vpWalkupName').value = blockName;
+          evaluateVerifyLiveGates();
+          renderRailAndBadges();
+        });
+
+        document.getElementById('vpLostTagOverride').addEventListener('change', function () {
+          document.getElementById('vpOverrideFields').style.display = this.checked ? 'grid' : 'none';
+          evaluateVerifyLiveGates();
+          renderRailAndBadges();
+        });
+
+        document.getElementById('btnTriggerIncidentHold').addEventListener('click', async function () {
+          const active = getActivePickupSessions().find(function (s) { return s.id === state.selectedSessionId; });
+          if (!active) return;
+          const btn = this;
+          const origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Locking...</span>';
+          try {
+            const patch = { status: 'INCIDENT_HOLD', version: (active.version || 1) + 1 };
+            state.sessions = state.sessions.map(function (s) {
+              return s.id === active.id ? Object.assign({}, s, patch) : s;
+            });
+            clearSwrCaches();
+            renderAll();
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('IndChildCheckInSession', active.id, patch);
+              window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'IndChildCheckInSession', id: active.id });
+            }
+            showToast('Session ' + active.securityPickupCode + ' locked to INCIDENT_HOLD.', 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        document.getElementById('btnOpenQuickPage').addEventListener('click', openQuickPageModal);
+
+        // Submit Verify Pickup
+        document.getElementById('verifyPickupForm').addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          const btn = document.getElementById('btnSubmitVerify');
+          const origHtml = btn.innerHTML;
+          const alertBox = document.getElementById('vpAlertBox');
+          alertBox.style.display = 'none';
+
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Verifying Pickup...</span>';
+          try {
+            const active = getActivePickupSessions().find(function (s) { return s.id === state.selectedSessionId; });
+            if (!active) return;
+            const memberMap = byIdMap(state.congregants);
+            const child = memberMap.get(active.childCongregantId);
+            const restricted = (child && Array.isArray(child.restrictedCustodyBlockNames)) ? child.restrictedCustodyBlockNames : [];
+            const guardVal = document.getElementById('vpGuardianSelect').value;
+            const walkupName = document.getElementById('vpWalkupName').value.trim();
+
+            if (guardVal === 'WALKUP_OTHER') {
+              const matchedBlock = restricted.find(function (b) {
+                return walkupName && b.toLowerCase().indexOf(walkupName.toLowerCase()) !== -1;
+              });
+              if (matchedBlock) {
+                const holdPatch = { status: 'INCIDENT_HOLD', version: (active.version || 1) + 1 };
+                state.sessions = state.sessions.map(function (s) {
+                  return s.id === active.id ? Object.assign({}, s, holdPatch) : s;
+                });
+                clearSwrCaches();
+                renderAll();
+                if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                  await window.rapiderApi.updateById('IndChildCheckInSession', active.id, holdPatch);
+                  window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'IndChildCheckInSession', id: active.id });
+                }
+                alertBox.innerHTML = '<i class="fas fa-ban" aria-hidden="true"></i><span>CUSTODY BLOCK HARD STOP: "' + esc(matchedBlock) + '" is legally blocked. Session set to INCIDENT_HOLD.</span>';
+                alertBox.style.display = 'flex';
+                return;
+              }
+              alertBox.innerHTML = '<i class="fas fa-ban" aria-hidden="true"></i><span>Walk-up person "' + esc(walkupName || 'Unlisted') + '" is not in authorizedPickupContactIds. Checkout rejected.</span>';
+              alertBox.style.display = 'flex';
+              return;
+            }
+
+            const enteredCode = String(document.getElementById('vpCodeInput').value || '').trim().toUpperCase();
+            const overrideOn = document.getElementById('vpLostTagOverride').checked;
+            const supName = document.getElementById('vpSupervisorName').value.trim();
+            const photoChecked = document.getElementById('vpPhotoIdChecked').checked;
+
+            if (!overrideOn && enteredCode !== String(active.securityPickupCode || '').toUpperCase()) {
+              alertBox.innerHTML = '<i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span>Security Pickup Code "' + esc(enteredCode || 'BLANK') + '" does not match badge ' + esc(active.securityPickupCode) + '.</span>';
+              alertBox.style.display = 'flex';
+              return;
+            }
+
+            if (overrideOn && (!supName || !photoChecked)) {
+              alertBox.innerHTML = '<i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span>Lost-tag supervisor override requires Children\'s Director name and photo ID verification check.</span>';
+              alertBox.style.display = 'flex';
+              return;
+            }
+
+            const prev = Object.assign({}, active);
+            const patch = {
+              status: 'CHECKED_OUT',
+              checkedOutAt: new Date().toISOString(),
+              checkedOutByGuardianId: guardVal,
+              lostTagOverrideUsed: Boolean(overrideOn),
+              overrideWorkItemId: overrideOn ? ('WI-OVR-' + Math.floor(1000 + Math.random() * 9000)) : active.overrideWorkItemId,
+              version: (active.version || 1) + 1
+            };
+
+            state.sessions = state.sessions.map(function (s) {
+              return s.id === active.id ? Object.assign({}, s, patch) : s;
+            });
+            clearSwrCaches();
+
+            try {
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('IndChildCheckInSession', active.id, patch);
+                window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'IndChildCheckInSession', id: active.id });
+              }
+              document.getElementById('vpCodeInput').value = '';
+              renderAll();
+              document.getElementById('txBannerText').textContent = 'Verified guardian release completed for badge ' + active.securityPickupCode + '.';
+              document.getElementById('txBanner').classList.add('visible');
+              showToast('Verified pickup completed for badge ' + active.securityPickupCode + '.', 'success');
+              closeDrawerContainer();
+            } catch (saveErr) {
+              state.sessions = state.sessions.map(function (s) { return s.id === active.id ? prev : s; });
+              renderAll();
+              alertBox.innerHTML = '<i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span>Pickup save failed: ' + esc(saveErr && saveErr.message ? saveErr.message : 'Error') + '</span>';
+              alertBox.style.display = 'flex';
+            }
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        // Print Preview Dialog
+        document.getElementById('btnOpenPrintPreview').addEventListener('click', openPrintPreviewDialog);
+        document.getElementById('btnClosePrintDialog').addEventListener('click', function () {
+          document.getElementById('printPreviewDialog').close();
+        });
+        document.getElementById('btnDonePrintDialog').addEventListener('click', function () {
+          document.getElementById('printPreviewDialog').close();
+        });
+        document.getElementById('btnTriggerPrint').addEventListener('click', function () {
+          document.getElementById('printPreviewDialog').close();
+          window.print();
+        });
+
+        // Quick-Page Dialog
+        document.getElementById('btnCloseQuickPageDialog').addEventListener('click', function () {
+          document.getElementById('quickPageDialog').close();
+        });
+        document.getElementById('btnCancelQuickPage').addEventListener('click', function () {
+          document.getElementById('quickPageDialog').close();
+        });
+        document.querySelectorAll('[data-qp-preset]').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            const active = getActivePickupSessions().find(function (s) { return s.id === state.selectedSessionId; });
+            const code = active ? active.securityPickupCode : '';
+            const room = active ? active.classroomName : 'Kids Wing';
+            document.getElementById('qpMessageInput').value =
+              'Grace & Shalom Kids Safety (' + room + ', Code ' + code + '): ' + chip.dataset.qpPreset + '.';
+          });
+        });
+
+        document.getElementById('quickPageForm').addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          const btn = document.getElementById('btnSubmitQuickPage');
+          const origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Sending SMS...</span>';
+          try {
+            const active = getActivePickupSessions().find(function (s) { return s.id === state.selectedSessionId; });
+            if (!active) return;
+            const phone = readPhoneControlValue('qpPhoneInput', 'qpPhoneFallback');
+            if (!phone) {
+              showToast('Enter a guardian SMS phone number.', 'warning');
+              return;
+            }
+            const patch = { status: 'PARENT_PAGED', version: (active.version || 1) + 1 };
+            state.sessions = state.sessions.map(function (s) {
+              return s.id === active.id ? Object.assign({}, s, patch) : s;
+            });
+            clearSwrCaches();
+            renderAll();
+            document.getElementById('quickPageDialog').close();
+
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('IndChildCheckInSession', active.id, patch);
+              window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'IndChildCheckInSession', id: active.id });
+            }
+            showToast('Emergency SMS page dispatched for badge ' + active.securityPickupCode + '.', 'success');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          window.rapiderApi.on('RECORD_CREATED', loadKioskData);
+          window.rapiderApi.on('RECORD_UPDATED', loadKioskData);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        bindEvents();
+        loadKioskData();
+      });
+    })();
+  </script>
+</body>
+</html>

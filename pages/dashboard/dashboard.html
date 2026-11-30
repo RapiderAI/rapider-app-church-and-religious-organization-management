@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Congregation Hub — Grace &amp; Shalom Church Management</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5844cc;
+      --accent-soft: #f3f0ff;
+      --accent-soft-border: #dfd8fb;
+      --accent-ink: #53389e;
+      --surface-hero: #252840;
+      --hero-border: #323654;
+      --hero-ink: #ffffff;
+      --hero-muted: #c2c7e0;
+      --canvas: #f5f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #fafbfe;
+      --ink: #172137;
+      --ink-secondary: #344054;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --line-strong: #dfe3ed;
+      --ok: #1d7a5f;
+      --ok-bg: #e7f6f0;
+      --warn: #b25e09;
+      --warn-bg: #fef3e2;
+      --danger: #c42b3b;
+      --danger-bg: #fdebec;
+      --info: #1d5fb8;
+      --info-bg: #ebf3fe;
+      --neutral: #4f5b72;
+      --neutral-bg: #eff1f6;
+      --radius-card: 14px;
+      --radius-tag: 5px;
+      --radius-btn: 9px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Shell & Pass-21 Collapsible Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+      transition: grid-template-columns 0.18s ease;
+    }
+
+    .shell.sidebar-collapsed {
+      grid-template-columns: 68px minmax(0, 1fr) !important;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+      width: 224px;
+      transition: width 0.18s ease, padding 0.18s ease, transform 0.2s ease;
+    }
+
+    .sidebar.sidebar-collapsed {
+      width: 68px;
+      padding: 16px 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 4px 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 4px;
+      border-radius: 9px;
+      cursor: pointer;
+      color: var(--ink);
+      text-align: left;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand:hover {
+      background: var(--surface-subtle);
+    }
+
+    .suite-icon-container {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      font-size: 14px;
+    }
+
+    .suite-expand-icon {
+      display: none;
+      font-size: 12px;
+    }
+
+    .sidebar.sidebar-collapsed .brand:hover .suite-icon {
+      display: none;
+    }
+
+    .sidebar.sidebar-collapsed .brand:hover .suite-expand-icon {
+      display: inline-block;
+    }
+
+    .suite-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-collapse-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+    }
+
+    .sidebar-collapse-btn:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+      background: var(--surface-subtle);
+    }
+
+    .sidebar.sidebar-collapsed .suite-title,
+    .sidebar.sidebar-collapsed .sidebar-collapse-btn,
+    .sidebar.sidebar-collapsed .nav-section-title,
+    .sidebar.sidebar-collapsed .sidebar-label,
+    .sidebar.sidebar-collapsed .sidebar-foot-text {
+      display: none !important;
+    }
+
+    .nav-section {
+      margin-bottom: 14px;
+    }
+
+    .nav-section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 4px 10px 6px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: #5b667d;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link i {
+      width: 16px;
+      text-align: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .sidebar.sidebar-collapsed .nav-link {
+      justify-content: center;
+      padding: 9px 6px;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 25;
+    }
+
+    main.ds-main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--canvas);
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 28px 44px;
+      box-sizing: border-box;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: #c9d0df;
+    }
+
+    .btn.sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.icon-only {
+      width: 36px;
+      padding: 0;
+    }
+
+    .btn.quiet {
+      background: transparent;
+      border-color: var(--line);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff !important;
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    /* Segmented Campus Switcher */
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-btn);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    /* Quick Action Strip */
+    .quick-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      margin-bottom: 16px;
+    }
+
+    .quick-actions-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quick-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ok);
+      background: var(--ok-bg);
+      padding: 4px 10px;
+      border-radius: var(--radius-tag);
+      white-space: nowrap;
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tag-primary { background: var(--accent-soft); color: var(--accent-ink); }
+    .tag-success { background: var(--ok-bg); color: var(--ok); }
+    .tag-warning { background: var(--warn-bg); color: var(--warn); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger); }
+    .tag-info { background: var(--info-bg); color: var(--info); }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+    /* Executive Bento Top Row */
+    .overview-top {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .hero-card {
+      background: var(--surface-hero);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      color: var(--hero-ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--hero-muted);
+    }
+
+    .hero-service-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--hero-ink);
+      margin-top: 3px;
+    }
+
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--radius-tag);
+      white-space: nowrap;
+    }
+
+    .hero-metric-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-value {
+      font-size: 36px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -1px;
+      color: #ffffff;
+    }
+
+    .hero-delta {
+      font-size: 12px;
+      color: #9ce6cb;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .hero-breakdown {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--hero-muted);
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .hero-link:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .metric-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .metric-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .metric-icon.accent { background: var(--accent-soft); color: var(--accent-ink); }
+    .metric-icon.warn { background: var(--warn-bg); color: var(--warn); }
+    .metric-icon.ok { background: var(--ok-bg); color: var(--ok); }
+
+    .metric-value {
+      font-size: 27px;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      color: var(--ink);
+    }
+
+    .metric-value.accent-tone {
+      color: var(--accent);
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .metric-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .text-link {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .text-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Insight Strip (Pastoral-Safe AI Banner) */
+    .insight-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--accent-soft-border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-card);
+      padding: 13px 16px;
+      margin-bottom: 16px;
+    }
+
+    .insight-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .insight-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .insight-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .insight-text {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* Main Split Cockpit */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .leftstack, .rightstack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+    }
+
+    .panel-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Chart Stage */
+    .chart-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px 10px;
+      margin-bottom: 14px;
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      margin-right: 5px;
+    }
+
+    /* List Rows */
+    .liststack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .listrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .listrow:hover {
+      border-color: var(--line-strong);
+      background: var(--surface-subtle);
+    }
+
+    .row-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .row-code {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      border-radius: 6px;
+      padding: 4px 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .row-title-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .row-title-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .row-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Funnel Meters */
+    .funnel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .funnel-row {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr) 56px;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .funnel-row:hover {
+      border-color: var(--accent-soft-border);
+      background: var(--surface-subtle);
+    }
+
+    .funnel-stage-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .funnel-stage-people {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .meter-track {
+      height: 9px;
+      border-radius: 99px;
+      background: var(--neutral-bg);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .funnel-count {
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .group-health-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .mini-stat {
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+
+    .mini-stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .mini-stat-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    /* Safeguarding & Coverage Queue */
+    .queue-item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: var(--surface);
+    }
+
+    .queue-item.sev-danger {
+      border-left: 3px solid var(--danger);
+    }
+
+    .queue-item.sev-warn {
+      border-left: 3px solid var(--warn);
+    }
+
+    .queue-item.sev-info {
+      border-left: 3px solid var(--accent);
+    }
+
+    .queue-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .queue-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .queue-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .queue-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Classroom Ratio Card */
+    .ratio-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: var(--surface-subtle);
+    }
+
+    .ratio-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .ratio-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ratio-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 22px 16px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    /* Dialog Modal (Modern Web Guidance) */
+    dialog {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--ink);
+      width: min(640px, calc(100vw - 28px));
+      max-height: calc(100vh - 40px);
+      overflow: hidden;
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+      margin: auto;
+    }
+
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(23, 33, 55, 0.48);
+      backdrop-filter: blur(2px);
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dialog-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .prompt-chip {
+      border: 1px solid var(--accent-soft-border);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .prompt-chip:hover {
+      background: #e6e0fd;
+    }
+
+    .ai-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ai-input {
+      flex: 1;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .ai-answer {
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      border-radius: 10px;
+      padding: 13px 14px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .ai-answer.blocked {
+      background: var(--danger-bg);
+      border-color: #f4c6cb;
+      color: var(--danger);
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--surface-hero);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(23, 33, 55, 0.22);
+      pointer-events: auto;
+    }
+
+    @media (max-width: 1120px) {
+      .overview-top {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .overview-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .shell,
+      .shell.sidebar-collapsed {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        width: 248px;
+      }
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      .shade.mobile-open {
+        display: block;
+      }
+      .mobile-menu {
+        display: inline-flex;
+      }
+      .page {
+        padding: 18px 16px 32px;
+      }
+      .overview-top {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .funnel-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+      .funnel-count {
+        text-align: left;
+      }
+      .group-health-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+  <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell ds-shell layout" id="appShell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" data-action="expand-sidebar" title="Grace &amp; Shalom — Church Management">
+          <span class="suite-icon-container">
+            <i class="fas fa-hands-praying suite-icon" aria-hidden="true"></i>
+            <i class="fas fa-chevron-right suite-expand-icon" aria-hidden="true"></i>
+          </span>
+          <span class="suite-title">Grace &amp; Shalom</span>
+        </button>
+        <button type="button" class="sidebar-collapse-btn" data-action="collapse-sidebar" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Overview</div>
+        <div class="nav-list">
+          <a class="nav-link active" href="#/dashboard" aria-current="page">
+            <i class="fas fa-home" aria-hidden="true"></i>
+            <span class="sidebar-label">Congregation Hub</span>
+          </a>
+          <a class="nav-link" href="#/congregants">
+            <i class="fas fa-users" aria-hidden="true"></i>
+            <span class="sidebar-label">People &amp; Households</span>
+          </a>
+          <a class="nav-link" href="#/assimilation-groups">
+            <i class="fas fa-diagram-project" aria-hidden="true"></i>
+            <span class="sidebar-label">Assimilation &amp; Groups</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Ministry &amp; Youth Safety</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/child-checkin">
+            <i class="fas fa-child-reaching" aria-hidden="true"></i>
+            <span class="sidebar-label">Child Check-In &amp; Safety</span>
+          </a>
+          <a class="nav-link" href="#/service-plans">
+            <i class="fas fa-calendar-week" aria-hidden="true"></i>
+            <span class="sidebar-label">Worship &amp; Service Plans</span>
+          </a>
+          <a class="nav-link" href="#/volunteer-rosters">
+            <i class="fas fa-user-shield" aria-hidden="true"></i>
+            <span class="sidebar-label">Volunteer Scheduling</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Care, Rites &amp; Stewardship</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/pastoral-care">
+            <i class="fas fa-lock" aria-hidden="true"></i>
+            <span class="sidebar-label">Confidential Pastoral Care</span>
+          </a>
+          <a class="nav-link" href="#/sacraments-lifecycle">
+            <i class="fas fa-scroll" aria-hidden="true"></i>
+            <span class="sidebar-label">Sacraments &amp; Milestones</span>
+          </a>
+          <a class="nav-link" href="#/giving-batches">
+            <i class="fas fa-hand-holding-dollar" aria-hidden="true"></i>
+            <span class="sidebar-label">Tithes &amp; Offering Batches</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-foot">
+        <i class="fas fa-circle-nodes" aria-hidden="true"></i>
+        <span class="sidebar-foot-text">Interfaith Multi-Campus · IND</span>
+      </div>
+    </aside>
+
+    <div class="shade" id="mobileShade" data-action="close-menu"></div>
+
+    <main class="ds-main" id="main-content" style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box;">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="btn icon-only quiet mobile-menu" data-action="menu" aria-label="Open navigation">
+              <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <div>
+              <span class="eyebrow">Grace &amp; Shalom Interfaith Network · Congregation Operations</span>
+              <h1 class="page-title">Congregation Hub</h1>
+              <p class="subtitle">Multi-campus worship reach, live child safety readiness, newcomer pathway velocity, and dual-custody plate verification.</p>
+            </div>
+          </div>
+
+          <div class="head-actions">
+            <div class="segmented" id="campusFilterGroup" role="group" aria-label="Filter dashboard by campus">
+              <button type="button" class="seg-btn active" data-campus-filter="ALL">All Campuses</button>
+              <button type="button" class="seg-btn" data-campus-filter="MAIN">Main Campus</button>
+              <button type="button" class="seg-btn" data-campus-filter="NORTHSIDE">Northside Chapel</button>
+            </div>
+            <button type="button" id="btnAskRapider" class="btn">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" id="btnQuickCheckIn" class="btn primary" style="color: #ffffff !important;">
+              <i class="fas fa-shield-heart" aria-hidden="true"></i>
+              <span>New Child Check-In</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="quick-strip" aria-label="Quick ministry actions">
+          <div class="quick-actions-left">
+            <span class="quick-label">Quick Launch</span>
+            <button type="button" id="btnQuickBatch" class="btn sm">
+              <i class="fas fa-coins" aria-hidden="true"></i>
+              <span>Count Offering Batch</span>
+            </button>
+            <button type="button" id="btnQuickMember" class="btn sm">
+              <i class="fas fa-user-plus" aria-hidden="true"></i>
+              <span>Add Household Member</span>
+            </button>
+            <button type="button" id="btnQuickServices" class="btn sm">
+              <i class="fas fa-list-check" aria-hidden="true"></i>
+              <span>Worship &amp; Service Plans</span>
+            </button>
+          </div>
+          <span class="privacy-pill" title="Clergy counseling notes and minor medical/custody flags are isolated from shared dashboard summaries and AI indexing">
+            <i class="fas fa-user-lock" aria-hidden="true"></i>
+            <span>Privacy Wall Active · CLERGY_CONFIDENTIAL &amp; Minor Notes Isolated</span>
+          </span>
+        </section>
+
+        <!-- Executive Bento Top Row -->
+        <section class="overview-top" aria-label="Congregation executive pulse">
+          <article class="hero-card" id="heroWorshipCard">
+            <div class="hero-top-row">
+              <div>
+                <div class="hero-kicker" id="heroKicker">Weekend Worship Reach · SRV-2026-1018</div>
+                <div class="hero-service-name" id="heroServiceTitle">Sunday Morning Worship — 09:30 &amp; 11:00</div>
+              </div>
+              <span class="hero-badge" id="heroStatusBadge">REHEARSAL_READY</span>
+            </div>
+
+            <div class="hero-metric-row">
+              <div>
+                <div class="hero-value tabular" id="heroReachValue">514</div>
+                <div class="hero-delta tabular" id="heroReachDelta">+5.5% vs prior week (487)</div>
+              </div>
+              <div id="heroSparklineWrap" aria-label="Multi-week attendance sparkline"></div>
+            </div>
+
+            <div class="hero-breakdown tabular" id="heroBreakdownRow">
+              <span><strong>342</strong> adults</span>
+              <span><strong>54</strong> kids check-ins</span>
+              <span><strong>118</strong> livestream</span>
+            </div>
+
+            <div class="hero-foot">
+              <span class="hero-kicker" id="heroCampusLabel">Main Campus — Sanctuary</span>
+              <button type="button" id="btnOpenHeroRunOfShow" class="hero-link">
+                <span>Open Service Run-of-Show</span>
+                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="metric-card" id="cardKidsSafety">
+            <div class="metric-head">
+              <span class="metric-label">Active Kids Checked In</span>
+              <span class="metric-icon warn"><i class="fas fa-child-reaching" aria-hidden="true"></i></span>
+            </div>
+            <div class="metric-value tabular" id="kpiKidsCount">3</div>
+            <div class="metric-sub" id="kpiKidsSub">Leo Miller, Maya Goldstein &amp; Zainab Al-Hassan active across 2 rooms.</div>
+            <div id="kpiKidsTags" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+            <div class="metric-foot">
+              <span class="metric-sub tabular" id="kpiKidsRatioFoot">Ratios within threshold</span>
+              <a class="text-link" href="#/child-checkin">Check-In Board <i class="fas fa-chevron-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="metric-card" id="cardVolunteerHealth">
+            <div class="metric-head">
+              <span class="metric-label">Volunteer Coverage &amp; Clearances</span>
+              <span class="metric-icon accent"><i class="fas fa-user-shield" aria-hidden="true"></i></span>
+            </div>
+            <div class="metric-value accent-tone tabular" id="kpiVolGaps">2</div>
+            <div class="metric-sub" id="kpiVolSub">Open shift gaps (SUB_REQUESTED / DECLINED) + 2 burnout flags (&gt;6w).</div>
+            <div id="kpiVolTags" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+            <div class="metric-foot">
+              <span class="metric-sub tabular" id="kpiClearanceFoot">1 Expired · 1 Expiring &lt;30d</span>
+              <a class="text-link" href="#/volunteer-rosters">Roster Gate <i class="fas fa-chevron-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="metric-card" id="cardGivingQueue">
+            <div class="metric-head">
+              <span class="metric-label">Dual-Custody Batch Queue</span>
+              <span class="metric-icon ok"><i class="fas fa-scale-balanced" aria-hidden="true"></i></span>
+            </div>
+            <div class="metric-value tabular" id="kpiBatchPendingAmt">$10,000.00</div>
+            <div class="metric-sub" id="kpiBatchSub">BAT-2026-42 awaiting second verifier; BAT-2026-43 open (-$150.00 variance).</div>
+            <div id="kpiBatchTags" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+            <div class="metric-foot">
+              <span class="metric-sub tabular" id="kpiBatchPostedFoot">4 locked/posted ($41,220.00)</span>
+              <a class="text-link" href="#/giving-batches">Offering Ledger <i class="fas fa-chevron-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+        </section>
+
+        <!-- Pastoral-Safe Ask Rapider Insight Banner -->
+        <section class="insight-strip" aria-label="Pastoral-safe assimilation insight">
+          <div class="insight-body">
+            <span class="insight-badge"><i class="fas fa-sparkles" aria-hidden="true"></i></span>
+            <div>
+              <div class="insight-title">Pastoral-Safe Assimilation Copilot (CHM-020)</div>
+              <div class="insight-text" id="insightSummaryText">
+                Loading newcomer pathway recommendations from live household &amp; ministry group data...
+              </div>
+            </div>
+          </div>
+          <button type="button" id="btnOpenInsightCopilot" class="btn sm">
+            <i class="fas fa-comment-dots" aria-hidden="true"></i>
+            <span>Inspect Follow-Up List</span>
+          </button>
+        </section>
+
+        <!-- Primary 2-Column Split Cockpit -->
+        <section class="overview-grid" aria-label="Congregation operations cockpit">
+          <div class="leftstack">
+            <!-- Panel 1: Attendance & Kids Check-In Trend + Services Feed -->
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Weekend Service &amp; Kids Check-In Attendance Trends</h2>
+                  <p class="panel-sub">Multi-tradition reach across Main Sanctuary and Northside Chapel (adult headcount, kids check-ins, and livestream).</p>
+                </div>
+                <div class="segmented" id="trendModeGroup" role="group" aria-label="Attendance chart metric mode">
+                  <button type="button" class="seg-btn active" data-trend-mode="ALL">All Reach</button>
+                  <button type="button" class="seg-btn" data-trend-mode="IN_PERSON">Adults + Kids</button>
+                  <button type="button" class="seg-btn" data-trend-mode="STREAM">Livestream</button>
+                </div>
+              </div>
+
+              <div class="chart-box">
+                <div class="chart-legend" id="attendanceLegend"></div>
+                <div id="attendanceChartWrap"></div>
+              </div>
+
+              <div class="liststack" id="servicesFeedList" aria-label="Recent and upcoming service plans"></div>
+            </article>
+
+            <!-- Panel 2: Newcomer Assimilation Funnel + Small Groups Health -->
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Newcomer Assimilation Funnel &amp; Group Health</h2>
+                  <p class="panel-sub">Live progression from First Visit to Small Group integration across active congregant profiles.</p>
+                </div>
+                <a class="text-link" href="#/assimilation-groups">Open Pathway Kanban <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              </div>
+
+              <div class="funnel-list" id="assimilationFunnelList"></div>
+
+              <div class="group-health-bar" id="groupHealthBar"></div>
+            </article>
+          </div>
+
+          <div class="rightstack">
+            <!-- Panel 3: Safeguarding & Coverage Action Queue -->
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Safeguarding &amp; Coverage Action Queue</h2>
+                  <p class="panel-sub">Custody holds, expired youth clearances, volunteer burnout, and dual-custody batch gates.</p>
+                </div>
+                <div class="segmented" id="queueFilterGroup" role="group" aria-label="Filter action queue">
+                  <button type="button" class="seg-btn active" data-queue-filter="ALL">All</button>
+                  <button type="button" class="seg-btn" data-queue-filter="SAFETY">Safety</button>
+                  <button type="button" class="seg-btn" data-queue-filter="VOLUNTEERS">Volunteers</button>
+                  <button type="button" class="seg-btn" data-queue-filter="GIVING">Giving</button>
+                </div>
+              </div>
+
+              <div class="liststack" id="actionQueueList"></div>
+            </article>
+
+            <!-- Panel 4: Live Classroom Safety Ratios -->
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Classroom Adult-to-Child Ratios</h2>
+                  <p class="panel-sub">Live active check-ins paired with cleared KIDS_YOUTH volunteers.</p>
+                </div>
+                <a class="text-link" href="#/child-checkin">Manage Rooms <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              </div>
+              <div class="liststack" id="classroomRatiosList"></div>
+            </article>
+
+            <!-- Panel 5: Upcoming Yahrzeit & Lifecycle Reminders -->
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Yahrzeit &amp; Milestone Reminders</h2>
+                  <p class="panel-sub">Upcoming interfaith observances scheduled for pastoral &amp; family remembrance.</p>
+                </div>
+                <a class="text-link" href="#/sacraments-lifecycle">Register <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              </div>
+              <div class="liststack" id="remindersList"></div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Pastoral-Safe Ask Rapider Dialog -->
+  <dialog id="askRapiderDialog" closedby="any" aria-labelledby="askDialogTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="askDialogTitle">
+        <i class="fas fa-wand-magic-sparkles" style="color: var(--accent);" aria-hidden="true"></i>
+        <span>Ask Rapider — Congregation Operations Copilot</span>
+      </h1>
+      <button type="button" id="btnCloseAskDialog" class="btn icon-only quiet" aria-label="Close assistant dialog">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div class="privacy-pill" style="align-self:flex-start;">
+        <i class="fas fa-shield-halved" aria-hidden="true"></i>
+        <span>Hard Privacy Wall: CLERGY_CONFIDENTIAL notes &amp; minor medical/custody records are never indexed.</span>
+      </div>
+
+      <div class="prompt-chips">
+        <button type="button" class="prompt-chip" data-ai-preset="foundations">
+          Foundations newcomers without a Small Group
+        </button>
+        <button type="button" class="prompt-chip" data-ai-preset="safeguards">
+          Expiring clearances &amp; &gt;6w burnout risks
+        </button>
+        <button type="button" class="prompt-chip" data-ai-preset="yahrzeit">
+          Upcoming Yahrzeit &amp; milestone observances
+        </button>
+      </div>
+
+      <form class="ai-form" id="askRapiderForm">
+        <input
+          type="text"
+          id="askPromptInput"
+          class="ai-input"
+          autofocus
+          placeholder="Ask about assimilation gaps, volunteer coverage, or upcoming observances..."
+          aria-label="Ask Rapider operations question"
+        />
+        <button type="submit" id="btnSubmitAsk" class="btn primary" style="color: #ffffff !important;">
+          <i class="fas fa-paper-plane" aria-hidden="true"></i>
+          <span>Ask</span>
+        </button>
+      </form>
+
+      <div class="ai-answer" id="askAnswerBox" aria-live="polite">
+        Select a grounded operations question above or enter a non-confidential ministry query.
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script data-collapsible-sidebar>
+    (function () {
+      const STORAGE_KEY = 'rapider_sidebar_collapsed';
+      const sidebar = document.getElementById('suiteSidebar');
+      const shell = document.getElementById('appShell');
+      const shade = document.getElementById('mobileShade');
+
+      function setCollapsed(collapsed) {
+        if (!sidebar || !shell) return;
+        sidebar.classList.toggle('sidebar-collapsed', Boolean(collapsed));
+        shell.classList.toggle('sidebar-collapsed', Boolean(collapsed));
+        try {
+          localStorage.setItem(STORAGE_KEY, collapsed ? 'true' : 'false');
+        } catch (_) {}
+      }
+
+      function setMobileOpen(open) {
+        if (!sidebar || !shade) return;
+        sidebar.classList.toggle('mobile-open', Boolean(open));
+        shade.classList.toggle('mobile-open', Boolean(open));
+      }
+
+      try {
+        if (localStorage.getItem(STORAGE_KEY) === 'true') {
+          setCollapsed(true);
+        }
+      } catch (_) {}
+
+      window.addEventListener('click', function (ev) {
+        const target = ev.target;
+        if (!target || typeof target.closest !== 'function') return;
+
+        const collapseBtn = target.closest('[data-action="collapse-sidebar"], .sidebar-collapse-btn');
+        if (collapseBtn) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          setCollapsed(true);
+          return;
+        }
+
+        const expandBtn = target.closest('[data-action="expand-sidebar"], .brand');
+        if (expandBtn && sidebar && sidebar.classList.contains('sidebar-collapsed')) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          setCollapsed(false);
+          return;
+        }
+
+        const menuBtn = target.closest('[data-action="menu"], .mobile-menu');
+        if (menuBtn) {
+          ev.preventDefault();
+          setMobileOpen(true);
+          return;
+        }
+
+        const closeMenuBtn = target.closest('[data-action="close-menu"]');
+        if (closeMenuBtn) {
+          ev.preventDefault();
+          setMobileOpen(false);
+        }
+      }, true);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function showToast(message, type) {
+        const msg = String(message || '').trim();
+        if (!msg) return;
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type || 'info', message: msg });
+          return;
+        }
+        const region = document.getElementById('toastRegion');
+        if (!region) return;
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        region.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3400);
+      }
+      window.showToast = showToast;
+
+      function navigateTo(route, entityId) {
+        const cleanRoute = String(route || 'dashboard').replace(/^#?\//, '');
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(entityId ? [cleanRoute, String(entityId)] : [cleanRoute]);
+          return;
+        }
+        window.location.hash = entityId
+          ? '#/' + encodeURIComponent(cleanRoute) + '/' + encodeURIComponent(String(entityId))
+          : '#/' + encodeURIComponent(cleanRoute);
+      }
+
+      function openDrawer(route, title, payload) {
+        const cleanRoute = String(route || '').replace(/^#?\//, '');
+        if (window.rapiderApi && typeof window.rapiderApi.showPageDrawer === 'function') {
+          window.rapiderApi.showPageDrawer({
+            route: cleanRoute,
+            title: title || '',
+            payload: payload || {},
+            placement: 'right',
+            width: '640px'
+          });
+          return;
+        }
+        navigateTo(cleanRoute);
+      }
+
+      function formatCurrency(num) {
+        const n = Number(num || 0);
+        return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function formatShortDate(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return String(iso).slice(0, 10);
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+      }
+
+      function getPreviewSnapshot() {
+        return {
+          locations: [
+            { id: 'loc-main-sanc', code: 'CAMP-MAIN-SANC', name: 'Main Campus — Sanctuary', locationType: 'SANCTUARY', isDeleted: false },
+            { id: 'loc-north-chap', code: 'CAMP-NORTH-CHAP', name: 'Northside Campus — Chapel', locationType: 'CHAPEL', isDeleted: false },
+            { id: 'loc-kids-a', code: 'RM-KIDS-A', name: 'Kids-Room-A Nursery (Ages 0-3)', locationType: 'CLASSROOM', isDeleted: false },
+            { id: 'loc-kids-b', code: 'RM-KIDS-B', name: 'Kids-Room-B Elementary (Ages 4-9)', locationType: 'CLASSROOM', isDeleted: false },
+            { id: 'loc-fellow-hall', code: 'RM-FELLOW-HALL', name: 'Fellowship Hall & Community Kitchen', locationType: 'HALL', isDeleted: false },
+            { id: 'loc-youth-loft', code: 'RM-YOUTH-LOFT', name: 'Youth Loft & Choir Rehearsal Room', locationType: 'CLASSROOM', isDeleted: false }
+          ],
+          congregants: [
+            { id: 'mem-101', memberCode: 'MEM-2026-101', fullName: 'Sarah Miller', householdRole: 'HEAD', assimilationStage: 'FIRST_VISIT', membershipStatus: 'VISITOR', backgroundCheckStatus: 'NOT_REQUIRED', backgroundCheckExpiresAt: null, campusLocationId: 'loc-main-sanc', isDeleted: false },
+            { id: 'mem-102', memberCode: 'MEM-2026-102', fullName: 'David Miller', householdRole: 'SPOUSE', assimilationStage: 'FIRST_VISIT', membershipStatus: 'VISITOR', backgroundCheckStatus: 'NOT_REQUIRED', backgroundCheckExpiresAt: null, campusLocationId: 'loc-main-sanc', isDeleted: false },
+            { id: 'mem-103', memberCode: 'MEM-2026-103', fullName: 'Leo Miller', householdRole: 'CHILD_MINOR', assimilationStage: 'FIRST_VISIT', membershipStatus: 'YOUTH_MINOR', backgroundCheckStatus: 'NOT_REQUIRED', backgroundCheckExpiresAt: null, campusLocationId: 'loc-main-sanc', isDeleted: false },
+            { id: 'mem-104', memberCode: 'MEM-2026-104', fullName: 'Daniel Cho', householdRole: 'HEAD', assimilationStage: 'SERVING_ONBOARDED', membershipStatus: 'ACTIVE_MEMBER', backgroundCheckStatus: 'EXPIRED', backgroundCheckExpiresAt: '2026-09-15', campusLocationId: 'loc-main-sanc', isDeleted: false },
+            { id: 'mem-105', memberCode: 'MEM-2026-105', fullName: 'Rachel Green', householdRole: 'HEAD', assimilationStage: 'SMALL_GROUP_JOINED', membershipStatus: 'ACTIVE_MEMBER', backgroundCheckStatus: 'CLEARED', backgroundCheckExpiresAt: '2028-04-30', campusLocationId: 'loc-main-sanc', isDeleted: false },
+            { id: 'mem-106', memberCode: 'MEM-2026-106', fullName: 'Rev. Nathaniel Brooks', householdRole: 'HEAD', assimilationStage: 'SMALL_GROUP_JOINED', membershipStatus: 'ACTIVE_MEMBER', backgroundCheckStatus: 'CLEARED', backgroundCheckExpiresAt: '2028-08-01', campusLocationId: 'loc-main-sanc', isDeleted: false },
+            { id: 'mem-107', memberCode: 'MEM-2026-107', fullName: 'Rabbi Miriam Goldstein', householdRole: 'HEAD', assimilationStage: 'SMALL_GROUP_JOINED', membershipStatus: 'ACTIVE_MEMBER', backgroundCheckStatus: 'CLEARED', backgroundCheckExpiresAt: '2028-06-15', campusLocationId: 'loc-north-chap', isDeleted: false },
+            { id: 'mem-108', memberCode: 'MEM-2026-108', fullName: 'Maya Goldstein', householdRole: 'CHILD_MINOR', assimilationStage: 'SMALL_GROUP_JOINED', membershipStatus: 'YOUTH_MINOR', backgroundCheckStatus: 'NOT_REQUIRED', backgroundCheckExpiresAt: null, campusLocationId: 'loc-north-chap', isDeleted: false },
+            { id: 'mem-109', memberCode: 'MEM-2026-109', fullName: 'Imam Tariq Al-Hassan', householdRole: 'HEAD', assimilationStage: 'SMALL_GROUP_JOINED', membershipStatus: 'ACTIVE_MEMBER', backgroundCheckStatus: 'CLEARED', backgroundCheckExpiresAt: '2028-02-28', campusLocationId: 'loc-main-sanc', isDeleted: false },
+            { id: 'mem-110', memberCode: 'MEM-2026-110', fullName: 'Zainab Al-Hassan', householdRole: 'CHILD_MINOR', assimilationStage: 'SMALL_GROUP_JOINED', membershipStatus: 'YOUTH_MINOR', backgroundCheckStatus: 'NOT_REQUIRED', backgroundCheckExpiresAt: null, campusLocationId: 'loc-main-sanc', isDeleted: false },
+            { id: 'mem-111', memberCode: 'MEM-2026-111', fullName: 'Chidi Okafor', householdRole: 'HEAD', assimilationStage: 'WELCOME_CONNECT', membershipStatus: 'ACTIVE_MEMBER', backgroundCheckStatus: 'PENDING', backgroundCheckExpiresAt: null, campusLocationId: 'loc-main-sanc', isDeleted: false },
+            { id: 'mem-112', memberCode: 'MEM-2026-112', fullName: 'Amara Okafor', householdRole: 'SPOUSE', assimilationStage: 'FOUNDATIONS_CLASS', membershipStatus: 'ACTIVE_MEMBER', backgroundCheckStatus: 'CLEARED', backgroundCheckExpiresAt: '2026-12-18', campusLocationId: 'loc-main-sanc', isDeleted: false },
+            { id: 'mem-113', memberCode: 'MEM-2026-113', fullName: 'Elena Morales', householdRole: 'ADULT_MEMBER', assimilationStage: 'FOUNDATIONS_CLASS', membershipStatus: 'VISITOR', backgroundCheckStatus: 'NOT_REQUIRED', backgroundCheckExpiresAt: null, campusLocationId: 'loc-main-sanc', isDeleted: false },
+            { id: 'mem-114', memberCode: 'MEM-2026-114', fullName: 'Marcus Sterling', householdRole: 'HEAD', assimilationStage: 'SERVING_ONBOARDED', membershipStatus: 'ACTIVE_MEMBER', backgroundCheckStatus: 'CLEARED', backgroundCheckExpiresAt: '2027-11-30', campusLocationId: 'loc-main-sanc', isDeleted: false },
+            { id: 'mem-115', memberCode: 'MEM-2026-115', fullName: 'Grace Kim', householdRole: 'ADULT_MEMBER', assimilationStage: 'WELCOME_CONNECT', membershipStatus: 'INACTIVE', backgroundCheckStatus: 'NOT_REQUIRED', backgroundCheckExpiresAt: null, campusLocationId: 'loc-north-chap', isDeleted: false },
+            { id: 'mem-116', memberCode: 'MEM-2026-116', fullName: 'Samuel Reyes', householdRole: 'ADULT_MEMBER', assimilationStage: 'SERVING_ONBOARDED', membershipStatus: 'TRANSFERRED', backgroundCheckStatus: 'REJECTED', backgroundCheckExpiresAt: null, campusLocationId: 'loc-north-chap', isDeleted: false }
+          ],
+          groups: [
+            { id: 'grp-01', groupCode: 'GRP-2026-01', name: 'Wednesday Westside Life Group', groupCategory: 'SMALL_GROUP', requiresYouthClearance: false, maxCapacity: 16, memberIds: ['mem-106', 'mem-105', 'mem-112', 'mem-114', 'mem-104'], avgAttendancePct: 88.5, status: 'OPEN', isDeleted: false },
+            { id: 'grp-02', groupCode: 'GRP-2026-02', name: 'Elementary Explorers Faith Class', groupCategory: 'YOUTH_CLASS', requiresYouthClearance: true, maxCapacity: 18, memberIds: ['mem-105', 'mem-103', 'mem-108', 'mem-110', 'mem-112'], avgAttendancePct: 94.2, status: 'FULL', isDeleted: false },
+            { id: 'grp-03', groupCode: 'GRP-2026-03', name: 'Foundations of Faith & Membership Cohort', groupCategory: 'ADULT_EDUCATION', requiresYouthClearance: false, maxCapacity: 24, memberIds: ['mem-107', 'mem-113', 'mem-111', 'mem-101', 'mem-102'], avgAttendancePct: 86.0, status: 'OPEN', isDeleted: false },
+            { id: 'grp-04', groupCode: 'GRP-2026-04', name: 'Sanctuary Choir & Liturgical Ensemble', groupCategory: 'CHOIR_WORSHIP', requiresYouthClearance: false, maxCapacity: 30, memberIds: ['mem-114', 'mem-105', 'mem-112', 'mem-113'], avgAttendancePct: 91.4, status: 'OPEN', isDeleted: false },
+            { id: 'grp-05', groupCode: 'GRP-2026-05', name: 'Welcome Hospitality & Ushers Team', groupCategory: 'SERVING_TEAM', requiresYouthClearance: false, maxCapacity: 20, memberIds: ['mem-112', 'mem-104', 'mem-111'], avgAttendancePct: 82.0, status: 'CLOSED_SEASON', isDeleted: false },
+            { id: 'grp-06', groupCode: 'GRP-2026-06', name: 'Summer Youth Service Corps 2025', groupCategory: 'YOUTH_CLASS', requiresYouthClearance: true, maxCapacity: 15, memberIds: ['mem-105', 'mem-106'], avgAttendancePct: 90.0, status: 'ARCHIVED', isDeleted: false }
+          ],
+          servicePlans: [
+            { id: 'srv-1018', planNumber: 'SRV-2026-1018', serviceTitle: 'Sunday Morning Worship — 09:30 & 11:00', traditionOrSeries: 'Ordinary Time · Rooted in Gratitude', scheduledStartAt: '2026-11-29T09:30:00Z', plannedDurationMinutes: 75, ccliSongRefs: ['CCLI #7068424', 'CCLI #7149088', 'CCLI #4779872'], adultHeadcount: 342, childCheckInCount: 54, onlineStreamCount: 118, campusLocationId: 'loc-main-sanc', status: 'REHEARSAL_READY', isDeleted: false },
+            { id: 'srv-1019', planNumber: 'SRV-2026-1019', serviceTitle: 'Shabbat Evening Kabbalat Service', traditionOrSeries: 'Parashat Vayishlach · Northside Sanctuary', scheduledStartAt: '2026-11-27T18:30:00Z', plannedDurationMinutes: 65, ccliSongRefs: [], adultHeadcount: 148, childCheckInCount: 22, onlineStreamCount: 64, campusLocationId: 'loc-north-chap', status: 'LIVE', isDeleted: false },
+            { id: 'srv-1020', planNumber: 'SRV-2026-1020', serviceTitle: 'Jumuah Friday Prayer & Khutbah', traditionOrSeries: 'Community Mercy & Stewardship', scheduledStartAt: '2026-11-27T13:15:00Z', plannedDurationMinutes: 55, ccliSongRefs: [], adultHeadcount: 285, childCheckInCount: 19, onlineStreamCount: 92, campusLocationId: 'loc-main-sanc', status: 'COMPLETED', isDeleted: false },
+            { id: 'srv-1021', planNumber: 'SRV-2026-1021', serviceTitle: 'Advent & Hanukkah Interfaith Candlelight Vespers', traditionOrSeries: 'Winter Season of Light', scheduledStartAt: '2026-12-06T17:30:00Z', plannedDurationMinutes: 90, ccliSongRefs: ['CCLI #274351', 'CCLI #7149088'], adultHeadcount: 0, childCheckInCount: 0, onlineStreamCount: 0, campusLocationId: 'loc-main-sanc', status: 'DRAFT', isDeleted: false },
+            { id: 'srv-1017', planNumber: 'SRV-2026-1017', serviceTitle: 'Sunday Morning Worship — Nov 22', traditionOrSeries: 'Ordinary Time · Rooted in Gratitude', scheduledStartAt: '2026-11-22T09:30:00Z', plannedDurationMinutes: 75, ccliSongRefs: ['CCLI #7068424', 'CCLI #7149088'], adultHeadcount: 328, childCheckInCount: 49, onlineStreamCount: 110, campusLocationId: 'loc-main-sanc', status: 'COMPLETED', isDeleted: false },
+            { id: 'srv-1016', planNumber: 'SRV-2026-1016', serviceTitle: 'Midweek Prayer & Baptism Celebration', traditionOrSeries: 'Sacraments & Renewal', scheduledStartAt: '2026-11-18T19:00:00Z', plannedDurationMinutes: 60, ccliSongRefs: ['CCLI #4779872'], adultHeadcount: 112, childCheckInCount: 16, onlineStreamCount: 45, campusLocationId: 'loc-north-chap', status: 'COMPLETED', isDeleted: false }
+          ],
+          checkIns: [
+            { id: 'chk-1', sessionDate: '2026-11-29', securityPickupCode: 'K7X9', classroomName: 'Kids-Room-B', allergyBadgePrinted: true, childCongregantId: 'mem-103', servicePlanId: 'srv-1018', status: 'CHECKED_IN', isDeleted: false },
+            { id: 'chk-2', sessionDate: '2026-11-29', securityPickupCode: 'M4P2', classroomName: 'Kids-Room-B', allergyBadgePrinted: true, childCongregantId: 'mem-108', servicePlanId: 'srv-1018', status: 'PARENT_PAGED', isDeleted: false },
+            { id: 'chk-3', sessionDate: '2026-11-29', securityPickupCode: 'R8T6', classroomName: 'Kids-Room-A', allergyBadgePrinted: false, childCongregantId: 'mem-110', servicePlanId: 'srv-1018', status: 'CHECKED_IN', isDeleted: false },
+            { id: 'chk-4', sessionDate: '2026-11-22', securityPickupCode: 'W3N5', classroomName: 'Kids-Room-B', allergyBadgePrinted: true, childCongregantId: 'mem-103', servicePlanId: 'srv-1017', status: 'CHECKED_OUT', isDeleted: false },
+            { id: 'chk-5', sessionDate: '2026-11-22', securityPickupCode: 'B9Q4', classroomName: 'Kids-Room-B', allergyBadgePrinted: true, childCongregantId: 'mem-108', servicePlanId: 'srv-1017', status: 'CHECKED_OUT', isDeleted: false },
+            { id: 'chk-6', sessionDate: '2026-11-29', securityPickupCode: 'H2V7', classroomName: 'Kids-Room-B', allergyBadgePrinted: true, childCongregantId: 'mem-103', servicePlanId: 'srv-1018', status: 'INCIDENT_HOLD', isDeleted: false }
+          ],
+          volunteers: [
+            { id: 'vol-1', roleTitle: 'Elementary Lead Teacher (Kids-Room-B)', ministryArea: 'KIDS_YOUTH', requiresBackgroundClearance: true, responseStatus: 'ACCEPTED', consecutiveWeeksStreak: 3, servicePlanId: 'srv-1018', volunteerCongregantId: 'mem-105', isDeleted: false },
+            { id: 'vol-2', roleTitle: 'Lead Acoustic Guitar & Worship Vocalist', ministryArea: 'WORSHIP_ARTS', requiresBackgroundClearance: false, responseStatus: 'CHECKED_IN', consecutiveWeeksStreak: 7, servicePlanId: 'srv-1018', volunteerCongregantId: 'mem-114', isDeleted: false },
+            { id: 'vol-3', roleTitle: 'Nursery Care Assistant (Kids-Room-A)', ministryArea: 'KIDS_YOUTH', requiresBackgroundClearance: true, responseStatus: 'INVITED', consecutiveWeeksStreak: 2, servicePlanId: 'srv-1018', volunteerCongregantId: 'mem-112', isDeleted: false },
+            { id: 'vol-4', roleTitle: 'Front-of-House Digital Audio Engineer', ministryArea: 'AV_PRODUCTION', requiresBackgroundClearance: false, responseStatus: 'ACCEPTED', consecutiveWeeksStreak: 4, servicePlanId: 'srv-1018', volunteerCongregantId: 'mem-111', isDeleted: false },
+            { id: 'vol-5', roleTitle: 'Sanctuary Foyer Lead Usher', ministryArea: 'HOSPITALITY_USHER', requiresBackgroundClearance: false, responseStatus: 'SUB_REQUESTED', consecutiveWeeksStreak: 2, servicePlanId: 'srv-1018', volunteerCongregantId: 'mem-104', isDeleted: false },
+            { id: 'vol-6', roleTitle: 'Torah & Liturgical Reader', ministryArea: 'LITURGY_LECTOR', requiresBackgroundClearance: false, responseStatus: 'CHECKED_IN', consecutiveWeeksStreak: 4, servicePlanId: 'srv-1019', volunteerCongregantId: 'mem-107', isDeleted: false },
+            { id: 'vol-7', roleTitle: 'Coffee Bar & Welcome Desk Host', ministryArea: 'HOSPITALITY_USHER', requiresBackgroundClearance: false, responseStatus: 'DECLINED', consecutiveWeeksStreak: 1, servicePlanId: 'srv-1021', volunteerCongregantId: 'mem-113', isDeleted: false },
+            { id: 'vol-8', roleTitle: 'Youth Hall Safety Monitor', ministryArea: 'KIDS_YOUTH', requiresBackgroundClearance: true, responseStatus: 'ACCEPTED', consecutiveWeeksStreak: 8, servicePlanId: 'srv-1019', volunteerCongregantId: 'mem-106', isDeleted: false }
+          ],
+          sacraments: [
+            { id: 'sac-41', certificateNumber: 'SAC-2026-041', riteType: 'BAPTISM', performedDate: '2026-11-18', hebrewOrLiturgicalDate: '29th Week in Ordinary Time', officiantName: 'Rev. Nathaniel Brooks', subjectCongregantId: 'mem-113', campusLocationId: 'loc-north-chap', isOfficialLocked: true, status: 'LOCKED_ARCHIVED', isDeleted: false },
+            { id: 'sac-42', certificateNumber: 'SAC-2026-042', riteType: 'MATRIMONY', performedDate: '2024-06-22', hebrewOrLiturgicalDate: '12th Sunday in Ordinary Time', officiantName: 'Rev. Nathaniel Brooks', subjectCongregantId: 'mem-111', campusLocationId: 'loc-main-sanc', isOfficialLocked: true, status: 'LOCKED_ARCHIVED', isDeleted: false },
+            { id: 'sac-43', certificateNumber: 'SAC-2026-043', riteType: 'BAR_BAT_MITZVAH', performedDate: '2026-12-12', hebrewOrLiturgicalDate: '2 Tevet 5787', officiantName: 'Rabbi Miriam Goldstein', subjectCongregantId: 'mem-108', campusLocationId: 'loc-north-chap', isOfficialLocked: false, status: 'SCHEDULED_PREP', isDeleted: false },
+            { id: 'sac-44', certificateNumber: 'SAC-2026-044', riteType: 'NIKAH', performedDate: '2026-09-05', hebrewOrLiturgicalDate: '23 Rabi al-Awwal 1448', officiantName: 'Imam Tariq Al-Hassan', subjectCongregantId: 'mem-109', campusLocationId: 'loc-main-sanc', isOfficialLocked: true, status: 'LOCKED_ARCHIVED', isDeleted: false },
+            { id: 'sac-45', certificateNumber: 'SAC-2026-045', riteType: 'YAHRZEIT_MEMORIAL', performedDate: '2025-12-03', hebrewOrLiturgicalDate: '13 Kislev 5786 (Annual Yahrzeit: Dec 13, 2026)', officiantName: 'Rabbi Miriam Goldstein', subjectCongregantId: 'mem-107', campusLocationId: 'loc-north-chap', isOfficialLocked: true, status: 'LOCKED_ARCHIVED', isDeleted: false },
+            { id: 'sac-46', certificateNumber: 'SAC-2026-046', riteType: 'DEDICATION', performedDate: '2026-11-01', hebrewOrLiturgicalDate: 'All Saints Observance', officiantName: 'Rev. Nathaniel Brooks', subjectCongregantId: 'mem-103', campusLocationId: 'loc-main-sanc', isOfficialLocked: true, status: 'LOCKED_ARCHIVED', isDeleted: false },
+            { id: 'sac-47', certificateNumber: 'SAC-2026-047', riteType: 'CONFIRMATION', performedDate: '2023-05-28', hebrewOrLiturgicalDate: 'Pentecost Sunday', officiantName: 'Rev. Nathaniel Brooks', subjectCongregantId: 'mem-105', campusLocationId: 'loc-main-sanc', isOfficialLocked: true, status: 'LOCKED_ARCHIVED', isDeleted: false }
+          ],
+          givingBatches: [
+            { id: 'bat-42', batchNumber: 'BAT-2026-42', collectionDate: '2026-11-29', sourceType: 'WEEKEND_PLATE_ENVELOPE', expectedControlTotal: 10000, countedTotalAmount: 10000, looseCashAmount: 1420, campusLocationId: 'loc-main-sanc', status: 'PENDING_SECOND_VERIFIER', isDeleted: false },
+            { id: 'bat-41', batchNumber: 'BAT-2026-41', collectionDate: '2026-11-22', sourceType: 'WEEKEND_PLATE_ENVELOPE', expectedControlTotal: 9450, countedTotalAmount: 9450, looseCashAmount: 1180, campusLocationId: 'loc-main-sanc', status: 'POSTED_TO_FINANCE', isDeleted: false },
+            { id: 'bat-40', batchNumber: 'BAT-2026-40', collectionDate: '2026-11-15', sourceType: 'SPECIAL_OFFERING', expectedControlTotal: 4250, countedTotalAmount: 4250, looseCashAmount: 620, campusLocationId: 'loc-main-sanc', status: 'VERIFIED_LOCKED', isDeleted: false },
+            { id: 'bat-43', batchNumber: 'BAT-2026-43', collectionDate: '2026-11-27', sourceType: 'ZAKAT_COLLECTION', expectedControlTotal: 3800, countedTotalAmount: 3650, looseCashAmount: 450, campusLocationId: 'loc-main-sanc', status: 'OPEN_COUNTING', isDeleted: false },
+            { id: 'bat-39', batchNumber: 'BAT-2026-39', collectionDate: '2026-10-18', sourceType: 'HIGH_HOLIDAY_APPEAL', expectedControlTotal: 18600, countedTotalAmount: 18600, looseCashAmount: 950, campusLocationId: 'loc-north-chap', status: 'POSTED_TO_FINANCE', isDeleted: false },
+            { id: 'bat-38', batchNumber: 'BAT-2026-38', collectionDate: '2026-11-08', sourceType: 'WEEKEND_PLATE_ENVELOPE', expectedControlTotal: 8920, countedTotalAmount: 8920, looseCashAmount: 1040, campusLocationId: 'loc-main-sanc', status: 'POSTED_TO_FINANCE', isDeleted: false }
+          ]
+        };
+      }
+
+      const state = {
+        campusFilter: 'ALL',
+        trendMode: 'ALL',
+        queueFilter: 'ALL',
+        locations: [],
+        congregants: [],
+        groups: [],
+        servicePlans: [],
+        checkIns: [],
+        volunteers: [],
+        sacraments: [],
+        givingBatches: [],
+        counts: {}
+      };
+
+      function filterActive(list) {
+        return Array.isArray(list) ? list.filter(function (item) { return item && item.isDeleted !== true; }) : [];
+      }
+
+      function matchesCampus(campusLocationId) {
+        if (state.campusFilter === 'ALL') return true;
+        const loc = state.locations.find(function (l) { return l.id === campusLocationId; });
+        const nameAndCode = ((loc ? loc.code + ' ' + loc.name : '') || '').toUpperCase();
+        if (state.campusFilter === 'MAIN') {
+          return nameAndCode.includes('MAIN') || nameAndCode.includes('SANCTUARY') || !loc;
+        }
+        if (state.campusFilter === 'NORTHSIDE') {
+          return nameAndCode.includes('NORTH') || nameAndCode.includes('CHAPEL');
+        }
+        return true;
+      }
+
+      function buildMaps() {
+        const locMap = new Map();
+        state.locations.forEach(function (l) { locMap.set(l.id, l); });
+        const congMap = new Map();
+        state.congregants.forEach(function (c) { congMap.set(c.id, c); });
+        const planMap = new Map();
+        state.servicePlans.forEach(function (p) { planMap.set(p.id, p); });
+        return { locMap: locMap, congMap: congMap, planMap: planMap };
+      }
+
+      function getExpiringAndExpiredClearances(congregants) {
+        const refNow = new Date('2026-11-30T00:00:00Z');
+        const in30Days = new Date(refNow.getTime() + 30 * 86400000);
+        const expired = [];
+        const expiringSoon = [];
+        congregants.forEach(function (c) {
+          if (c.backgroundCheckStatus === 'EXPIRED' || c.backgroundCheckStatus === 'REJECTED') {
+            expired.push(c);
+          } else if (c.backgroundCheckStatus === 'CLEARED' && c.backgroundCheckExpiresAt) {
+            const exp = new Date(c.backgroundCheckExpiresAt);
+            if (!Number.isNaN(exp.getTime())) {
+              if (exp < refNow) expired.push(c);
+              else if (exp <= in30Days) expiringSoon.push(c);
+            }
+          }
+        });
+        return { expired: expired, expiringSoon: expiringSoon };
+      }
+
+      function computeFoundationsGaps() {
+        const smallGroupMemberIds = new Set();
+        state.groups.forEach(function (g) {
+          if (g.groupCategory === 'SMALL_GROUP' && g.status !== 'ARCHIVED' && Array.isArray(g.memberIds)) {
+            g.memberIds.forEach(function (id) { smallGroupMemberIds.add(id); });
+          }
+        });
+        return state.congregants.filter(function (c) {
+          return matchesCampus(c.campusLocationId) &&
+            c.assimilationStage === 'FOUNDATIONS_CLASS' &&
+            !smallGroupMemberIds.has(c.id);
+        });
+      }
+
+      function renderHeroAndKpis(maps) {
+        const plans = state.servicePlans.filter(function (p) { return matchesCampus(p.campusLocationId); });
+        const leadPlan = plans.find(function (p) { return p.status === 'REHEARSAL_READY' || p.status === 'LIVE'; })
+          || plans.find(function (p) { return (Number(p.adultHeadcount || 0) + Number(p.childCheckInCount || 0) + Number(p.onlineStreamCount || 0)) > 0; })
+          || plans[0];
+
+        const heroBtn = document.getElementById('btnOpenHeroRunOfShow');
+        if (leadPlan) {
+          const adults = Number(leadPlan.adultHeadcount || 0);
+          const kids = Number(leadPlan.childCheckInCount || 0);
+          const stream = Number(leadPlan.onlineStreamCount || 0);
+          const totalReach = adults + kids + stream;
+          const completedPlans = plans.filter(function (p) {
+            return p.id !== leadPlan.id && (Number(p.adultHeadcount || 0) + Number(p.childCheckInCount || 0) + Number(p.onlineStreamCount || 0)) > 0;
+          });
+          const priorPlan = completedPlans[0];
+          const priorTotal = priorPlan
+            ? Number(priorPlan.adultHeadcount || 0) + Number(priorPlan.childCheckInCount || 0) + Number(priorPlan.onlineStreamCount || 0)
+            : 0;
+          const pctDelta = priorTotal > 0 ? (((totalReach - priorTotal) / priorTotal) * 100).toFixed(1) : null;
+          const loc = maps.locMap.get(leadPlan.campusLocationId);
+
+          document.getElementById('heroKicker').textContent = 'Weekend Worship Reach · ' + (leadPlan.planNumber || 'SERVICE');
+          document.getElementById('heroServiceTitle').textContent = leadPlan.serviceTitle || 'Upcoming Worship Service';
+          document.getElementById('heroStatusBadge').textContent = leadPlan.status || 'SCHEDULED';
+          document.getElementById('heroReachValue').textContent = totalReach.toLocaleString('en-US');
+          document.getElementById('heroReachDelta').textContent = pctDelta !== null
+            ? (Number(pctDelta) >= 0 ? '+' : '') + pctDelta + '% vs prior service (' + priorTotal + ')'
+            : (leadPlan.plannedDurationMinutes || 60) + ' min planned run-of-show';
+          document.getElementById('heroBreakdownRow').innerHTML =
+            '<span><strong>' + adults + '</strong> adults</span>' +
+            '<span><strong>' + kids + '</strong> kids check-ins</span>' +
+            '<span><strong>' + stream + '</strong> livestream</span>';
+          document.getElementById('heroCampusLabel').textContent = loc ? loc.name : 'Multi-Campus';
+          if (heroBtn) heroBtn.dataset.planId = leadPlan.id;
+        } else {
+          document.getElementById('heroKicker').textContent = 'Weekend Worship Reach';
+          document.getElementById('heroServiceTitle').textContent = 'No services scheduled for filter';
+          document.getElementById('heroStatusBadge').textContent = 'EMPTY';
+          document.getElementById('heroReachValue').textContent = '0';
+          document.getElementById('heroReachDelta').textContent = 'Create a worship plan to track reach';
+          document.getElementById('heroBreakdownRow').innerHTML = '<span>0 adults</span><span>0 kids</span><span>0 stream</span>';
+          document.getElementById('heroCampusLabel').textContent = 'All Campuses';
+          if (heroBtn) heroBtn.dataset.planId = '';
+        }
+
+        // Hero Sparkline
+        const sparkPlans = plans
+          .filter(function (p) { return (Number(p.adultHeadcount || 0) + Number(p.childCheckInCount || 0) + Number(p.onlineStreamCount || 0)) > 0; })
+          .slice()
+          .sort(function (a, b) { return String(a.scheduledStartAt || '').localeCompare(String(b.scheduledStartAt || '')); });
+        const sparkWrap = document.getElementById('heroSparklineWrap');
+        if (sparkWrap) {
+          if (sparkPlans.length >= 2) {
+            const totals = sparkPlans.map(function (p) {
+              return Number(p.adultHeadcount || 0) + Number(p.childCheckInCount || 0) + Number(p.onlineStreamCount || 0);
+            });
+            const maxVal = Math.max.apply(null, totals.concat([1]));
+            const minVal = Math.min.apply(null, totals);
+            const span = Math.max(maxVal - minVal, 1);
+            const w = 132;
+            const h = 44;
+            const pts = totals.map(function (val, idx) {
+              const x = Math.round((idx / (totals.length - 1)) * (w - 10) + 5);
+              const y = Math.round(h - 6 - ((val - minVal) / span) * (h - 14));
+              return x + ',' + y;
+            }).join(' ');
+            const lastPt = pts.split(' ').pop().split(',');
+            sparkWrap.innerHTML =
+              '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Service attendance sparkline">' +
+              '<polyline fill="none" stroke="#9d8df5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="' + pts + '" />' +
+              '<circle cx="' + lastPt[0] + '" cy="' + lastPt[1] + '" r="4" fill="#ffffff" />' +
+              '</svg>';
+          } else {
+            sparkWrap.innerHTML = '';
+          }
+        }
+
+        // KPI 1: Kids Check-In Safety
+        const filteredCheckIns = state.checkIns.filter(function (s) {
+          const child = maps.congMap.get(s.childCongregantId);
+          return !child || matchesCampus(child.campusLocationId);
+        });
+        const liveKids = filteredCheckIns.filter(function (s) {
+          return s.status === 'CHECKED_IN' || s.status === 'PARENT_PAGED';
+        });
+        const uniqueActiveChildren = [];
+        const seenChild = new Set();
+        liveKids.forEach(function (s) {
+          if (!seenChild.has(s.childCongregantId)) {
+            seenChild.add(s.childCongregantId);
+            const c = maps.congMap.get(s.childCongregantId);
+            if (c) uniqueActiveChildren.push(c.fullName);
+          }
+        });
+        const pagedCount = filteredCheckIns.filter(function (s) { return s.status === 'PARENT_PAGED'; }).length;
+        const holdCount = filteredCheckIns.filter(function (s) { return s.status === 'INCIDENT_HOLD'; }).length;
+        document.getElementById('kpiKidsCount').textContent = String(liveKids.length);
+        document.getElementById('kpiKidsSub').textContent = uniqueActiveChildren.length
+          ? uniqueActiveChildren.join(', ') + ' currently checked in.'
+          : 'No active classroom check-ins for this campus filter.';
+        const kidsTags = [];
+        if (pagedCount > 0) kidsTags.push('<span class="tag tag-warning">' + pagedCount + ' Parent Paged</span>');
+        if (holdCount > 0) kidsTags.push('<span class="tag tag-danger">' + holdCount + ' Incident Hold</span>');
+        if (kidsTags.length === 0) kidsTags.push('<span class="tag tag-success">All Clear</span>');
+        document.getElementById('kpiKidsTags').innerHTML = kidsTags.join('');
+        document.getElementById('kpiKidsRatioFoot').textContent = filteredCheckIns.filter(function (s) { return s.allergyBadgePrinted; }).length + ' allergy badges printed';
+
+        // KPI 2: Volunteer Coverage & Clearances
+        const filteredVolunteers = state.volunteers.filter(function (v) {
+          const plan = maps.planMap.get(v.servicePlanId);
+          return !plan || matchesCampus(plan.campusLocationId);
+        });
+        const gapShifts = filteredVolunteers.filter(function (v) {
+          return v.responseStatus === 'SUB_REQUESTED' || v.responseStatus === 'DECLINED';
+        });
+        const burnoutFlags = filteredVolunteers.filter(function (v) {
+          return Number(v.consecutiveWeeksStreak || 0) > 6;
+        });
+        const filteredCongs = state.congregants.filter(function (c) { return matchesCampus(c.campusLocationId); });
+        const clearanceInfo = getExpiringAndExpiredClearances(filteredCongs);
+
+        document.getElementById('kpiVolGaps').textContent = String(gapShifts.length);
+        document.getElementById('kpiVolSub').textContent = gapShifts.length
+          ? gapShifts.length + ' open shift gap(s) + ' + burnoutFlags.length + ' burnout streak(s) >6w.'
+          : 'All scheduled shifts covered (' + burnoutFlags.length + ' burnout flag).';
+        const volTags = [];
+        if (burnoutFlags.length > 0) volTags.push('<span class="tag tag-warning">' + burnoutFlags.length + ' Burnout &gt;6w</span>');
+        if (clearanceInfo.expired.length > 0) volTags.push('<span class="tag tag-danger">' + clearanceInfo.expired.length + ' Expired Check</span>');
+        if (volTags.length === 0) volTags.push('<span class="tag tag-success">Clearances Healthy</span>');
+        document.getElementById('kpiVolTags').innerHTML = volTags.join('');
+        document.getElementById('kpiClearanceFoot').textContent =
+          clearanceInfo.expired.length + ' Expired · ' + clearanceInfo.expiringSoon.length + ' Expiring <30d';
+
+        // KPI 3: Dual-Custody Giving Batches
+        const filteredBatches = state.givingBatches.filter(function (b) { return matchesCampus(b.campusLocationId); });
+        const pendingVerifier = filteredBatches.filter(function (b) { return b.status === 'PENDING_SECOND_VERIFIER'; });
+        const openVariance = filteredBatches.filter(function (b) { return b.status === 'OPEN_COUNTING'; });
+        const postedBatches = filteredBatches.filter(function (b) {
+          return b.status === 'VERIFIED_LOCKED' || b.status === 'POSTED_TO_FINANCE';
+        });
+        const pendingAmt = pendingVerifier.reduce(function (sum, b) { return sum + Number(b.countedTotalAmount || 0); }, 0);
+        const postedAmt = postedBatches.reduce(function (sum, b) { return sum + Number(b.countedTotalAmount || 0); }, 0);
+        document.getElementById('kpiBatchPendingAmt').textContent = formatCurrency(pendingAmt);
+        const varianceText = openVariance.length > 0
+          ? openVariance.map(function (b) {
+              const diff = Number(b.countedTotalAmount || 0) - Number(b.expectedControlTotal || 0);
+              return b.batchNumber + ' (' + (diff >= 0 ? '+' : '-') + formatCurrency(Math.abs(diff)) + ')';
+            }).join(', ')
+          : 'Zero open variance counts';
+        document.getElementById('kpiBatchSub').textContent =
+          (pendingVerifier.length ? pendingVerifier.map(function (b) { return b.batchNumber; }).join(', ') + ' awaiting Counter B' : 'No batches awaiting 2nd verifier') +
+          ' · ' + varianceText;
+        const batchTags = [];
+        if (pendingVerifier.length > 0) batchTags.push('<span class="tag tag-primary">' + pendingVerifier.length + ' Awaiting Verifier</span>');
+        if (openVariance.length > 0) batchTags.push('<span class="tag tag-warning">' + openVariance.length + ' Open Variance</span>');
+        if (batchTags.length === 0) batchTags.push('<span class="tag tag-success">All Reconciled</span>');
+        document.getElementById('kpiBatchTags').innerHTML = batchTags.join('');
+        document.getElementById('kpiBatchPostedFoot').textContent =
+          postedBatches.length + ' locked/posted (' + formatCurrency(postedAmt) + ')';
+      }
+
+      function renderInsightBanner() {
+        const gaps = computeFoundationsGaps();
+        const el = document.getElementById('insightSummaryText');
+        if (!el) return;
+        if (gaps.length === 0) {
+          el.textContent = 'All Foundations Class congregants for the selected campus filter are connected to an active Small Group.';
+          return;
+        }
+        const names = gaps.map(function (c) { return c.fullName + ' (' + c.memberCode + ')'; }).join(', ');
+        el.innerHTML = '<strong>' + gaps.length + '</strong> Foundations Class participant(s) not yet placed in an open Small Group: <strong>' + esc(names) + '</strong>. Recommended match: <em>Wednesday Westside Life Group (GRP-2026-01)</em>.';
+      }
+
+      function renderAttendanceAndServices(maps) {
+        const plans = state.servicePlans
+          .filter(function (p) { return matchesCampus(p.campusLocationId); })
+          .slice()
+          .sort(function (a, b) { return String(a.scheduledStartAt || '').localeCompare(String(b.scheduledStartAt || '')); });
+
+        const chartPlans = plans.filter(function (p) {
+          return (Number(p.adultHeadcount || 0) + Number(p.childCheckInCount || 0) + Number(p.onlineStreamCount || 0)) > 0;
+        });
+
+        const legendEl = document.getElementById('attendanceLegend');
+        const chartWrap = document.getElementById('attendanceChartWrap');
+
+        if (state.trendMode === 'ALL') {
+          legendEl.innerHTML =
+            '<span><span class="legend-dot" style="background:#6854df;"></span>Adults</span>' +
+            '<span><span class="legend-dot" style="background:#1d7a5f;"></span>Kids Check-Ins</span>' +
+            '<span><span class="legend-dot" style="background:#9ea7be;"></span>Livestream</span>';
+        } else if (state.trendMode === 'IN_PERSON') {
+          legendEl.innerHTML =
+            '<span><span class="legend-dot" style="background:#6854df;"></span>Adults</span>' +
+            '<span><span class="legend-dot" style="background:#1d7a5f;"></span>Kids Check-Ins</span>';
+        } else {
+          legendEl.innerHTML =
+            '<span><span class="legend-dot" style="background:#252840;"></span>Livestream Viewers</span>';
+        }
+
+        if (chartPlans.length === 0) {
+          chartWrap.innerHTML = '<div class="empty-state">No completed or live attendance counts recorded for this campus filter.</div>';
+        } else {
+          const maxTotal = Math.max.apply(null, chartPlans.map(function (p) {
+            if (state.trendMode === 'IN_PERSON') return Number(p.adultHeadcount || 0) + Number(p.childCheckInCount || 0);
+            if (state.trendMode === 'STREAM') return Number(p.onlineStreamCount || 0);
+            return Number(p.adultHeadcount || 0) + Number(p.childCheckInCount || 0) + Number(p.onlineStreamCount || 0);
+          }).concat([1]));
+
+          const svgW = 620;
+          const svgH = 158;
+          const baseLineY = 126;
+          const barMaxH = 98;
+          const colW = Math.floor((svgW - 40) / chartPlans.length);
+          const barW = Math.min(46, Math.max(24, Math.floor(colW * 0.48)));
+
+          const barsSvg = chartPlans.map(function (p, i) {
+            const a = Number(p.adultHeadcount || 0);
+            const k = Number(p.childCheckInCount || 0);
+            const s = Number(p.onlineStreamCount || 0);
+            const x = 20 + i * colW + Math.floor((colW - barW) / 2);
+            const total = state.trendMode === 'IN_PERSON' ? (a + k) : (state.trendMode === 'STREAM' ? s : (a + k + s));
+
+            let segments = '';
+            let cursorY = baseLineY;
+            if (state.trendMode === 'STREAM') {
+              const hStream = Math.max(2, Math.round((s / maxTotal) * barMaxH));
+              cursorY -= hStream;
+              segments += '<rect x="' + x + '" y="' + cursorY + '" width="' + barW + '" height="' + hStream + '" rx="4" fill="#252840" />';
+            } else {
+              const hAdult = Math.max(2, Math.round((a / maxTotal) * barMaxH));
+              cursorY -= hAdult;
+              segments += '<rect x="' + x + '" y="' + cursorY + '" width="' + barW + '" height="' + hAdult + '" fill="#6854df" />';
+              const hKids = Math.max(2, Math.round((k / maxTotal) * barMaxH));
+              cursorY -= hKids;
+              segments += '<rect x="' + x + '" y="' + cursorY + '" width="' + barW + '" height="' + hKids + '" fill="#1d7a5f" />';
+              if (state.trendMode === 'ALL') {
+                const hStream = Math.max(2, Math.round((s / maxTotal) * barMaxH));
+                cursorY -= hStream;
+                segments += '<rect x="' + x + '" y="' + cursorY + '" width="' + barW + '" height="' + hStream + '" rx="3" fill="#9ea7be" />';
+              }
+            }
+
+            const shortCode = (p.planNumber || '').replace('SRV-2026-', '#');
+            return segments +
+              '<text x="' + (x + barW / 2) + '" y="' + (cursorY - 6) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#172137">' + total + '</text>' +
+              '<text x="' + (x + barW / 2) + '" y="144" text-anchor="middle" font-size="11" fill="#6e798f">' + esc(shortCode) + '</text>';
+          }).join('');
+
+          chartWrap.innerHTML =
+            '<svg width="100%" viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Weekend service attendance bar chart">' +
+            '<line x1="12" y1="' + baseLineY + '" x2="' + (svgW - 12) + '" y2="' + baseLineY + '" stroke="#e9ecf3" stroke-width="1" />' +
+            barsSvg +
+            '</svg>';
+        }
+
+        // Services Feed (recent + upcoming)
+        const feedEl = document.getElementById('servicesFeedList');
+        const sortedDesc = plans.slice().sort(function (a, b) {
+          return String(b.scheduledStartAt || '').localeCompare(String(a.scheduledStartAt || ''));
+        }).slice(0, 4);
+
+        if (sortedDesc.length === 0) {
+          feedEl.innerHTML = '<div class="empty-state">No service plans match the selected campus.</div>';
+          return;
+        }
+
+        feedEl.innerHTML = sortedDesc.map(function (p) {
+          const loc = maps.locMap.get(p.campusLocationId);
+          const total = Number(p.adultHeadcount || 0) + Number(p.childCheckInCount || 0) + Number(p.onlineStreamCount || 0);
+          const tone = p.status === 'LIVE' ? 'tag-success' : (p.status === 'REHEARSAL_READY' ? 'tag-primary' : (p.status === 'DRAFT' ? 'tag-warning' : 'tag-neutral'));
+          const ccliCount = Array.isArray(p.ccliSongRefs) ? p.ccliSongRefs.length : 0;
+          return '<div class="listrow">' +
+            '<div class="row-main">' +
+              '<span class="row-code tabular">' + esc(p.planNumber || 'SRV') + '</span>' +
+              '<div>' +
+                '<a class="row-title-link" href="#/service-plan-detail/' + encodeURIComponent(p.id) + '" data-nav-route="service-plan-detail" data-nav-id="' + esc(p.id) + '">' + esc(p.serviceTitle) + '</a>' +
+                '<div class="row-meta">' + esc(loc ? loc.name : 'Campus') + ' · ' + esc(formatShortDate(p.scheduledStartAt)) + ' · <span class="tabular">' + esc(p.plannedDurationMinutes || 60) + 'm</span>' + (ccliCount ? ' · ' + ccliCount + ' CCLI' : '') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="row-right">' +
+              '<span class="tabular" style="font-size:12.5px;font-weight:700;color:var(--ink);">' + (total > 0 ? total + ' reach' : 'Scheduled') + '</span>' +
+              '<span class="tag ' + tone + '">' + esc(p.status) + '</span>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderAssimilationFunnel() {
+        const stages = [
+          { key: 'FIRST_VISIT', label: '1. First Visit' },
+          { key: 'WELCOME_CONNECT', label: '2. Welcome Connect' },
+          { key: 'FOUNDATIONS_CLASS', label: '3. Foundations Class' },
+          { key: 'SERVING_ONBOARDED', label: '4. Serving Onboarded' },
+          { key: 'SMALL_GROUP_JOINED', label: '5. Small Group Joined' }
+        ];
+        const congs = state.congregants.filter(function (c) { return matchesCampus(c.campusLocationId); });
+        const total = Math.max(congs.length, 1);
+
+        const listEl = document.getElementById('assimilationFunnelList');
+        listEl.innerHTML = stages.map(function (st) {
+          const members = congs.filter(function (c) { return c.assimilationStage === st.key; });
+          const pct = Math.round((members.length / total) * 100);
+          const sampleNames = members.slice(0, 3).map(function (m) { return m.fullName; }).join(', ') || 'None in stage';
+          return '<a class="funnel-row" href="#/assimilation-groups" data-nav-route="assimilation-groups">' +
+            '<div>' +
+              '<div class="funnel-stage-name">' + esc(st.label) + '</div>' +
+              '<div class="funnel-stage-people">' + esc(sampleNames) + '</div>' +
+            '</div>' +
+            '<div class="meter-track"><div class="meter-fill" style="width:' + Math.max(pct, members.length > 0 ? 8 : 0) + '%"></div></div>' +
+            '<div class="funnel-count tabular">' + members.length + ' (' + pct + '%)</div>' +
+          '</a>';
+        }).join('');
+
+        const activeGroups = state.groups.filter(function (g) { return g.status !== 'ARCHIVED'; });
+        const openGroups = state.groups.filter(function (g) { return g.status === 'OPEN'; });
+        const avgPct = state.groups.length
+          ? (state.groups.reduce(function (s, g) { return s + Number(g.avgAttendancePct || 0); }, 0) / state.groups.length).toFixed(1)
+          : '0.0';
+
+        document.getElementById('groupHealthBar').innerHTML =
+          '<div class="mini-stat"><div class="mini-stat-label">Active Cohorts</div><div class="mini-stat-val tabular">' + activeGroups.length + ' / ' + state.groups.length + '</div></div>' +
+          '<div class="mini-stat"><div class="mini-stat-label">Open Enrollment</div><div class="mini-stat-val tabular">' + openGroups.length + ' groups</div></div>' +
+          '<div class="mini-stat"><div class="mini-stat-label">Avg Group Attendance</div><div class="mini-stat-val tabular">' + avgPct + '%</div></div>';
+      }
+
+      function renderActionQueue(maps) {
+        const items = [];
+        const filteredCheckIns = state.checkIns.filter(function (s) {
+          const c = maps.congMap.get(s.childCongregantId);
+          return !c || matchesCampus(c.campusLocationId);
+        });
+
+        filteredCheckIns.forEach(function (s) {
+          const child = maps.congMap.get(s.childCongregantId);
+          const childName = child ? child.fullName : 'Checked-in child';
+          if (s.status === 'INCIDENT_HOLD') {
+            items.push({
+              category: 'SAFETY',
+              severity: 'sev-danger',
+              tagClass: 'tag-danger',
+              tagText: 'INCIDENT_HOLD',
+              title: 'Custody Safeguard Hold · ' + childName + ' (' + s.securityPickupCode + ')',
+              desc: s.classroomName + ' — Supervisor & authorized guardian verification required before release.',
+              ctaLabel: 'Resolve in Check-In',
+              route: 'child-checkin'
+            });
+          } else if (s.status === 'PARENT_PAGED') {
+            items.push({
+              category: 'SAFETY',
+              severity: 'sev-warn',
+              tagClass: 'tag-warning',
+              tagText: 'PARENT_PAGED',
+              title: 'Guardian Paged · ' + childName + ' (' + s.securityPickupCode + ')',
+              desc: s.classroomName + ' — Awaiting parent response via SMS/phone pager.',
+              ctaLabel: 'Open Check-In',
+              route: 'child-checkin'
+            });
+          }
+        });
+
+        const congs = state.congregants.filter(function (c) { return matchesCampus(c.campusLocationId); });
+        const clearances = getExpiringAndExpiredClearances(congs);
+        clearances.expired.forEach(function (c) {
+          items.push({
+            category: 'VOLUNTEERS',
+            severity: 'sev-danger',
+            tagClass: 'tag-danger',
+            tagText: c.backgroundCheckStatus,
+            title: 'Youth Clearance ' + c.backgroundCheckStatus + ' · ' + c.fullName,
+            desc: c.memberCode + (c.backgroundCheckExpiresAt ? ' — Expired ' + c.backgroundCheckExpiresAt : '') + '. Blocked from KIDS_YOUTH shifts.',
+            ctaLabel: 'Review Clearance',
+            route: 'volunteer-rosters'
+          });
+        });
+        clearances.expiringSoon.forEach(function (c) {
+          items.push({
+            category: 'VOLUNTEERS',
+            severity: 'sev-warn',
+            tagClass: 'tag-warning',
+            tagText: 'EXPIRING <30D',
+            title: 'Clearance Renewal Due · ' + c.fullName,
+            desc: c.memberCode + ' — Expires ' + c.backgroundCheckExpiresAt + '. Schedule renewal before winter term.',
+            ctaLabel: 'Renew in Roster',
+            route: 'volunteer-rosters'
+          });
+        });
+
+        state.volunteers.forEach(function (v) {
+          const plan = maps.planMap.get(v.servicePlanId);
+          if (plan && !matchesCampus(plan.campusLocationId)) return;
+          const vol = maps.congMap.get(v.volunteerCongregantId);
+          const volName = vol ? vol.fullName : 'Volunteer';
+          if (v.responseStatus === 'SUB_REQUESTED' || v.responseStatus === 'DECLINED') {
+            items.push({
+              category: 'VOLUNTEERS',
+              severity: 'sev-warn',
+              tagClass: 'tag-warning',
+              tagText: v.responseStatus,
+              title: v.roleTitle + ' · ' + volName,
+              desc: (plan ? plan.planNumber : 'Service') + ' (' + v.ministryArea + ') needs substitute coverage.',
+              ctaLabel: 'Assign Sub',
+              route: 'volunteer-rosters'
+            });
+          }
+          if (Number(v.consecutiveWeeksStreak || 0) > 6) {
+            items.push({
+              category: 'VOLUNTEERS',
+              severity: 'sev-info',
+              tagClass: 'tag-primary',
+              tagText: v.consecutiveWeeksStreak + 'W STREAK',
+              title: 'Burnout Rest Alert · ' + volName,
+              desc: 'Serving ' + v.consecutiveWeeksStreak + ' consecutive weeks (' + v.roleTitle + '). Rotate rest week.',
+              ctaLabel: 'Balance Roster',
+              route: 'volunteer-rosters'
+            });
+          }
+        });
+
+        state.givingBatches.forEach(function (b) {
+          if (!matchesCampus(b.campusLocationId)) return;
+          if (b.status === 'PENDING_SECOND_VERIFIER') {
+            items.push({
+              category: 'GIVING',
+              severity: 'sev-info',
+              tagClass: 'tag-primary',
+              tagText: 'VERIFY LOCK',
+              title: b.batchNumber + ' Awaiting Second Verifier · ' + formatCurrency(b.countedTotalAmount),
+              desc: 'Counted ' + formatShortDate(b.collectionDate) + ' (' + formatCurrency(b.looseCashAmount) + ' loose cash). Counter B sign-off required.',
+              ctaLabel: 'Verify Batch',
+              route: 'giving-batches'
+            });
+          } else if (b.status === 'OPEN_COUNTING') {
+            const diff = Number(b.countedTotalAmount || 0) - Number(b.expectedControlTotal || 0);
+            items.push({
+              category: 'GIVING',
+              severity: 'sev-warn',
+              tagClass: 'tag-warning',
+              tagText: 'VARIANCE',
+              title: b.batchNumber + ' Open Count · ' + (diff >= 0 ? '+' : '-') + formatCurrency(Math.abs(diff)),
+              desc: 'Counted ' + formatCurrency(b.countedTotalAmount) + ' vs control ' + formatCurrency(b.expectedControlTotal) + '.',
+              ctaLabel: 'Reconcile Batch',
+              route: 'giving-batches'
+            });
+          }
+        });
+
+        const visible = state.queueFilter === 'ALL'
+          ? items
+          : items.filter(function (it) { return it.category === state.queueFilter; });
+
+        const queueEl = document.getElementById('actionQueueList');
+        if (visible.length === 0) {
+          queueEl.innerHTML = '<div class="empty-state">No open safeguarding or coverage alerts for this campus and category filter.</div>';
+          return;
+        }
+
+        queueEl.innerHTML = visible.slice(0, 7).map(function (it) {
+          return '<div class="queue-item ' + it.severity + '">' +
+            '<div class="queue-top">' +
+              '<span class="queue-title">' + esc(it.title) + '</span>' +
+              '<span class="tag ' + it.tagClass + '">' + esc(it.tagText) + '</span>' +
+            '</div>' +
+            '<div class="queue-desc">' + esc(it.desc) + '</div>' +
+            '<div class="queue-foot">' +
+              '<span style="font-size:11px;color:var(--muted);font-weight:600;">' + esc(it.category) + '</span>' +
+              '<a class="text-link" href="#/' + encodeURIComponent(it.route) + '" data-nav-route="' + esc(it.route) + '">' + esc(it.ctaLabel) + ' <i class="fas fa-arrow-right" aria-hidden="true"></i></a>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderClassroomRatios(maps) {
+        const activeSessions = state.checkIns.filter(function (s) {
+          if (s.status === 'CHECKED_OUT') return false;
+          const child = maps.congMap.get(s.childCongregantId);
+          return !child || matchesCampus(child.campusLocationId);
+        });
+        const clearedYouthAdults = state.volunteers.filter(function (v) {
+          if (v.ministryArea !== 'KIDS_YOUTH') return false;
+          if (v.responseStatus === 'DECLINED') return false;
+          const vol = maps.congMap.get(v.volunteerCongregantId);
+          return vol && vol.backgroundCheckStatus === 'CLEARED';
+        });
+
+        const rooms = [
+          { name: 'Kids-Room-A', label: 'Kids-Room-A · Nursery (0–3)', threshold: 3, assignedAdults: Math.max(1, clearedYouthAdults.filter(function (v) { return (v.roleTitle || '').includes('Room-A'); }).length) },
+          { name: 'Kids-Room-B', label: 'Kids-Room-B · Elementary (4–9)', threshold: 6, assignedAdults: Math.max(1, clearedYouthAdults.filter(function (v) { return (v.roleTitle || '').includes('Room-B'); }).length) }
+        ];
+
+        const wrap = document.getElementById('classroomRatiosList');
+        wrap.innerHTML = rooms.map(function (room) {
+          const inRoom = activeSessions.filter(function (s) { return s.classroomName === room.name; });
+          const maxCap = room.assignedAdults * room.threshold;
+          const pct = Math.min(100, Math.round((inRoom.length / Math.max(maxCap, 1)) * 100));
+          const allergyCount = inRoom.filter(function (s) { return s.allergyBadgePrinted; }).length;
+          const ok = inRoom.length <= maxCap;
+          return '<div class="ratio-card">' +
+            '<div class="ratio-head">' +
+              '<span class="ratio-name">' + esc(room.label) + '</span>' +
+              '<span class="tag ' + (ok ? 'tag-success' : 'tag-danger') + ' tabular">' + inRoom.length + ' : ' + room.assignedAdults + ' (Max 1:' + room.threshold + ')</span>' +
+            '</div>' +
+            '<div class="meter-track"><div class="meter-fill" style="width:' + Math.max(pct, inRoom.length ? 12 : 0) + '%;background:' + (ok ? 'var(--ok)' : 'var(--danger)') + ';"></div></div>' +
+            '<div class="ratio-meta tabular">' +
+              '<span>' + room.assignedAdults + ' cleared adult(s)</span>' +
+              '<span>' + allergyCount + ' allergy badge(s) printed</span>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderReminders(maps) {
+        const upcoming = state.sacraments.filter(function (r) {
+          if (!matchesCampus(r.campusLocationId)) return false;
+          return r.riteType === 'YAHRZEIT_MEMORIAL' || r.status === 'SCHEDULED_PREP';
+        });
+        const el = document.getElementById('remindersList');
+        if (upcoming.length === 0) {
+          el.innerHTML = '<div class="empty-state">No upcoming Yahrzeit or milestone reminders for this campus filter.</div>';
+          return;
+        }
+        el.innerHTML = upcoming.map(function (r) {
+          const subject = maps.congMap.get(r.subjectCongregantId);
+          const loc = maps.locMap.get(r.campusLocationId);
+          return '<div class="listrow">' +
+            '<div class="row-main">' +
+              '<span class="row-code tabular">' + esc(r.certificateNumber) + '</span>' +
+              '<div>' +
+                '<a class="row-title-link" href="#/congregant-detail/' + encodeURIComponent(r.subjectCongregantId) + '" data-nav-route="congregant-detail" data-nav-id="' + esc(r.subjectCongregantId) + '">' + esc(subject ? subject.fullName : 'Congregant') + '</a>' +
+                '<div class="row-meta">' + esc(r.riteType.replace(/_/g, ' ')) + ' · ' + esc(r.hebrewOrLiturgicalDate || r.performedDate) + (loc ? ' · ' + esc(loc.name) : '') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="row-right">' +
+              '<a class="btn sm" href="#/sacraments-lifecycle" data-nav-route="sacraments-lifecycle">Yahrzeit Reminder</a>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderAll() {
+        const maps = buildMaps();
+        renderHeroAndKpis(maps);
+        renderInsightBanner();
+        renderAttendanceAndServices(maps);
+        renderAssimilationFunnel();
+        renderActionQueue(maps);
+        renderClassroomRatios(maps);
+        renderReminders(maps);
+      }
+
+      function evaluateCopilotQuery(rawQuery) {
+        const q = String(rawQuery || '').toLowerCase();
+        if (/(pastoral|counseling|confession|confidential|bereavement note|allergy|epipen|custody|restricted|mark vance)/i.test(q)) {
+          return {
+            blocked: true,
+            text: 'Privacy Wall Blocked: Queries touching CLERGY_CONFIDENTIAL pastoral care cases, counseling narratives, or minor medical/custody restrictions are strictly excluded from AI retrieval per clergy-penitent privilege and GDPR Art. 9.'
+          };
+        }
+        if (/(foundation|small group|newcomer|assimilation)/i.test(q)) {
+          const gaps = computeFoundationsGaps();
+          if (gaps.length === 0) {
+            return { blocked: false, text: 'All congregants currently in FOUNDATIONS_CLASS are already enrolled in an active Small Group.' };
+          }
+          const list = gaps.map(function (c) { return c.fullName + ' (' + c.memberCode + ')'; }).join(', ');
+          return {
+            blocked: false,
+            text: 'Found ' + gaps.length + ' Foundations Class participant(s) awaiting Small Group placement: ' + list + '. Suggested open group: Wednesday Westside Life Group (GRP-2026-01, 5/16 capacity).'
+          };
+        }
+        if (/(yahrzeit|mitzvah|milestone|sacrament|anniversary)/i.test(q)) {
+          const upcoming = state.sacraments.filter(function (r) {
+            return r.riteType === 'YAHRZEIT_MEMORIAL' || r.status === 'SCHEDULED_PREP';
+          });
+          const congMap = new Map(state.congregants.map(function (c) { return [c.id, c]; }));
+          const summary = upcoming.map(function (r) {
+            const subj = congMap.get(r.subjectCongregantId);
+            return r.certificateNumber + ' (' + (subj ? subj.fullName : 'Member') + ' — ' + r.riteType + ', ' + (r.hebrewOrLiturgicalDate || r.performedDate) + ')';
+          }).join('; ');
+          return {
+            blocked: false,
+            text: upcoming.length ? 'Upcoming milestone & Yahrzeit observances: ' + summary + '.' : 'No upcoming Yahrzeit or milestone observances in the next 30 days.'
+          };
+        }
+        const clearances = getExpiringAndExpiredClearances(state.congregants);
+        const burnout = state.volunteers.filter(function (v) { return Number(v.consecutiveWeeksStreak || 0) > 6; });
+        const congMap = new Map(state.congregants.map(function (c) { return [c.id, c]; }));
+        const expText = clearances.expired.map(function (c) { return c.fullName + ' (expired ' + c.backgroundCheckExpiresAt + ')'; }).join(', ') || 'None';
+        const soonText = clearances.expiringSoon.map(function (c) { return c.fullName + ' (expires ' + c.backgroundCheckExpiresAt + ')'; }).join(', ') || 'None';
+        const burnText = burnout.map(function (v) {
+          const vol = congMap.get(v.volunteerCongregantId);
+          return (vol ? vol.fullName : 'Volunteer') + ' (' + v.consecutiveWeeksStreak + 'w)';
+        }).join(', ') || 'None';
+        return {
+          blocked: false,
+          text: 'Safeguarding & Roster Health: Expired youth clearances: ' + expText + '. Expiring <30d: ' + soonText + '. Burnout rotation recommended (>6 consecutive weeks): ' + burnText + '.'
+        };
+      }
+
+      async function loadDashboardData() {
+        const preview = getPreviewSnapshot();
+        state.locations = preview.locations;
+        state.congregants = preview.congregants;
+        state.groups = preview.groups;
+        state.servicePlans = preview.servicePlans;
+        state.checkIns = preview.checkIns;
+        state.volunteers = preview.volunteers;
+        state.sacraments = preview.sacraments;
+        state.givingBatches = preview.givingBatches;
+
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          const settled = await Promise.allSettled([
+            window.rapiderApi.findSWR('HrLocation', { limit: 50 }),
+            window.rapiderApi.findSWR('IndCongregantProfile', { limit: 200 }),
+            window.rapiderApi.findSWR('IndMinistryGroup', { limit: 100 }),
+            window.rapiderApi.findSWR('IndServicePlan', { order: ['scheduledStartAt DESC'], limit: 50 }),
+            window.rapiderApi.findSWR('IndChildCheckInSession', { order: ['checkedInAt DESC'], limit: 100 }),
+            window.rapiderApi.findSWR('IndVolunteerAssignment', { limit: 200 }),
+            window.rapiderApi.findSWR('IndSacramentRecord', { limit: 100 }),
+            window.rapiderApi.findSWR('IndGivingBatch', { order: ['collectionDate DESC'], limit: 50 }),
+            typeof window.rapiderApi.countSWR === 'function' ? window.rapiderApi.countSWR('IndCongregantProfile', {}) : Promise.resolve(null),
+            typeof window.rapiderApi.countSWR === 'function' ? window.rapiderApi.countSWR('IndGivingBatch', {}) : Promise.resolve(null)
+          ]);
+
+          const keys = ['locations', 'congregants', 'groups', 'servicePlans', 'checkIns', 'volunteers', 'sacraments', 'givingBatches'];
+          keys.forEach(function (k, idx) {
+            const res = settled[idx];
+            if (res && res.status === 'fulfilled' && Array.isArray(res.value) && res.value.length > 0) {
+              state[k] = filterActive(res.value);
+            }
+          });
+          if (settled[8] && settled[8].status === 'fulfilled' && typeof settled[8].value === 'number') {
+            state.counts.congregants = settled[8].value;
+          }
+          if (settled[9] && settled[9].status === 'fulfilled' && typeof settled[9].value === 'number') {
+            state.counts.givingBatches = settled[9].value;
+          }
+        }
+        renderAll();
+      }
+
+      function bindEvents() {
+        const campusGroup = document.getElementById('campusFilterGroup');
+        if (campusGroup) {
+          campusGroup.addEventListener('click', function (ev) {
+            const btn = ev.target.closest('[data-campus-filter]');
+            if (!btn) return;
+            state.campusFilter = btn.dataset.campusFilter || 'ALL';
+            campusGroup.querySelectorAll('.seg-btn').forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+            renderAll();
+          });
+        }
+
+        const trendGroup = document.getElementById('trendModeGroup');
+        if (trendGroup) {
+          trendGroup.addEventListener('click', function (ev) {
+            const btn = ev.target.closest('[data-trend-mode]');
+            if (!btn) return;
+            state.trendMode = btn.dataset.trendMode || 'ALL';
+            trendGroup.querySelectorAll('.seg-btn').forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+            renderAttendanceAndServices(buildMaps());
+          });
+        }
+
+        const queueGroup = document.getElementById('queueFilterGroup');
+        if (queueGroup) {
+          queueGroup.addEventListener('click', function (ev) {
+            const btn = ev.target.closest('[data-queue-filter]');
+            if (!btn) return;
+            state.queueFilter = btn.dataset.queueFilter || 'ALL';
+            queueGroup.querySelectorAll('.seg-btn').forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+            renderActionQueue(buildMaps());
+          });
+        }
+
+        document.addEventListener('click', function (ev) {
+          const link = ev.target.closest('[data-nav-route]');
+          if (link && window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+            ev.preventDefault();
+            navigateTo(link.dataset.navRoute, link.dataset.navId || '');
+          }
+        });
+
+        const heroBtn = document.getElementById('btnOpenHeroRunOfShow');
+        if (heroBtn) {
+          heroBtn.addEventListener('click', function () {
+            const planId = heroBtn.dataset.planId;
+            if (planId) navigateTo('service-plan-detail', planId);
+            else navigateTo('service-plans');
+          });
+        }
+
+        const btnQuickCheckIn = document.getElementById('btnQuickCheckIn');
+        if (btnQuickCheckIn) {
+          btnQuickCheckIn.addEventListener('click', function () {
+            openDrawer('checkin-drawer', 'New Child Check-In / Verify Pickup', { mode: 'checkin' });
+          });
+        }
+
+        const btnQuickBatch = document.getElementById('btnQuickBatch');
+        if (btnQuickBatch) {
+          btnQuickBatch.addEventListener('click', function () {
+            openDrawer('giving-batch-drawer', 'Count / Verify Plate Batch', { mode: 'count' });
+          });
+        }
+
+        const btnQuickMember = document.getElementById('btnQuickMember');
+        if (btnQuickMember) {
+          btnQuickMember.addEventListener('click', function () {
+            navigateTo('congregants');
+          });
+        }
+
+        const btnQuickServices = document.getElementById('btnQuickServices');
+        if (btnQuickServices) {
+          btnQuickServices.addEventListener('click', function () {
+            navigateTo('service-plans');
+          });
+        }
+
+        // Ask Rapider Native Dialog
+        const dialog = document.getElementById('askRapiderDialog');
+        const answerBox = document.getElementById('askAnswerBox');
+        const promptInput = document.getElementById('askPromptInput');
+
+        function openCopilotModal(initialPrompt) {
+          if (!dialog) return;
+          if (initialPrompt && promptInput) {
+            promptInput.value = initialPrompt;
+            const res = evaluateCopilotQuery(initialPrompt);
+            answerBox.classList.toggle('blocked', res.blocked);
+            answerBox.textContent = res.text;
+          }
+          if (typeof dialog.showModal === 'function') dialog.showModal();
+        }
+
+        const btnAskRapider = document.getElementById('btnAskRapider');
+        if (btnAskRapider) {
+          btnAskRapider.addEventListener('click', function () {
+            openCopilotModal('');
+          });
+        }
+
+        const btnOpenInsightCopilot = document.getElementById('btnOpenInsightCopilot');
+        if (btnOpenInsightCopilot) {
+          btnOpenInsightCopilot.addEventListener('click', function () {
+            openCopilotModal('Which newcomers completed Foundations Class and have not joined a Small Group yet?');
+          });
+        }
+
+        const btnCloseAskDialog = document.getElementById('btnCloseAskDialog');
+        if (btnCloseAskDialog && dialog) {
+          btnCloseAskDialog.addEventListener('click', function () {
+            dialog.close();
+          });
+        }
+
+        if (dialog) {
+          dialog.addEventListener('close', function () {
+            dialog.returnValue = '';
+          });
+
+          if (!('closedBy' in HTMLDialogElement.prototype)) {
+            let pressedOutside = false;
+            const outside = function (e) {
+              const r = dialog.getBoundingClientRect();
+              return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+            };
+            dialog.addEventListener('pointerdown', function (e) { pressedOutside = outside(e); });
+            dialog.addEventListener('pointerup', function (e) {
+              if (pressedOutside && outside(e)) dialog.close();
+            });
+          }
+
+          dialog.querySelectorAll('[data-ai-preset]').forEach(function (chip) {
+            chip.addEventListener('click', function () {
+              const preset = chip.dataset.aiPreset;
+              const qMap = {
+                foundations: 'Which newcomers completed Foundations Class and have not joined a Small Group yet?',
+                safeguards: 'Summarize expiring youth background checks and >6-week volunteer burnout risks.',
+                yahrzeit: 'List upcoming Yahrzeit memorials and milestone observances.'
+              };
+              const text = qMap[preset] || chip.textContent.trim();
+              if (promptInput) promptInput.value = text;
+              const res = evaluateCopilotQuery(text);
+              answerBox.classList.toggle('blocked', res.blocked);
+              answerBox.textContent = res.text;
+            });
+          });
+        }
+
+        const askForm = document.getElementById('askRapiderForm');
+        if (askForm) {
+          askForm.addEventListener('submit', async function (ev) {
+            ev.preventDefault();
+            const submitBtn = document.getElementById('btnSubmitAsk');
+            const origHtml = submitBtn ? submitBtn.innerHTML : '';
+            const query = promptInput ? promptInput.value.trim() : '';
+            if (!query) {
+              showToast('Enter a non-confidential congregation question first.', 'warning');
+              return;
+            }
+            if (submitBtn) {
+              submitBtn.disabled = true;
+              submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Thinking...</span>';
+            }
+            try {
+              const res = evaluateCopilotQuery(query);
+              answerBox.classList.toggle('blocked', res.blocked);
+              answerBox.textContent = res.text;
+              if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+                window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+                  appSlug: 'church-and-religious-organization-management',
+                  route: 'dashboard',
+                  prompt: query,
+                  privacyWallBlocked: res.blocked
+                });
+              }
+            } finally {
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = origHtml;
+              }
+            }
+          });
+        }
+
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          window.rapiderApi.on('RECORD_CREATED', loadDashboardData);
+          window.rapiderApi.on('RECORD_UPDATED', loadDashboardData);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        bindEvents();
+        loadDashboardData();
+      });
+    })();
+  </script>
+</body>
+</html>

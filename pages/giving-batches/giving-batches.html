@@ -1,0 +1,4271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tithes &amp; Offering Batches — Grace &amp; Shalom Church Management</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <script src="/assets/js/rapider-components.js" defer></script>
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5844cc;
+      --accent-soft: #f3f0ff;
+      --accent-soft-border: #dfd8fb;
+      --accent-ink: #53389e;
+      --surface-hero: #252840;
+      --hero-border: #323654;
+      --hero-ink: #ffffff;
+      --hero-muted: #c2c7e0;
+      --canvas: #f5f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #fafbfe;
+      --ink: #172137;
+      --ink-secondary: #344054;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --line-strong: #dfe3ed;
+      --ok: #1d7a5f;
+      --ok-bg: #e7f6f0;
+      --ok-border: #bfe5d7;
+      --warn: #b25e09;
+      --warn-bg: #fef3e2;
+      --warn-border: #f4d3a1;
+      --danger: #c42b3b;
+      --danger-bg: #fdebec;
+      --danger-border: #f3c4c9;
+      --info: #1d5fb8;
+      --info-bg: #ebf3fe;
+      --info-border: #c5dcfb;
+      --neutral: #4f5b72;
+      --neutral-bg: #eff1f6;
+      --radius-card: 14px;
+      --radius-tag: 5px;
+      --radius-btn: 9px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .mr-1 {
+      margin-right: 4px;
+    }
+
+    /* Shell & Pass-21 Collapsible Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+      transition: grid-template-columns 0.18s ease;
+    }
+
+    .shell.sidebar-collapsed {
+      grid-template-columns: 68px minmax(0, 1fr) !important;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+      width: 224px;
+      transition: width 0.18s ease, padding 0.18s ease, transform 0.2s ease;
+    }
+
+    .sidebar.sidebar-collapsed {
+      width: 68px;
+      padding: 16px 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 4px 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 4px;
+      border-radius: 9px;
+      cursor: pointer;
+      color: var(--ink);
+      text-align: left;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand:hover {
+      background: var(--surface-subtle);
+    }
+
+    .suite-icon-container {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      font-size: 14px;
+    }
+
+    .suite-expand-icon {
+      display: none;
+      font-size: 12px;
+    }
+
+    .sidebar.sidebar-collapsed .brand:hover .suite-icon {
+      display: none;
+    }
+
+    .sidebar.sidebar-collapsed .brand:hover .suite-expand-icon {
+      display: inline-block;
+    }
+
+    .suite-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-collapse-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+    }
+
+    .sidebar-collapse-btn:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+      background: var(--surface-subtle);
+    }
+
+    .sidebar.sidebar-collapsed .suite-title,
+    .sidebar.sidebar-collapsed .sidebar-collapse-btn,
+    .sidebar.sidebar-collapsed .nav-section-title,
+    .sidebar.sidebar-collapsed .sidebar-label,
+    .sidebar.sidebar-collapsed .sidebar-foot-text {
+      display: none !important;
+    }
+
+    .nav-section {
+      margin-bottom: 14px;
+    }
+
+    .nav-section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 4px 10px 6px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: #5b667d;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link i {
+      width: 16px;
+      text-align: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .sidebar.sidebar-collapsed .nav-link {
+      justify-content: center;
+      padding: 9px 6px;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 25;
+    }
+
+    main.ds-main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--canvas);
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 24px 28px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: #c9d0df;
+    }
+
+    .btn:disabled {
+      opacity: 0.56;
+      cursor: not-allowed;
+    }
+
+    .btn.sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.xs {
+      height: 26px;
+      padding: 0 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    .btn.icon-only {
+      width: 34px;
+      padding: 0;
+    }
+
+    .btn.sm.icon-only {
+      width: 30px;
+      padding: 0;
+    }
+
+    .btn.quiet {
+      background: transparent;
+      border-color: var(--line);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff !important;
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger-ghost {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--danger);
+    }
+
+    .btn.danger-ghost:hover:not(:disabled) {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    /* Segmented Controls */
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-btn);
+      padding: 3px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    /* Semantic Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tag-primary { background: var(--accent-soft); color: var(--accent-ink); }
+    .tag-success { background: var(--ok-bg); color: var(--ok); }
+    .tag-warning { background: var(--warn-bg); color: var(--warn); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger); }
+    .tag-info { background: var(--info-bg); color: var(--info); }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+    /* Zone 1: Asymmetric Dual-Custody Treasury Hero + Restricted Fund Balances */
+    .stewardship-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .treasury-hero {
+      background: var(--surface-hero);
+      color: var(--hero-ink);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--hero-muted);
+    }
+
+    .hero-heading {
+      margin: 4px 0 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.35px;
+      color: var(--hero-ink);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.11);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .hero-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .hero-stat-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
+    .hero-stat-num {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .hero-stat-label {
+      font-size: 11.5px;
+      color: var(--hero-muted);
+      margin-top: 4px;
+    }
+
+    .hero-stat-sub {
+      font-size: 11px;
+      color: #e2e6f7;
+      margin-top: 2px;
+      opacity: 0.88;
+    }
+
+    .split-meter-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .split-meter-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--hero-muted);
+    }
+
+    .split-meter-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .split-meter-cash {
+      background: #f5b971;
+      height: 100%;
+    }
+
+    .split-meter-env {
+      background: #8f80f5;
+      height: 100%;
+    }
+
+    .hero-foot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+      font-size: 12px;
+      color: var(--hero-muted);
+    }
+
+    /* Right Fund Balances Panel */
+    .fund-balances-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title-sm {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+    }
+
+    .fund-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .fund-tile {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 11px 12px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .fund-tile:hover {
+      border-color: var(--accent-soft-border);
+      background: #fcfbff;
+    }
+
+    .fund-tile.is-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .fund-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .fund-code {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-ink);
+      letter-spacing: 0.03em;
+    }
+
+    .fund-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .fund-avail {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.3px;
+    }
+
+    .fund-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--line-strong);
+      overflow: hidden;
+    }
+
+    .fund-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .fund-foot {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Governance Alert Strip (Pastor Anti-Bias / Variance Notice) */
+    .governance-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 16px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .governance-strip.is-clergy {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft-border);
+      color: var(--accent-ink);
+    }
+
+    /* Zone 2: Filter Toolbar + Status Pills + #activeFilterTagsBar */
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .status-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .status-pill:hover {
+      border-color: var(--line-strong);
+      background: var(--surface);
+    }
+
+    .status-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft-border);
+      color: var(--accent-ink);
+    }
+
+    .pill-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(23, 33, 55, 0.07);
+      color: inherit;
+    }
+
+    .ds-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ds-search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-btn);
+      padding: 0 11px;
+      height: 36px;
+      min-width: 240px;
+      flex: 1;
+      max-width: 360px;
+    }
+
+    .ds-search-box i {
+      color: var(--muted);
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .ds-search-box input {
+      border: 0;
+      background: transparent;
+      width: 100%;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .filter-select {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .active-filter-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .active-filter-bar.is-visible {
+      display: flex;
+    }
+
+    .active-filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--accent-ink);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .clear-all-link {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .clear-all-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Zone 3: Split Reconciliation Ledger + Dual-Custody Batch Inspector */
+    .reconciliation-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .panel-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.25px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Responsive Table (modern-web-guidance: sticky headers, container query stacking, tabindex scroll) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(560px, 75vh);
+      container-type: inline-size;
+    }
+
+    table.ds-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+    }
+
+    table.ds-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+
+    table.ds-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    table.ds-table td,
+    table.ds-table tbody th[scope="row"] {
+      padding: 12px 13px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--ink);
+      font-weight: 400;
+      text-align: left;
+    }
+
+    table.ds-table tbody th[scope="row"] {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--surface);
+    }
+
+    table.ds-table tbody tr {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    table.ds-table tbody tr:hover td,
+    table.ds-table tbody tr:hover th[scope="row"] {
+      background: #faf9ff;
+    }
+
+    table.ds-table tbody tr.is-selected td,
+    table.ds-table tbody tr.is-selected th[scope="row"] {
+      background: var(--accent-soft);
+    }
+
+    table.ds-table tbody tr:last-child td,
+    table.ds-table tbody tr:last-child th[scope="row"] {
+      border-bottom: 0;
+    }
+
+    .primary-id-link {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+      text-align: left;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .primary-id-link:hover {
+      text-decoration: underline;
+    }
+
+    .cell-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .mini-split-bar {
+      width: 112px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--neutral-bg);
+      overflow: hidden;
+      display: flex;
+      margin: 4px 0;
+    }
+
+    .mini-split-cash {
+      background: #d97706;
+      height: 100%;
+    }
+
+    .mini-split-env {
+      background: var(--accent);
+      height: 100%;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    @container (width < 640px) {
+      #batchTable,
+      #batchTable thead,
+      #batchTable tbody,
+      #batchTable tr,
+      #batchTable th,
+      #batchTable td {
+        display: block;
+      }
+      #batchTable thead {
+        display: none;
+      }
+      #batchTable tbody tr {
+        margin: 10px 12px;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      #batchTable tbody th[scope="row"] {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: var(--surface-subtle);
+        border-bottom: 1px solid var(--line);
+      }
+      #batchTable tbody td {
+        padding: 8px 12px;
+      }
+      #batchTable tbody td::before {
+        display: block;
+        font-size: 10.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        margin-bottom: 2px;
+      }
+      #batchTable tbody td:nth-child(2)::before { content: var(--label-2) ": "; }
+      #batchTable tbody td:nth-child(3)::before { content: var(--label-3) ": "; }
+      #batchTable tbody td:nth-child(4)::before { content: var(--label-4) ": "; }
+      #batchTable tbody td:nth-child(5)::before { content: var(--label-5) ": "; }
+      #batchTable tbody td:nth-child(6)::before { content: var(--label-6) ": "; }
+    }
+
+    .empty-state {
+      display: none;
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state.is-visible {
+      display: block;
+    }
+
+    .empty-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 10px;
+      border-radius: 11px;
+      background: var(--neutral-bg);
+      color: var(--neutral);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 13px;
+    }
+
+    /* Right Sticky Dual-Custody Inspector Rail */
+    .inspector-rail {
+      position: sticky;
+      top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .inspector-body {
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .custody-box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .custody-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .custody-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .custody-val {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .gate-alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .gate-alert.is-danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .gate-alert.is-ok {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok);
+    }
+
+    .gate-alert.is-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+    }
+
+    .envelope-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .envelope-item {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      font-size: 12.5px;
+    }
+
+    .envelope-item.is-loose {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    .envelope-link {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .envelope-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Zone 4: Cross-Suite Stewardship & Finance Sync Tabs (modern-web-guidance: tabs) */
+    .sync-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .sync-head {
+      padding: 15px 18px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sync-tablist {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .sync-tablist::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sync-tab {
+      position: relative;
+      flex: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .sync-tab:hover {
+      color: var(--ink);
+    }
+
+    .sync-tab[aria-selected="true"] {
+      color: var(--accent-ink);
+    }
+
+    .sync-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--accent);
+    }
+
+    .sync-panel-inner {
+      padding: 16px 18px;
+    }
+
+    .dual-sync-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .sync-subcard {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .sync-subhead {
+      padding: 11px 14px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .sync-feed {
+      display: flex;
+      flex-direction: column;
+      divide-y: 1px solid var(--line);
+    }
+
+    .sync-feed-row {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .sync-feed-row:last-child {
+      border-bottom: 0;
+    }
+
+    /* Native <dialog> Modals (modern-web-guidance: dialog + Tailwind v4 margin:auto guard) */
+    dialog {
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-card);
+      padding: 0;
+      width: min(740px, calc(100vw - 28px));
+      max-height: calc(100vh - 36px);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 22px 48px rgba(23, 33, 55, 0.24);
+      margin: auto;
+    }
+
+    dialog.dialog-sm {
+      width: min(470px, calc(100vw - 28px));
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(23, 33, 55, 0.52);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    h1.dialog-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.25px;
+      color: var(--ink);
+    }
+
+    .dialog-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dialog-foot {
+      padding: 13px 20px;
+      border-top: 1px solid var(--line);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .field input:not([type="checkbox"]):not([type="radio"]),
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .field textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .envelope-editor-box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .envelope-editor-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1.3fr) 115px 115px 100px 32px;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .envelope-editor-row input,
+    .envelope-editor-row select {
+      height: 33px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      width: 100%;
+    }
+
+    .modal-totals-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .ai-prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ai-response-box {
+      border: 1px solid var(--accent-soft-border);
+      background: #fcfbff;
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--surface-hero);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(23, 33, 55, 0.22);
+      pointer-events: auto;
+    }
+
+    @media (max-width: 1240px) {
+      .reconciliation-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .inspector-rail {
+        position: static;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .stewardship-top-grid,
+      .dual-sync-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .shell,
+      .shell.sidebar-collapsed {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        width: 248px;
+      }
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      .shade.mobile-open {
+        display: block;
+      }
+      .mobile-menu {
+        display: inline-flex;
+      }
+      .page {
+        padding: 18px 16px 32px;
+      }
+      .fund-list,
+      .form-grid-2,
+      .modal-totals-bar,
+      .custody-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .envelope-editor-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell ds-shell layout" id="appShell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" data-action="expand-sidebar" title="Grace &amp; Shalom — Church Management">
+          <span class="suite-icon-container">
+            <i class="fas fa-hands-praying suite-icon" aria-hidden="true"></i>
+            <i class="fas fa-chevron-right suite-expand-icon" aria-hidden="true"></i>
+          </span>
+          <span class="suite-title">Grace &amp; Shalom</span>
+        </button>
+        <button type="button" class="sidebar-collapse-btn" data-action="collapse-sidebar" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Overview</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/dashboard">
+            <i class="fas fa-home" aria-hidden="true"></i>
+            <span class="sidebar-label">Congregation Hub</span>
+          </a>
+          <a class="nav-link" href="#/congregants">
+            <i class="fas fa-users" aria-hidden="true"></i>
+            <span class="sidebar-label">People &amp; Households</span>
+          </a>
+          <a class="nav-link" href="#/assimilation-groups">
+            <i class="fas fa-diagram-project" aria-hidden="true"></i>
+            <span class="sidebar-label">Assimilation &amp; Groups</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Ministry &amp; Youth Safety</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/child-checkin">
+            <i class="fas fa-child-reaching" aria-hidden="true"></i>
+            <span class="sidebar-label">Child Check-In &amp; Safety</span>
+          </a>
+          <a class="nav-link" href="#/service-plans">
+            <i class="fas fa-calendar-week" aria-hidden="true"></i>
+            <span class="sidebar-label">Worship &amp; Service Plans</span>
+          </a>
+          <a class="nav-link" href="#/volunteer-rosters">
+            <i class="fas fa-user-shield" aria-hidden="true"></i>
+            <span class="sidebar-label">Volunteer Scheduling</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Care, Rites &amp; Stewardship</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/pastoral-care">
+            <i class="fas fa-lock" aria-hidden="true"></i>
+            <span class="sidebar-label">Confidential Pastoral Care</span>
+          </a>
+          <a class="nav-link" href="#/sacraments-lifecycle">
+            <i class="fas fa-scroll" aria-hidden="true"></i>
+            <span class="sidebar-label">Sacraments &amp; Milestones</span>
+          </a>
+          <a class="nav-link active" href="#/giving-batches" aria-current="page">
+            <i class="fas fa-hand-holding-dollar" aria-hidden="true"></i>
+            <span class="sidebar-label">Tithes &amp; Offering Batches</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-foot">
+        <i class="fas fa-circle-nodes" aria-hidden="true"></i>
+        <span class="sidebar-foot-text">Interfaith Multi-Campus · IND</span>
+      </div>
+    </aside>
+
+    <div class="shade" id="mobileShade" data-action="close-menu"></div>
+
+    <main class="ds-main" id="main-content" style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box;">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="btn icon-only quiet mobile-menu" data-action="menu" aria-label="Open navigation">
+              <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <div>
+              <span class="eyebrow">Grace &amp; Shalom Interfaith Network · Stewardship &amp; Dual-Custody Controls</span>
+              <h1 class="page-title">Tithes &amp; Offering Batches</h1>
+              <p class="subtitle">Two-verifier cash and envelope reconciliation with Decimal128 precision, restricted fund accounting, and automated #188 &amp; GL sync.</p>
+            </div>
+          </div>
+
+          <div class="head-actions">
+            <div class="segmented" id="counterIdentitySwitch" role="group" aria-label="Active counter and governance role">
+              <button type="button" class="seg-btn active" data-counter-role="COUNTER_A">
+                <i class="fas fa-user-check" aria-hidden="true"></i>
+                <span>Counter A · Elena Vance</span>
+              </button>
+              <button type="button" class="seg-btn" data-counter-role="COUNTER_B">
+                <i class="fas fa-user-shield" aria-hidden="true"></i>
+                <span>Counter B · Marcus Reid</span>
+              </button>
+              <button type="button" class="seg-btn" data-counter-role="CLERGY">
+                <i class="fas fa-eye-slash" aria-hidden="true"></i>
+                <span>Clergy View (Anti-Bias)</span>
+              </button>
+            </div>
+
+            <button type="button" id="btnAskRapider" class="btn">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+              <span>Ask Rapider</span>
+            </button>
+
+            <button type="button" id="btnNewBatch" class="btn primary" style="color: #ffffff !important;">
+              <i class="fas fa-plus" aria-hidden="true"></i>
+              <span>+ Count / Verify Batch</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Zone 1: Asymmetric Dual-Custody Treasury Hero + Restricted Fund Balances -->
+        <section class="stewardship-top-grid" aria-label="Dual-custody treasury posture and restricted fund balances">
+          <article class="treasury-hero">
+            <div class="hero-top-row">
+              <div>
+                <div class="hero-kicker">Dual-Custody Cash Control · Decimal128 Precision</div>
+                <h2 class="hero-heading">Offering Reconciliation &amp; Two-Verifier Gate</h2>
+              </div>
+              <span class="hero-pill" id="heroPolicyPill">
+                <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                <span>Pastor Anti-Bias Policy (CHM-016)</span>
+              </span>
+            </div>
+
+            <div class="hero-metrics-grid">
+              <div class="hero-stat-box">
+                <div class="hero-stat-num tabular" id="heroTotalCounted">$0.00</div>
+                <div class="hero-stat-label">Total Batches Counted</div>
+                <div class="hero-stat-sub tabular" id="heroBatchCountSub">0 batches</div>
+              </div>
+              <div class="hero-stat-box">
+                <div class="hero-stat-num tabular" id="heroPendingCount">0</div>
+                <div class="hero-stat-label">Awaiting 2nd Verifier</div>
+                <div class="hero-stat-sub tabular" id="heroPendingAmt">$0.00 pending lock</div>
+              </div>
+              <div class="hero-stat-box">
+                <div class="hero-stat-num tabular" id="heroVarianceCount">0</div>
+                <div class="hero-stat-label">Open / Variance Alerts</div>
+                <div class="hero-stat-sub tabular" id="heroVarianceAmt">$0.00 variance</div>
+              </div>
+              <div class="hero-stat-box">
+                <div class="hero-stat-num tabular" id="heroPostedAmt">$0.00</div>
+                <div class="hero-stat-label">Locked &amp; Synced (#188/GL)</div>
+                <div class="hero-stat-sub tabular" id="heroPostedCount">0 verified batches</div>
+              </div>
+            </div>
+
+            <div class="split-meter-box">
+              <div class="split-meter-head">
+                <span>Plate &amp; Envelope Tender Composition</span>
+                <span class="tabular" id="heroSplitSummary">Loose Cash $0.00 · Envelopes/Checks $0.00</span>
+              </div>
+              <div class="split-meter-track" aria-hidden="true">
+                <div class="split-meter-cash" id="heroCashBar" style="width: 12%;"></div>
+                <div class="split-meter-env" id="heroEnvBar" style="width: 88%;"></div>
+              </div>
+            </div>
+
+            <div class="hero-foot-row">
+              <span id="heroCustodyPosture">Active Role: Counter A (Elena Vance) · Self-verification blocked on primary-counted batches.</span>
+              <span>Rule: <code>primaryCounterUserId != secondaryVerifierUserId</code> &amp; <code>$0.00</code> variance</span>
+            </div>
+          </article>
+
+          <section class="fund-balances-card" aria-label="Restricted fund dimensional balances">
+            <div class="card-head-row">
+              <div class="card-title-group">
+                <span class="tag tag-primary"><i class="fas fa-vault" aria-hidden="true"></i><span>Fund Dimensions</span></span>
+                <h2 class="card-title-sm">Restricted Fund Balances</h2>
+              </div>
+              <span class="panel-sub" id="fundFilterHint">Click a fund to filter batches</span>
+            </div>
+            <div class="fund-list" id="fundBalancesGrid"></div>
+          </section>
+        </section>
+
+        <div class="governance-strip" id="governanceBanner" role="status">
+          <div>
+            <i class="fas fa-scale-balanced mr-1" aria-hidden="true"></i>
+            <span id="governanceBannerText">Stewardship Mode: Full Decimal128 dual-custody batch totals, envelope splits, and #188 donor attributions are visible to Finance Stewards. Switch to <strong>Clergy View</strong> to verify anti-bias donor masking.</span>
+          </div>
+          <span class="tag tag-info" id="governanceBannerTag">Finance Steward ACL</span>
+        </div>
+
+        <!-- Zone 2: Status Filter Pills, Search & #activeFilterTagsBar -->
+        <section class="filter-panel" aria-label="Filter offering batches">
+          <div class="status-pills-row" id="statusPillsRow" role="group" aria-label="Filter batches by verification status">
+            <button type="button" class="status-pill active" data-status-pill="ALL">
+              <span>All Batches</span>
+              <span class="pill-count tabular" id="pillCountAll">0</span>
+            </button>
+            <button type="button" class="status-pill" data-status-pill="OPEN_COUNTING">
+              <span>Open Counting</span>
+              <span class="pill-count tabular" id="pillCountOpen">0</span>
+            </button>
+            <button type="button" class="status-pill" data-status-pill="PENDING_SECOND_VERIFIER">
+              <span>Pending 2nd Verifier</span>
+              <span class="pill-count tabular" id="pillCountPending">0</span>
+            </button>
+            <button type="button" class="status-pill" data-status-pill="VERIFIED_LOCKED">
+              <span>Verified Locked</span>
+              <span class="pill-count tabular" id="pillCountVerified">0</span>
+            </button>
+            <button type="button" class="status-pill" data-status-pill="POSTED_TO_FINANCE">
+              <span>Posted to Finance</span>
+              <span class="pill-count tabular" id="pillCountPosted">0</span>
+            </button>
+          </div>
+
+          <div class="ds-toolbar">
+            <div class="toolbar-left">
+              <div class="ds-search-box">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input
+                  type="search"
+                  id="searchInput"
+                  placeholder="Search batch #, envelope (ENV-1042), fund, campus, or counter..."
+                  aria-label="Search tithes and offering batches"
+                />
+              </div>
+
+              <select id="filterSourceType" class="filter-select" aria-label="Filter by collection source">
+                <option value="ALL">All Collection Sources</option>
+                <option value="WEEKEND_PLATE_ENVELOPE">Weekend Plate &amp; Envelope</option>
+                <option value="SPECIAL_OFFERING">Special Offering</option>
+                <option value="HIGH_HOLIDAY_APPEAL">High Holiday Appeal</option>
+                <option value="ZAKAT_COLLECTION">Zakat Collection</option>
+              </select>
+
+              <select id="filterCampus" class="filter-select" aria-label="Filter by campus location">
+                <option value="ALL">All Campuses</option>
+              </select>
+
+              <select id="filterFund" class="filter-select" aria-label="Filter by restricted fund">
+                <option value="ALL">All Restricted Funds</option>
+              </select>
+            </div>
+
+            <span class="panel-sub tabular" id="batchResultCount">0 batches</span>
+          </div>
+
+          <div class="active-filter-bar" id="activeFilterTagsBar" aria-live="polite"></div>
+        </section>
+
+        <!-- Zone 3: Split Reconciliation Ledger + Dual-Custody Batch Inspector -->
+        <section class="reconciliation-grid" aria-label="Offering batch reconciliation ledger and dual-custody inspector">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">
+                  <i class="fas fa-vault" aria-hidden="true"></i>
+                  <span>Dual-Custody Offering Batch Ledger</span>
+                </h2>
+                <div class="panel-sub">Click any batch number to inspect envelope attributions, control variance, and two-verifier sign-off.</div>
+              </div>
+              <span class="tag tag-neutral tabular" id="ledgerPeriodBadge">Q4 2026</span>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="batchTableCaption" class="table-wrapper" id="batchTableWrapper">
+              <table class="ds-table" id="batchTable">
+                <caption id="batchTableCaption" class="sr-only">Tithes and offering dual-custody reconciliation batches</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Batch &amp; Collection</th>
+                    <th scope="col">Restricted Fund</th>
+                    <th scope="col">Plate / Envelope Split</th>
+                    <th scope="col">Control &amp; Variance</th>
+                    <th scope="col">Dual-Custody &amp; Sync</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="batchTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="empty-state" id="batchEmptyState">
+              <div class="empty-icon"><i class="fas fa-hand-holding-dollar" aria-hidden="true"></i></div>
+              <h3 id="batchEmptyTitle">No offering batches match these filters</h3>
+              <p id="batchEmptyDesc">Clear active search or fund filters, or open a new dual-custody offering count.</p>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                <button type="button" class="btn" id="btnEmptyClearFilters">Clear all filters</button>
+                <button type="button" class="btn primary" id="btnEmptyStartBatch" style="color: #ffffff !important;">Start First Offering Batch</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sticky Dual-Custody Verification & Envelope Breakdown Rail -->
+          <aside class="inspector-rail" aria-label="Dual-custody verification and envelope breakdown">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">
+                    <i class="fas fa-user-check" aria-hidden="true"></i>
+                    <span id="inspectorBatchTitle">Batch Inspector</span>
+                  </h2>
+                  <div class="panel-sub" id="inspectorBatchSub">Select a batch row to verify</div>
+                </div>
+                <span class="tag tag-neutral" id="inspectorStatusBadge">—</span>
+              </div>
+
+              <div class="inspector-body" id="inspectorBody">
+                <div class="custody-box">
+                  <div class="custody-pair">
+                    <div>
+                      <div class="custody-label">Primary Counter (A)</div>
+                      <div class="custody-val" id="inspCounterA">—</div>
+                    </div>
+                    <div>
+                      <div class="custody-label">Secondary Verifier (B)</div>
+                      <div class="custody-val" id="inspCounterB">—</div>
+                    </div>
+                    <div>
+                      <div class="custody-label">Expected Control</div>
+                      <div class="custody-val tabular" id="inspExpected">$0.00</div>
+                    </div>
+                    <div>
+                      <div class="custody-label">Counted &amp; Variance</div>
+                      <div class="custody-val tabular" id="inspVariance">$0.00</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="gate-alert is-warn" id="inspectorGateAlert">
+                  <i class="fas fa-shield-halved" aria-hidden="true" style="margin-top:2px;"></i>
+                  <div id="inspectorGateMsg">Checking dual-custody sign-off eligibility...</div>
+                </div>
+
+                <div style="display:flex;gap:8px;flex-wrap:wrap;" id="inspectorActionRow">
+                  <button type="button" class="btn sm primary" id="btnInspectorVerifyLock" style="color: #ffffff !important;">
+                    <i class="fas fa-lock" aria-hidden="true"></i>
+                    <span>Verify &amp; Lock Batch</span>
+                  </button>
+                  <button type="button" class="btn sm primary" id="btnInspectorPostFinance" style="display:none;color: #ffffff !important;">
+                    <i class="fas fa-book-journal-whills" aria-hidden="true"></i>
+                    <span>Post to Finance &amp; #188</span>
+                  </button>
+                  <button type="button" class="btn sm" id="btnInspectorSwitchCounterB" style="display:none;">
+                    <i class="fas fa-repeat" aria-hidden="true"></i>
+                    <span>Switch to Counter B</span>
+                  </button>
+                  <button type="button" class="btn sm" id="btnOpenCounterDrawer">
+                    <i class="fas fa-sliders" aria-hidden="true"></i>
+                    <span>Open Counter Drawer</span>
+                  </button>
+                </div>
+
+                <div>
+                  <div class="card-head-row" style="margin-bottom:8px;">
+                    <div class="custody-label">Numbered Envelopes &amp; Loose Plate Cash (CHM-022)</div>
+                    <span class="panel-sub tabular" id="inspEnvelopeCountLabel">0 envelopes</span>
+                  </div>
+                  <div class="envelope-list" id="inspEnvelopeList"></div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <!-- Zone 4: Cross-Suite Stewardship & Finance Sync Trail (#188, Tax Receipts, GL, Redacted Benevolence AP) -->
+        <section class="sync-panel" aria-label="Cross-suite stewardship and finance sync logs">
+          <div class="sync-head">
+            <div class="card-head-row">
+              <div>
+                <h2 class="panel-title">
+                  <i class="fas fa-arrows-rotate" aria-hidden="true"></i>
+                  <span>Cross-Suite Stewardship, Tax Receipt &amp; GL Sync Audit Trail</span>
+                </h2>
+                <div class="panel-sub">Canonical reuse across #188 Fundraising, Payments, General Ledger, and redacted Benevolence Accounts Payable.</div>
+              </div>
+              <span class="tag tag-success"><i class="fas fa-link" aria-hidden="true"></i><span>SHARED-05 Canonical Sync</span></span>
+            </div>
+
+            <div class="sync-tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Cross-suite stewardship and finance sync logs">
+              <button type="button" class="sync-tab" role="tab" id="tabBtnGifts" aria-selected="true" focusgroupstart data-sync-tab="gifts">
+                <i class="fas fa-gift" aria-hidden="true"></i>
+                <span>#188 Gift Ledger</span>
+              </button>
+              <button type="button" class="sync-tab" role="tab" id="tabBtnReceipts" aria-selected="false" data-sync-tab="receipts">
+                <i class="fas fa-file-invoice-dollar" aria-hidden="true"></i>
+                <span>Tax Receipts</span>
+              </button>
+              <button type="button" class="sync-tab" role="tab" id="tabBtnGlPayments" aria-selected="false" data-sync-tab="glpayments">
+                <i class="fas fa-scale-balanced" aria-hidden="true"></i>
+                <span>GL Journals &amp; Online Payments</span>
+              </button>
+              <button type="button" class="sync-tab" role="tab" id="tabBtnBenevolence" aria-selected="false" data-sync-tab="benevolence">
+                <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
+                <span>Benevolence Bills (Redacted AP)</span>
+              </button>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panelGifts" aria-labelledby="tabBtnGifts" tabindex="0">
+            <div class="sync-panel-inner">
+              <div tabindex="0" role="region" aria-label="Number 188 Gift Ledger" class="table-wrapper">
+                <table class="ds-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Gift # &amp; Date</th>
+                      <th scope="col">Donor Constituent</th>
+                      <th scope="col">Tender &amp; Tribute</th>
+                      <th scope="col">Fund Split &amp; Tax Deductible</th>
+                      <th scope="col">GL &amp; Ack Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="giftsSyncBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panelReceipts" aria-labelledby="tabBtnReceipts" hidden="until-found">
+            <div class="sync-panel-inner">
+              <div tabindex="0" role="region" aria-label="Issued Tax Receipts" class="table-wrapper">
+                <table class="ds-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Receipt Sequence</th>
+                      <th scope="col">Legal Donor Name</th>
+                      <th scope="col">Scope &amp; Jurisdiction</th>
+                      <th scope="col">Eligible Deductible Total</th>
+                      <th scope="col">Immutability Seal</th>
+                    </tr>
+                  </thead>
+                  <tbody id="receiptsSyncBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panelGlPayments" aria-labelledby="tabBtnGlPayments" hidden="until-found">
+            <div class="sync-panel-inner">
+              <div class="dual-sync-grid">
+                <div class="sync-subcard">
+                  <div class="sync-subhead">
+                    <span><i class="fas fa-book mr-1" aria-hidden="true"></i>Posted GL Journals (<code>FinJournalEntry</code>)</span>
+                    <span class="tag tag-success" id="glEntryCountTag">0 posted</span>
+                  </div>
+                  <div class="sync-feed" id="glJournalsFeed"></div>
+                </div>
+                <div class="sync-subcard">
+                  <div class="sync-subhead">
+                    <span><i class="fas fa-credit-card mr-1" aria-hidden="true"></i>Online Tithes &amp; Vendor Payouts (<code>FinPaymentIntent</code>)</span>
+                    <span class="tag tag-info" id="paymentIntentCountTag">0 intents</span>
+                  </div>
+                  <div class="sync-feed" id="paymentIntentsFeed"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panelBenevolence" aria-labelledby="tabBtnBenevolence" hidden="until-found">
+            <div class="sync-panel-inner">
+              <div class="gate-alert is-ok" style="margin-bottom:12px;">
+                <i class="fas fa-lock" aria-hidden="true" style="margin-top:2px;"></i>
+                <div>
+                  <strong>Clergy-Privilege Redaction Active (CHM-015):</strong> Finance Stewards see only case reference codes (<code>BEN-CARE-0312</code>), approved vendor payees, and payout amounts. Zero <code>CLERGY_CONFIDENTIAL</code> counseling narratives are transmitted to Accounts Payable.
+                </div>
+              </div>
+              <div tabindex="0" role="region" aria-label="Benevolence and Facility Supplier Bills" class="table-wrapper">
+                <table class="ds-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Bill # &amp; Case Ref</th>
+                      <th scope="col">Payee Vendor</th>
+                      <th scope="col">Category &amp; Due Date</th>
+                      <th scope="col">Disbursement Amount</th>
+                      <th scope="col">Approval &amp; Payment</th>
+                    </tr>
+                  </thead>
+                  <tbody id="benevolenceBillsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Count / Reconcile / Edit Giving Batch Modal (Native <dialog>) -->
+  <dialog id="batchModal" closedby="any" aria-labelledby="batchModalTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="batchModalTitle">Count &amp; Reconcile Offering Batch</h1>
+      <button type="button" class="btn sm icon-only quiet" id="btnCloseBatchModal" aria-label="Close modal">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <form id="batchForm" data-save-form>
+      <div class="dialog-body">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="batchNumberInput">Batch Number</label>
+            <input type="text" id="batchNumberInput" required placeholder="BAT-2026-44" autofocus />
+          </div>
+          <div class="field">
+            <label for="batchDateInput">Collection Date</label>
+            <input type="date" id="batchDateInput" required />
+          </div>
+
+          <div class="field">
+            <label for="batchSourceInput">Collection Source</label>
+            <select id="batchSourceInput" required>
+              <option value="WEEKEND_PLATE_ENVELOPE">Weekend Plate &amp; Envelope</option>
+              <option value="SPECIAL_OFFERING">Special Offering</option>
+              <option value="HIGH_HOLIDAY_APPEAL">High Holiday Appeal</option>
+              <option value="ZAKAT_COLLECTION">Zakat Collection</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="batchCampusInput">Campus Sanctuary</label>
+            <select id="batchCampusInput" required></select>
+          </div>
+
+          <div class="field">
+            <label for="batchFundInput">Primary Restricted Fund</label>
+            <select id="batchFundInput" required></select>
+          </div>
+          <div class="field">
+            <label for="batchExpectedInput">Expected Control Total (USD)</label>
+            <input type="number" step="0.01" min="0" id="batchExpectedInput" required />
+          </div>
+
+          <div class="field full">
+            <label for="batchLooseCashInput">Anonymous Loose Plate Cash (USD — attributed to selected fund)</label>
+            <input type="number" step="0.01" min="0" id="batchLooseCashInput" required />
+          </div>
+        </div>
+
+        <div class="envelope-editor-box">
+          <div class="card-head-row">
+            <div>
+              <div class="custody-label">Numbered Tithe Envelopes &amp; Checks</div>
+              <div class="field-hint">Attributable envelopes hand off to #188 Donor Profiles &amp; Year-End Tax Receipts.</div>
+            </div>
+            <button type="button" class="btn xs" id="btnAddEnvelopeRow">
+              <i class="fas fa-plus" aria-hidden="true"></i>
+              <span>Add Envelope Line</span>
+            </button>
+          </div>
+          <div id="envelopeEditorRows" style="display:flex;flex-direction:column;gap:7px;"></div>
+        </div>
+
+        <div class="modal-totals-bar">
+          <div>
+            <div class="custody-label">Loose Plate Cash</div>
+            <div class="custody-val tabular" id="modalSummaryLoose">$0.00</div>
+          </div>
+          <div>
+            <div class="custody-label">Envelopes Total</div>
+            <div class="custody-val tabular" id="modalSummaryEnv">$0.00</div>
+          </div>
+          <div>
+            <div class="custody-label">Counted Total</div>
+            <div class="custody-val tabular" id="modalSummaryCounted">$0.00</div>
+          </div>
+          <div>
+            <div class="custody-label">Control Variance</div>
+            <div class="custody-val tabular" id="modalSummaryVariance">$0.00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="btnCancelBatchModal">Cancel</button>
+        <button type="submit" class="btn" id="btnSaveOpenCount" data-submit-mode="OPEN_COUNTING">Save Open Count</button>
+        <button type="submit" class="btn primary" id="btnSubmitForVerifier" data-submit-mode="PENDING_SECOND_VERIFIER" style="color: #ffffff !important;">Submit for 2nd Verifier</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmation Dialog (Native <dialog>, Safe Focus on Cancel, Zero Native Alerts) -->
+  <dialog id="confirmDialog" class="dialog-sm" closedby="any" aria-labelledby="confirmDialogTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="confirmDialogTitle">Confirm Stewardship Action</h1>
+      <button type="button" class="btn sm icon-only quiet" id="btnCloseConfirmDialog" aria-label="Close confirmation dialog">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p id="confirmDialogMessage" style="margin:0;color:var(--ink-secondary);font-size:13.5px;"></p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="btnCancelConfirm" autofocus>Cancel</button>
+      <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+    </div>
+  </dialog>
+
+  <!-- Ask Rapider Stewardship Copilot Dialog -->
+  <dialog id="aiCopilotDialog" closedby="any" aria-labelledby="aiCopilotTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="aiCopilotTitle">Ask Rapider — Stewardship &amp; Reconciliation</h1>
+      <button type="button" class="btn sm icon-only quiet" id="btnCloseAiCopilot" aria-label="Close Ask Rapider dialog">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <form id="aiCopilotForm">
+      <div class="dialog-body">
+        <div class="field">
+          <label for="aiPromptInput">Grounded Stewardship Query (Pastoral-Safe)</label>
+          <textarea id="aiPromptInput" required autofocus>Reconcile variance on open batch BAT-2026-43 and summarize total FUND-BEN-02 contributions vs approved benevolence utility/rent payouts.</textarea>
+          <span class="field-hint">Grounded strictly in <code>IndGivingBatch</code>, <code>IndRestrictedFund</code>, <code>IndGiftTransaction</code>, and redacted <code>FinSupplierBill</code> records. Excludes <code>CLERGY_CONFIDENTIAL</code> pastoral notes.</span>
+        </div>
+
+        <div class="ai-prompt-chips">
+          <button type="button" class="btn xs" data-ai-preset="Reconcile variance on open batch BAT-2026-43 and summarize total FUND-BEN-02 contributions vs approved benevolence utility/rent payouts.">Reconcile BAT-2026-43 &amp; Benevolence</button>
+          <button type="button" class="btn xs" data-ai-preset="Which giving batches are awaiting second-verifier dual-custody sign-off and ready to post to #188 and FinJournalEntry?">Pending 2nd Verifier Queue</button>
+          <button type="button" class="btn xs" data-ai-preset="Summarize loose plate cash vs numbered tithe envelope ratios across all campuses and funds.">Loose Cash vs Envelope Audit</button>
+        </div>
+
+        <div class="ai-response-box" id="aiResponseBox">Run a query above to inspect grounded stewardship reconciliation findings.</div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="btnCancelAiCopilot">Close</button>
+        <button type="submit" class="btn primary" id="btnRunAiCopilot" style="color: #ffffff !important;">Run Grounded Query</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script data-collapsible-sidebar>
+    (function () {
+      const STORAGE_KEY = 'rapider_sidebar_collapsed';
+      const sidebar = document.getElementById('suiteSidebar');
+      const shell = document.getElementById('appShell');
+      const shade = document.getElementById('mobileShade');
+
+      function setCollapsed(collapsed) {
+        if (!sidebar || !shell) return;
+        sidebar.classList.toggle('sidebar-collapsed', collapsed);
+        shell.classList.toggle('sidebar-collapsed', collapsed);
+        try { localStorage.setItem(STORAGE_KEY, collapsed ? '1' : '0'); } catch (_) {}
+      }
+
+      function setMobileOpen(open) {
+        if (!sidebar || !shade) return;
+        sidebar.classList.toggle('mobile-open', open);
+        shade.classList.toggle('mobile-open', open);
+      }
+
+      try {
+        if (localStorage.getItem(STORAGE_KEY) === '1') {
+          setCollapsed(true);
+        }
+      } catch (_) {}
+
+      window.addEventListener('click', function (ev) {
+        const target = ev.target && ev.target.closest ? ev.target.closest('[data-action]') : null;
+        if (!target) return;
+        const action = target.getAttribute('data-action');
+        if (action === 'collapse-sidebar') {
+          ev.preventDefault();
+          ev.stopPropagation();
+          setCollapsed(true);
+        } else if (action === 'expand-sidebar') {
+          if (sidebar && sidebar.classList.contains('sidebar-collapsed')) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            setCollapsed(false);
+          }
+        } else if (action === 'menu') {
+          ev.preventDefault();
+          setMobileOpen(true);
+        } else if (action === 'close-menu') {
+          ev.preventDefault();
+          setMobileOpen(false);
+        }
+      }, true);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function showToast(msg) {
+        const region = document.getElementById('toastRegion');
+        if (!region) return;
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        region.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3400);
+      }
+      window.showToast = showToast;
+
+      function toCents(amount) {
+        const num = Number(amount);
+        if (!Number.isFinite(num)) return 0;
+        return Math.round(num * 100);
+      }
+
+      function fromCents(cents) {
+        return Math.round(cents) / 100;
+      }
+
+      function fmtMoney(amount, currency) {
+        const cur = currency || 'USD';
+        const n = fromCents(toCents(amount));
+        try {
+          return new Intl.NumberFormat('en-US', { style: 'currency', currency: cur }).format(n);
+        } catch (_) {
+          return '$' + n.toFixed(2);
+        }
+      }
+
+      function fmtSignedMoney(cents) {
+        if (cents === 0) return '$0.00';
+        const sign = cents < 0 ? '-' : '+';
+        return sign + fmtMoney(Math.abs(cents) / 100);
+      }
+
+      const SOURCE_LABELS = {
+        WEEKEND_PLATE_ENVELOPE: 'Weekend Plate & Envelope',
+        SPECIAL_OFFERING: 'Special Offering',
+        HIGH_HOLIDAY_APPEAL: 'High Holiday Appeal',
+        ZAKAT_COLLECTION: 'Zakat Collection'
+      };
+
+      const STATUS_META = {
+        OPEN_COUNTING: { label: 'Open Counting', tag: 'tag-warning' },
+        PENDING_SECOND_VERIFIER: { label: 'Pending 2nd Verifier', tag: 'tag-info' },
+        VERIFIED_LOCKED: { label: 'Verified Locked', tag: 'tag-primary' },
+        POSTED_TO_FINANCE: { label: 'Posted to Finance', tag: 'tag-success' }
+      };
+
+      const COUNTER_DIRECTORY = {
+        COUNTER_A: { id: 'usr-counter-a', name: 'Elena Vance (Counter A)' },
+        COUNTER_B: { id: 'usr-counter-b', name: 'Marcus Reid (Counter B)' }
+      };
+
+      // Resolve known counter IDs (both preview and live seed IDs) without exposing raw UUIDs
+      function resolveCounterLabel(userId) {
+        if (!userId) return 'Awaiting Assignment';
+        const str = String(userId);
+        if (str === 'usr-counter-a' || str.indexOf('3dce-44bd-b8db-f50c3524fe76') !== -1) {
+          return 'Elena Vance (Counter A)';
+        }
+        if (str === 'usr-counter-b' || str.indexOf('36d6-48ba-873e-f49ecf4ee0df') !== -1) {
+          return 'Marcus Reid (Counter B)';
+        }
+        return 'Authorized Finance Counter';
+      }
+
+      function getCounterActorId(roleKey) {
+        if (roleKey === 'COUNTER_B') return state.knownCounterBId || 'usr-counter-b';
+        return state.knownCounterAId || 'usr-counter-a';
+      }
+
+      function isSameCounterIdentity(userId, roleKey) {
+        if (!userId) return false;
+        const label = resolveCounterLabel(userId);
+        if (roleKey === 'COUNTER_A') return label.indexOf('Counter A') !== -1 || userId === getCounterActorId('COUNTER_A');
+        if (roleKey === 'COUNTER_B') return label.indexOf('Counter B') !== -1 || userId === getCounterActorId('COUNTER_B');
+        return false;
+      }
+
+      // Authentic domain fallback preview data aligned 1:1 with sample-data.json (non-zero preview IDs)
+      const PREVIEW_LOCATIONS = [
+        { id: 'loc-main-sanc', code: 'CAMP-MAIN-SANC', name: 'Main Campus — Sanctuary' },
+        { id: 'loc-north-chap', code: 'CAMP-NORTH-CHAP', name: 'Northside Campus — Chapel' }
+      ];
+
+      const PREVIEW_FUNDS = [
+        {
+          id: 'fund-gen-01',
+          fundCode: 'FUND-GEN-01',
+          name: 'General Tithes & Operating Fund',
+          restrictionClass: 'UNRESTRICTED_GENERAL',
+          purposeDescription: 'Unrestricted Sunday plate, envelope tithes, and weekly worship operations.',
+          totalContributedAmt: 148500,
+          releasedOrSpentAmt: 112400,
+          availableRestrictedBalance: 36100,
+          currencyCode: 'USD'
+        },
+        {
+          id: 'fund-ben-02',
+          fundCode: 'FUND-BEN-02',
+          name: 'Benevolence & Mercy Care Fund',
+          restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED',
+          purposeDescription: 'Direct-to-vendor utility, rent, and emergency food assistance for congregants.',
+          totalContributedAmt: 28400,
+          releasedOrSpentAmt: 19250,
+          availableRestrictedBalance: 9150,
+          currencyCode: 'USD'
+        },
+        {
+          id: 'fund-kids-03',
+          fundCode: 'FUND-KIDS-03',
+          name: 'NextGen Youth & Family Wing Fund',
+          restrictionClass: 'TIME_RESTRICTED',
+          purposeDescription: 'Classroom security kiosks, allergy badge printers, and youth retreat scholarships.',
+          totalContributedAmt: 42000,
+          releasedOrSpentAmt: 26800,
+          availableRestrictedBalance: 15200,
+          currencyCode: 'USD'
+        },
+        {
+          id: 'fund-zak-04',
+          fundCode: 'FUND-ZAK-04',
+          name: 'Global Relief & Zakat Assistance Fund',
+          restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED',
+          purposeDescription: 'Designated Zakat and interfaith humanitarian relief disbursements.',
+          totalContributedAmt: 19600,
+          releasedOrSpentAmt: 14100,
+          availableRestrictedBalance: 5500,
+          currencyCode: 'USD'
+        }
+      ];
+
+      const PREVIEW_CONGREGANTS = [
+        { id: 'mem-101', memberCode: 'MEM-2026-101', fullName: 'Sarah Miller', envelopeNumber: 'ENV-1042' },
+        { id: 'mem-102', memberCode: 'MEM-2026-102', fullName: 'David Miller', envelopeNumber: 'ENV-1042' },
+        { id: 'mem-105', memberCode: 'MEM-2026-105', fullName: 'Rachel Green', envelopeNumber: 'ENV-1061' },
+        { id: 'mem-106', memberCode: 'MEM-2026-106', fullName: 'Rev. Nathaniel Brooks', envelopeNumber: 'ENV-1001' },
+        { id: 'mem-107', memberCode: 'MEM-2026-107', fullName: 'Rabbi Miriam Goldstein', envelopeNumber: 'ENV-1088' },
+        { id: 'mem-109', memberCode: 'MEM-2026-109', fullName: 'Chidi Okafor', envelopeNumber: 'ENV-1114' },
+        { id: 'mem-112', memberCode: 'MEM-2026-112', fullName: 'Marcus Sterling', envelopeNumber: 'ENV-1120' }
+      ];
+
+      const PREVIEW_BATCHES = [
+        {
+          id: 'bat-2026-42',
+          batchNumber: 'BAT-2026-42',
+          collectionDate: '2026-11-29',
+          sourceType: 'WEEKEND_PLATE_ENVELOPE',
+          expectedControlTotal: 10000,
+          countedTotalAmount: 10000,
+          looseCashAmount: 1420,
+          envelopeLinesJson: {
+            envelopeCount: 38,
+            attributedEnvelopeTotal: 8580,
+            sampleLines: [
+              { envelopeNumber: 'ENV-1042', congregantName: 'Sarah & David Miller', tender: 'CHECK', amount: 250, fundCode: 'FUND-GEN-01' },
+              { envelopeNumber: 'ENV-1061', congregantName: 'Rachel Green', tender: 'CHECK', amount: 1200, fundCode: 'FUND-GEN-01' },
+              { envelopeNumber: 'ENV-1088', congregantName: 'Rabbi Miriam Goldstein', tender: 'CHECK', amount: 1800, fundCode: 'FUND-GEN-01' },
+              { envelopeNumber: 'ENV-1114', congregantName: 'Chidi & Amara Okafor', tender: 'CASH_ENVELOPE', amount: 750, fundCode: 'FUND-GEN-01' },
+              { envelopeNumber: 'ENV-1120', congregantName: 'Marcus Sterling', tender: 'CHECK', amount: 500, fundCode: 'FUND-GEN-01' },
+              { envelopeNumber: 'ENV-OTHER-33', congregantName: '33 Numbered Parish Envelopes', tender: 'MIXED_CHECK_CASH', amount: 4080, fundCode: 'FUND-GEN-01' }
+            ]
+          },
+          currencyCode: 'USD',
+          primaryCounterUserId: 'usr-counter-a',
+          secondaryVerifierUserId: null,
+          verifiedAt: null,
+          campusLocationId: 'loc-main-sanc',
+          restrictedFundId: 'fund-gen-01',
+          journalEntryId: null,
+          status: 'PENDING_SECOND_VERIFIER',
+          version: 2,
+          isDeleted: false
+        },
+        {
+          id: 'bat-2026-43',
+          batchNumber: 'BAT-2026-43',
+          collectionDate: '2026-11-27',
+          sourceType: 'ZAKAT_COLLECTION',
+          expectedControlTotal: 3800,
+          countedTotalAmount: 3650,
+          looseCashAmount: 450,
+          envelopeLinesJson: {
+            envelopeCount: 14,
+            attributedEnvelopeTotal: 3200,
+            sampleLines: [
+              { envelopeNumber: 'ENV-2011', congregantName: 'Al-Hassan Household', tender: 'CHECK', amount: 1500, fundCode: 'FUND-ZAK-04' },
+              { envelopeNumber: 'ENV-OTHER-13', congregantName: '13 Designated Zakat Envelopes', tender: 'CASH_ENVELOPE', amount: 1700, fundCode: 'FUND-ZAK-04' }
+            ]
+          },
+          currencyCode: 'USD',
+          primaryCounterUserId: 'usr-counter-a',
+          secondaryVerifierUserId: null,
+          verifiedAt: null,
+          campusLocationId: 'loc-main-sanc',
+          restrictedFundId: 'fund-zak-04',
+          journalEntryId: null,
+          status: 'OPEN_COUNTING',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'bat-2026-41',
+          batchNumber: 'BAT-2026-41',
+          collectionDate: '2026-11-22',
+          sourceType: 'WEEKEND_PLATE_ENVELOPE',
+          expectedControlTotal: 9450,
+          countedTotalAmount: 9450,
+          looseCashAmount: 1180,
+          envelopeLinesJson: { envelopeCount: 35, attributedEnvelopeTotal: 8270 },
+          currencyCode: 'USD',
+          primaryCounterUserId: 'usr-counter-a',
+          secondaryVerifierUserId: 'usr-counter-b',
+          verifiedAt: '2026-11-22T13:10:00Z',
+          campusLocationId: 'loc-main-sanc',
+          restrictedFundId: 'fund-gen-01',
+          journalEntryId: 'gl-bat-41',
+          status: 'POSTED_TO_FINANCE',
+          version: 4,
+          isDeleted: false
+        },
+        {
+          id: 'bat-2026-40',
+          batchNumber: 'BAT-2026-40',
+          collectionDate: '2026-11-15',
+          sourceType: 'SPECIAL_OFFERING',
+          expectedControlTotal: 4250,
+          countedTotalAmount: 4250,
+          looseCashAmount: 620,
+          envelopeLinesJson: { envelopeCount: 21, attributedEnvelopeTotal: 3630 },
+          currencyCode: 'USD',
+          primaryCounterUserId: 'usr-counter-b',
+          secondaryVerifierUserId: 'usr-counter-a',
+          verifiedAt: '2026-11-15T12:45:00Z',
+          campusLocationId: 'loc-main-sanc',
+          restrictedFundId: 'fund-ben-02',
+          journalEntryId: null,
+          status: 'VERIFIED_LOCKED',
+          version: 3,
+          isDeleted: false
+        },
+        {
+          id: 'bat-2026-38',
+          batchNumber: 'BAT-2026-38',
+          collectionDate: '2026-11-08',
+          sourceType: 'WEEKEND_PLATE_ENVELOPE',
+          expectedControlTotal: 8920,
+          countedTotalAmount: 8920,
+          looseCashAmount: 1040,
+          envelopeLinesJson: { envelopeCount: 31, attributedEnvelopeTotal: 7880 },
+          currencyCode: 'USD',
+          primaryCounterUserId: 'usr-counter-b',
+          secondaryVerifierUserId: 'usr-counter-a',
+          verifiedAt: '2026-11-08T13:05:00Z',
+          campusLocationId: 'loc-main-sanc',
+          restrictedFundId: 'fund-gen-01',
+          journalEntryId: 'gl-bat-38',
+          status: 'POSTED_TO_FINANCE',
+          version: 4,
+          isDeleted: false
+        },
+        {
+          id: 'bat-2026-39',
+          batchNumber: 'BAT-2026-39',
+          collectionDate: '2026-10-18',
+          sourceType: 'HIGH_HOLIDAY_APPEAL',
+          expectedControlTotal: 18600,
+          countedTotalAmount: 18600,
+          looseCashAmount: 950,
+          envelopeLinesJson: { envelopeCount: 62, attributedEnvelopeTotal: 17650 },
+          currencyCode: 'USD',
+          primaryCounterUserId: 'usr-counter-a',
+          secondaryVerifierUserId: 'usr-counter-b',
+          verifiedAt: '2026-10-18T14:20:00Z',
+          campusLocationId: 'loc-north-chap',
+          restrictedFundId: 'fund-kids-03',
+          journalEntryId: 'gl-bat-39',
+          status: 'POSTED_TO_FINANCE',
+          version: 5,
+          isDeleted: false
+        }
+      ];
+
+      const PREVIEW_DONORS = [
+        { id: 'dnr-1042', constituentCode: 'DNR-1042', displayName: 'Sarah & David Miller Household' },
+        { id: 'dnr-1061', constituentCode: 'DNR-1061', displayName: 'Rachel Green' },
+        { id: 'dnr-1001', constituentCode: 'DNR-1001', displayName: 'Brooks Family Stewardship' },
+        { id: 'dnr-1088', constituentCode: 'DNR-1088', displayName: 'Miriam Goldstein Family' },
+        { id: 'dnr-1114', constituentCode: 'DNR-1114', displayName: 'Chidi & Amara Okafor' }
+      ];
+
+      const PREVIEW_GIFTS = [
+        {
+          id: 'gft-4101', giftNumber: 'GFT-2026-4101', receivedAt: '2026-11-22T11:30:00Z', tenderType: 'CHECK',
+          grossAmount: 1200, taxDeductibleAmount: 1200, currencyCode: 'USD', hardCreditDonorId: 'dnr-1061',
+          fundAllocationsJson: [{ fundCode: 'FUND-GEN-01', amount: 1200 }], tributeType: 'NONE', tributeHonoreeName: '',
+          acknowledgmentStatus: 'ACKNOWLEDGED', glPostingStatus: 'POSTED_TO_GL', status: 'SETTLED'
+        },
+        {
+          id: 'gft-4102', giftNumber: 'GFT-2026-4102', receivedAt: '2026-11-22T11:30:00Z', tenderType: 'CHECK',
+          grossAmount: 2500, taxDeductibleAmount: 2500, currencyCode: 'USD', hardCreditDonorId: 'dnr-1001',
+          fundAllocationsJson: [{ fundCode: 'FUND-GEN-01', amount: 2000 }, { fundCode: 'FUND-BEN-02', amount: 500 }],
+          tributeType: 'NONE', tributeHonoreeName: '', acknowledgmentStatus: 'ACKNOWLEDGED', glPostingStatus: 'POSTED_TO_GL', status: 'SETTLED'
+        },
+        {
+          id: 'gft-4103', giftNumber: 'GFT-2026-4103', receivedAt: '2026-11-15T12:15:00Z', tenderType: 'CHECK',
+          grossAmount: 1800, taxDeductibleAmount: 1800, currencyCode: 'USD', hardCreditDonorId: 'dnr-1088',
+          fundAllocationsJson: [{ fundCode: 'FUND-BEN-02', amount: 1800 }],
+          tributeType: 'IN_MEMORY_OF', tributeHonoreeName: 'Dr. Samuel Goldstein',
+          acknowledgmentStatus: 'ACKNOWLEDGED', glPostingStatus: 'UNPOSTED', status: 'SETTLED'
+        },
+        {
+          id: 'gft-4104', giftNumber: 'GFT-2026-4104', receivedAt: '2026-11-22T11:30:00Z', tenderType: 'CARD_ACH',
+          grossAmount: 350, taxDeductibleAmount: 350, currencyCode: 'USD', hardCreditDonorId: 'dnr-1114',
+          fundAllocationsJson: [{ fundCode: 'FUND-GEN-01', amount: 350 }], tributeType: 'NONE', tributeHonoreeName: '',
+          acknowledgmentStatus: 'ACKNOWLEDGED', glPostingStatus: 'POSTED_TO_GL', status: 'SETTLED'
+        },
+        {
+          id: 'gft-4105', giftNumber: 'GFT-2026-4105', receivedAt: '2026-11-29T11:45:00Z', tenderType: 'CHECK',
+          grossAmount: 250, taxDeductibleAmount: 250, currencyCode: 'USD', hardCreditDonorId: 'dnr-1042',
+          fundAllocationsJson: [{ fundCode: 'FUND-GEN-01', amount: 250 }], tributeType: 'NONE', tributeHonoreeName: '',
+          acknowledgmentStatus: 'UNACKNOWLEDGED', glPostingStatus: 'UNPOSTED', status: 'PENDING_SETTLEMENT'
+        }
+      ];
+
+      const PREVIEW_RECEIPTS = [
+        { id: 'rcpt-1', receiptSequenceNumber: 'RCPT-2026-0001', legalDonorNameSnapshot: 'Rachel Green', receiptScope: 'ANNUAL_CONSOLIDATED', taxJurisdiction: 'US_IRS_501C3', taxYear: 2025, eligibleTaxDeductibleTotal: 6000, status: 'ISSUED' },
+        { id: 'rcpt-2', receiptSequenceNumber: 'RCPT-2026-0002', legalDonorNameSnapshot: 'Brooks Family Stewardship', receiptScope: 'ANNUAL_CONSOLIDATED', taxJurisdiction: 'US_IRS_501C3', taxYear: 2025, eligibleTaxDeductibleTotal: 12500, status: 'ISSUED' },
+        { id: 'rcpt-3', receiptSequenceNumber: 'RCPT-2026-0003', legalDonorNameSnapshot: 'Miriam Goldstein Family', receiptScope: 'SINGLE_GIFT', taxJurisdiction: 'US_IRS_501C3', taxYear: 2026, eligibleTaxDeductibleTotal: 1800, status: 'ISSUED' },
+        { id: 'rcpt-4', receiptSequenceNumber: 'RCPT-2026-0004', legalDonorNameSnapshot: 'Chidi & Amara Okafor', receiptScope: 'ANNUAL_CONSOLIDATED', taxJurisdiction: 'US_IRS_501C3', taxYear: 2025, eligibleTaxDeductibleTotal: 3200, status: 'ISSUED' }
+      ];
+
+      const PREVIEW_JOURNALS = [
+        { id: 'gl-bat-41', entryDate: '2026-11-22', description: 'GL Posting — Weekend Offering Batch BAT-2026-41 ($9,450.00 General Tithes)', status: 'POSTED' },
+        { id: 'gl-bat-39', entryDate: '2026-10-18', description: 'GL Posting — High Holiday Appeal Batch BAT-2026-39 ($18,600.00)', status: 'POSTED' },
+        { id: 'gl-bat-38', entryDate: '2026-11-08', description: 'GL Posting — Weekend Offering Batch BAT-2026-38 ($8,920.00)', status: 'POSTED' },
+        { id: 'gl-ben-02', entryDate: '2026-11-24', description: 'GL Accrual — Direct-to-Vendor Benevolence Housing Aid BILL-BEN-2026-02 ($1,200.00)', status: 'POSTED' }
+      ];
+
+      const PREVIEW_PAYMENTS = [
+        { id: 'pay-1', providerRef: 'pi_3Q9xLm2eZvKYlo2C1', direction: 'INBOUND_COLLECTION', payeeName: 'Grace & Shalom Community', amount: 500, currencyCode: 'USD', status: 'SETTLED' },
+        { id: 'pay-2', providerRef: 'pi_3Q9xNq2eZvKYlo2C8', direction: 'INBOUND_COLLECTION', payeeName: 'Grace & Shalom Community', amount: 350, currencyCode: 'USD', status: 'SETTLED' },
+        { id: 'pay-3', providerRef: 'po_3Q9yRt2eZvKYlo2C4', direction: 'OUTBOUND_PAYOUT', payeeName: 'Oakridge Community Housing LLC', amount: 1200, currencyCode: 'USD', status: 'PROCESSING' },
+        { id: 'pay-4', providerRef: 'po_3Q9wAa2eZvKYlo2C2', direction: 'OUTBOUND_PAYOUT', payeeName: 'Pacific Coast Electric Utility', amount: 1480, currencyCode: 'USD', status: 'SETTLED' }
+      ];
+
+      const PREVIEW_ACCOUNTS = [
+        { id: 'vnd-util-01', accountCode: 'VND-UTIL-01', name: 'Pacific Coast Electric Utility' },
+        { id: 'vnd-rent-02', accountCode: 'VND-RENT-02', name: 'Oakridge Community Housing LLC' }
+      ];
+
+      const PREVIEW_BILLS = [
+        { id: 'bill-ben-1', billNumber: 'BILL-BEN-2026-01', supplierId: 'vnd-util-01', vendorNumber: 'VND-UTIL-01', poNumber: 'BEN-CARE-0312', dueDate: '2026-12-11', totalAmount: 650, category: 'Benevolence Utility Aid', status: 'PENDING_APPROVAL', approvalStatus: 'PENDING', paymentStatus: 'UNPAID', notes: 'Direct utility assistance disbursement for Benevolence Reference CARE-0312 (Account #8839-441).' },
+        { id: 'bill-ben-2', billNumber: 'BILL-BEN-2026-02', supplierId: 'vnd-rent-02', vendorNumber: 'VND-RENT-02', poNumber: 'BEN-CARE-0316', dueDate: '2026-12-01', totalAmount: 1200, category: 'Benevolence Housing Aid', status: 'APPROVED', approvalStatus: 'APPROVED', paymentStatus: 'SCHEDULED', notes: 'Direct housing assistance disbursement for Benevolence Reference CARE-0316 (Unit 4B).' },
+        { id: 'bill-fac-88', billNumber: 'BILL-FAC-2026-88', supplierId: 'vnd-util-01', vendorNumber: 'VND-UTIL-01', poNumber: 'PO-FAC-441', dueDate: '2026-11-30', totalAmount: 1480, category: 'Sanctuary Electric & HVAC', status: 'PAID', approvalStatus: 'APPROVED', paymentStatus: 'PAID', notes: 'Main Campus Sanctuary & Kids Wing monthly utility statement.' },
+        { id: 'bill-fac-89', billNumber: 'BILL-FAC-2026-89', supplierId: 'vnd-rent-02', vendorNumber: 'VND-RENT-02', poNumber: 'PO-FAC-442', dueDate: '2026-12-03', totalAmount: 950, category: 'Northside Chapel Lease', status: 'APPROVED', approvalStatus: 'APPROVED', paymentStatus: 'UNPAID', notes: 'Northside Chapel shared parking & facility maintenance fee.' }
+      ];
+
+      const state = {
+        batches: [],
+        funds: [],
+        locations: [],
+        congregants: [],
+        donors: [],
+        gifts: [],
+        receipts: [],
+        journals: [],
+        payments: [],
+        accounts: [],
+        bills: [],
+        activeRole: 'COUNTER_A',
+        statusFilter: 'ALL',
+        sourceFilter: 'ALL',
+        campusFilter: 'ALL',
+        fundFilter: 'ALL',
+        searchTerm: '',
+        selectedBatchId: null,
+        activeSyncTab: 'gifts',
+        editingBatchId: null,
+        modalEnvelopeRows: [],
+        pendingConfirmFn: null,
+        knownCounterAId: null,
+        knownCounterBId: null
+      };
+
+      function clearSwrCache(entityName) {
+        if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+          try { window.rapiderApi.clearCache(entityName); } catch (_) {}
+        }
+        try {
+          Object.keys(sessionStorage).forEach(function (k) {
+            if (k.indexOf('swr_find_' + entityName) === 0 || k.indexOf('swr_count_' + entityName) === 0) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (_) {}
+      }
+
+      async function safeFindSwr(entityName, filter, fallback) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const res = await window.rapiderApi.findSWR(entityName, filter || {});
+            const arr = Array.isArray(res) ? res : (res && Array.isArray(res.data) ? res.data : []);
+            const clean = arr.filter(function (it) { return it && it.isDeleted !== true; });
+            if (clean.length > 0) return clean;
+          } catch (_) {}
+        }
+        return fallback.slice();
+      }
+
+      async function safeCountSwr(entityName, fallbackCount) {
+        if (window.rapiderApi && typeof window.rapiderApi.countSWR === 'function') {
+          try {
+            const cnt = await window.rapiderApi.countSWR(entityName, {});
+            if (typeof cnt === 'number' && cnt >= 0) return cnt;
+            if (cnt && typeof cnt.count === 'number') return cnt.count;
+          } catch (_) {}
+        }
+        return fallbackCount;
+      }
+
+      function getFundById(id) {
+        return state.funds.find(function (f) { return f.id === id; }) || state.funds[0] || null;
+      }
+
+      function getLocationName(id) {
+        const loc = state.locations.find(function (l) { return l.id === id; });
+        return loc ? loc.name : 'Main Campus — Sanctuary';
+      }
+
+      function getDonorName(id) {
+        const d = state.donors.find(function (x) { return x.id === id; });
+        return d ? d.displayName : 'Registered Constituent';
+      }
+
+      function getVendorName(supplierId, fallbackCode) {
+        const acc = state.accounts.find(function (a) { return a.id === supplierId || a.accountCode === fallbackCode; });
+        return acc ? acc.name : (fallbackCode || 'Approved Vendor');
+      }
+
+      function findCongregantByEnvelopeOrName(envNum, nameStr) {
+        if (envNum) {
+          const hit = state.congregants.find(function (c) { return c.envelopeNumber === envNum; });
+          if (hit) return hit;
+        }
+        if (nameStr) {
+          const lower = nameStr.toLowerCase();
+          const hit2 = state.congregants.find(function (c) {
+            return c.fullName && lower.indexOf(c.fullName.toLowerCase()) !== -1;
+          });
+          if (hit2) return hit2;
+        }
+        return null;
+      }
+
+      function getBatchEnvelopeStats(batch) {
+        const envJson = batch.envelopeLinesJson || {};
+        const lines = Array.isArray(envJson.sampleLines) ? envJson.sampleLines : [];
+        const looseCents = toCents(batch.looseCashAmount);
+        const countedCents = toCents(batch.countedTotalAmount);
+        const expectedCents = toCents(batch.expectedControlTotal);
+        let envCents = toCents(envJson.attributedEnvelopeTotal);
+        if (!envCents && lines.length > 0) {
+          envCents = lines.reduce(function (acc, ln) { return acc + toCents(ln.amount); }, 0);
+        }
+        if (!envCents && countedCents > looseCents) {
+          envCents = countedCents - looseCents;
+        }
+        const envCount = Number(envJson.envelopeCount != null ? envJson.envelopeCount : lines.length);
+        const varianceCents = countedCents - expectedCents;
+        return {
+          looseCents: looseCents,
+          envCents: envCents,
+          countedCents: countedCents,
+          expectedCents: expectedCents,
+          varianceCents: varianceCents,
+          envCount: envCount,
+          lines: lines
+        };
+      }
+
+      async function loadData() {
+        const [
+          batches, funds, locations, congregants, donors,
+          gifts, receipts, journals, payments, accounts, bills, batchTotalCount
+        ] = await Promise.all([
+          safeFindSwr('IndGivingBatch', { order: ['collectionDate DESC'] }, PREVIEW_BATCHES),
+          safeFindSwr('IndRestrictedFund', { order: ['fundCode ASC'] }, PREVIEW_FUNDS),
+          safeFindSwr('HrLocation', {}, PREVIEW_LOCATIONS),
+          safeFindSwr('IndCongregantProfile', {}, PREVIEW_CONGREGANTS),
+          safeFindSwr('IndDonorProfile', {}, PREVIEW_DONORS),
+          safeFindSwr('IndGiftTransaction', { order: ['receivedAt DESC'] }, PREVIEW_GIFTS),
+          safeFindSwr('IndTaxReceipt', {}, PREVIEW_RECEIPTS),
+          safeFindSwr('FinJournalEntry', { order: ['entryDate DESC'] }, PREVIEW_JOURNALS),
+          safeFindSwr('FinPaymentIntent', {}, PREVIEW_PAYMENTS),
+          safeFindSwr('CrmAccount', {}, PREVIEW_ACCOUNTS),
+          safeFindSwr('FinSupplierBill', {}, PREVIEW_BILLS),
+          safeCountSwr('IndGivingBatch', PREVIEW_BATCHES.length)
+        ]);
+
+        state.batches = batches;
+        state.funds = funds;
+        state.locations = locations;
+        state.congregants = congregants;
+        state.donors = donors;
+        state.gifts = gifts;
+        state.receipts = receipts;
+        state.journals = journals;
+        state.payments = payments;
+        state.accounts = accounts;
+        state.bills = bills;
+
+        // Capture real primary/secondary counter IDs from live records if available
+        batches.forEach(function (b) {
+          if (b.primaryCounterUserId && resolveCounterLabel(b.primaryCounterUserId).indexOf('Counter A') !== -1) {
+            state.knownCounterAId = b.primaryCounterUserId;
+          }
+          if (b.secondaryVerifierUserId && resolveCounterLabel(b.secondaryVerifierUserId).indexOf('Counter B') !== -1) {
+            state.knownCounterBId = b.secondaryVerifierUserId;
+          }
+        });
+
+        populateSelectDropdowns();
+
+        if (!state.selectedBatchId || !state.batches.some(function (b) { return b.id === state.selectedBatchId; })) {
+          const pending = state.batches.find(function (b) { return b.status === 'PENDING_SECOND_VERIFIER'; });
+          state.selectedBatchId = pending ? pending.id : (state.batches[0] ? state.batches[0].id : null);
+        }
+
+        document.getElementById('ledgerPeriodBadge').textContent = batchTotalCount + ' Total Registered';
+        renderAll();
+      }
+
+      function populateSelectDropdowns() {
+        const campusSel = document.getElementById('filterCampus');
+        const modalCampusSel = document.getElementById('batchCampusInput');
+        const prevCampus = campusSel.value || 'ALL';
+        const campusHtml = ['<option value="ALL">All Campuses</option>'].concat(
+          state.locations.map(function (loc) {
+            return '<option value="' + esc(loc.id) + '">' + esc(loc.name) + '</option>';
+          })
+        ).join('');
+        campusSel.innerHTML = campusHtml;
+        campusSel.value = state.locations.some(function (l) { return l.id === prevCampus; }) ? prevCampus : 'ALL';
+
+        modalCampusSel.innerHTML = state.locations.map(function (loc) {
+          return '<option value="' + esc(loc.id) + '">' + esc(loc.name) + '</option>';
+        }).join('');
+
+        const fundSel = document.getElementById('filterFund');
+        const modalFundSel = document.getElementById('batchFundInput');
+        const prevFund = fundSel.value || 'ALL';
+        const fundHtml = ['<option value="ALL">All Restricted Funds</option>'].concat(
+          state.funds.map(function (f) {
+            return '<option value="' + esc(f.id) + '">' + esc(f.fundCode + ' — ' + f.name) + '</option>';
+          })
+        ).join('');
+        fundSel.innerHTML = fundHtml;
+        fundSel.value = state.funds.some(function (f) { return f.id === prevFund; }) ? prevFund : 'ALL';
+
+        modalFundSel.innerHTML = state.funds.map(function (f) {
+          return '<option value="' + esc(f.id) + '">' + esc(f.fundCode + ' — ' + f.name) + '</option>';
+        }).join('');
+      }
+
+      function getFilteredBatches() {
+        const q = state.searchTerm.trim().toLowerCase();
+        return state.batches.filter(function (b) {
+          if (state.statusFilter !== 'ALL' && b.status !== state.statusFilter) return false;
+          if (state.sourceFilter !== 'ALL' && b.sourceType !== state.sourceFilter) return false;
+          if (state.campusFilter !== 'ALL' && b.campusLocationId !== state.campusFilter) return false;
+          if (state.fundFilter !== 'ALL' && b.restrictedFundId !== state.fundFilter) return false;
+          if (q) {
+            const fund = getFundById(b.restrictedFundId);
+            const locName = getLocationName(b.campusLocationId);
+            const envJson = b.envelopeLinesJson || {};
+            const linesTxt = Array.isArray(envJson.sampleLines)
+              ? envJson.sampleLines.map(function (l) { return (l.envelopeNumber || '') + ' ' + (l.congregantName || ''); }).join(' ')
+              : '';
+            const hay = [
+              b.batchNumber,
+              b.collectionDate,
+              b.sourceType,
+              SOURCE_LABELS[b.sourceType] || '',
+              fund ? fund.fundCode + ' ' + fund.name : '',
+              locName,
+              resolveCounterLabel(b.primaryCounterUserId),
+              resolveCounterLabel(b.secondaryVerifierUserId),
+              linesTxt
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderHeroAndFunds() {
+        let totalCents = 0;
+        let looseCents = 0;
+        let envCents = 0;
+        let pendingCount = 0;
+        let pendingCents = 0;
+        let varianceCount = 0;
+        let varianceAbsCents = 0;
+        let postedCount = 0;
+        let postedCents = 0;
+
+        let openCnt = 0;
+        let pendingStatusCnt = 0;
+        let verifiedCnt = 0;
+        let postedStatusCnt = 0;
+
+        state.batches.forEach(function (b) {
+          const st = getBatchEnvelopeStats(b);
+          totalCents += st.countedCents;
+          looseCents += st.looseCents;
+          envCents += st.envCents;
+
+          if (b.status === 'OPEN_COUNTING') openCnt++;
+          if (b.status === 'PENDING_SECOND_VERIFIER') {
+            pendingStatusCnt++;
+            pendingCount++;
+            pendingCents += st.countedCents;
+          }
+          if (b.status === 'VERIFIED_LOCKED') verifiedCnt++;
+          if (b.status === 'POSTED_TO_FINANCE') postedStatusCnt++;
+
+          if (b.status === 'VERIFIED_LOCKED' || b.status === 'POSTED_TO_FINANCE') {
+            postedCount++;
+            postedCents += st.countedCents;
+          }
+          if (st.varianceCents !== 0 || b.status === 'OPEN_COUNTING') {
+            varianceCount++;
+            varianceAbsCents += st.varianceCents;
+          }
+        });
+
+        document.getElementById('heroTotalCounted').textContent = fmtMoney(fromCents(totalCents));
+        document.getElementById('heroBatchCountSub').textContent = state.batches.length + ' total batches';
+        document.getElementById('heroPendingCount').textContent = String(pendingCount);
+        document.getElementById('heroPendingAmt').textContent = fmtMoney(fromCents(pendingCents)) + ' awaiting lock';
+        document.getElementById('heroVarianceCount').textContent = String(varianceCount);
+        document.getElementById('heroVarianceAmt').textContent = fmtSignedMoney(varianceAbsCents) + ' variance';
+        document.getElementById('heroPostedAmt').textContent = fmtMoney(fromCents(postedCents));
+        document.getElementById('heroPostedCount').textContent = postedCount + ' locked batches';
+
+        const denom = looseCents + envCents || 1;
+        const cashPct = Math.max(4, Math.round((looseCents / denom) * 100));
+        const envPct = Math.max(0, 100 - cashPct);
+        document.getElementById('heroCashBar').style.width = cashPct + '%';
+        document.getElementById('heroEnvBar').style.width = envPct + '%';
+        document.getElementById('heroSplitSummary').textContent =
+          'Loose Cash ' + fmtMoney(fromCents(looseCents)) + ' (' + cashPct + '%) · Envelopes/Checks ' + fmtMoney(fromCents(envCents)) + ' (' + envPct + '%)';
+
+        document.getElementById('pillCountAll').textContent = String(state.batches.length);
+        document.getElementById('pillCountOpen').textContent = String(openCnt);
+        document.getElementById('pillCountPending').textContent = String(pendingStatusCnt);
+        document.getElementById('pillCountVerified').textContent = String(verifiedCnt);
+        document.getElementById('pillCountPosted').textContent = String(postedStatusCnt);
+
+        const banner = document.getElementById('governanceBanner');
+        const bannerTxt = document.getElementById('governanceBannerText');
+        const bannerTag = document.getElementById('governanceBannerTag');
+        const posture = document.getElementById('heroCustodyPosture');
+
+        if (state.activeRole === 'CLERGY') {
+          banner.classList.add('is-clergy');
+          bannerTxt.innerHTML = '<strong>Clergy Anti-Bias Masking Active (CHM-016):</strong> Individual congregant envelope and gift dollar amounts are masked as <em>&ldquo;Active Giver: Yes&rdquo;</em> while campus aggregates and restricted fund balances stay visible.';
+          bannerTag.className = 'tag tag-primary';
+          bannerTag.textContent = 'Clergy Anti-Bias ACL';
+          posture.textContent = 'Active Role: Ordained Clergy · Individual donor dollar amounts masked per CHM-016.';
+        } else if (state.activeRole === 'COUNTER_B') {
+          banner.classList.remove('is-clergy');
+          bannerTxt.innerHTML = '<strong>Counter B (Marcus Reid) Active:</strong> Eligible to independently second-verify and lock batches counted by Counter A (such as <code>BAT-2026-42</code>) once variance equals <code>$0.00</code>.';
+          bannerTag.className = 'tag tag-success';
+          bannerTag.textContent = '2nd Verifier Ready';
+          posture.textContent = 'Active Role: Counter B (Marcus Reid) · Ready to verify Counter A batches.';
+        } else {
+          banner.classList.remove('is-clergy');
+          bannerTxt.innerHTML = '<strong>Stewardship Mode (Counter A · Elena Vance):</strong> Full Decimal128 dual-custody batch totals and #188 donor attributions visible. Self-verification on Counter A batches is blocked by <code>CHM-014</code>.';
+          bannerTag.className = 'tag tag-info';
+          bannerTag.textContent = 'Primary Counter ACL';
+          posture.textContent = 'Active Role: Counter A (Elena Vance) · Self-verification blocked on primary-counted batches.';
+        }
+
+        // Render Restricted Funds
+        const fundGrid = document.getElementById('fundBalancesGrid');
+        fundGrid.innerHTML = state.funds.map(function (f) {
+          const contrib = toCents(f.totalContributedAmt);
+          const avail = toCents(f.availableRestrictedBalance);
+          const pct = contrib > 0 ? Math.min(100, Math.round((avail / contrib) * 100)) : 0;
+          const active = state.fundFilter === f.id;
+          const isUnrestricted = f.restrictionClass === 'UNRESTRICTED_GENERAL';
+          return (
+            '<button type="button" class="fund-tile' + (active ? ' is-active' : '') + '" data-fund-tile="' + esc(f.id) + '">' +
+              '<div class="fund-tile-top">' +
+                '<span class="fund-code tabular">' + esc(f.fundCode) + '</span>' +
+                '<span class="tag ' + (isUnrestricted ? 'tag-neutral' : 'tag-primary') + '">' +
+                  esc(isUnrestricted ? 'General' : 'Restricted') +
+                '</span>' +
+              '</div>' +
+              '<div class="fund-name">' + esc(f.name) + '</div>' +
+              '<div class="fund-avail tabular">' + esc(fmtMoney(f.availableRestrictedBalance, f.currencyCode)) + '</div>' +
+              '<div class="fund-bar"><div class="fund-bar-fill" style="width:' + pct + '%;"></div></div>' +
+              '<div class="fund-foot tabular">' + esc(fmtMoney(f.totalContributedAmt)) + ' contrib · ' + esc(fmtMoney(f.releasedOrSpentAmt)) + ' released</div>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderActiveFilterTags() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        const chips = [];
+
+        if (state.searchTerm.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + state.searchTerm.trim() + '"' });
+        }
+        if (state.statusFilter !== 'ALL') {
+          chips.push({ key: 'status', label: 'Status: "' + (STATUS_META[state.statusFilter] ? STATUS_META[state.statusFilter].label : state.statusFilter) + '"' });
+        }
+        if (state.sourceFilter !== 'ALL') {
+          chips.push({ key: 'source', label: 'Source: "' + (SOURCE_LABELS[state.sourceFilter] || state.sourceFilter) + '"' });
+        }
+        if (state.campusFilter !== 'ALL') {
+          chips.push({ key: 'campus', label: 'Campus: "' + getLocationName(state.campusFilter) + '"' });
+        }
+        if (state.fundFilter !== 'ALL') {
+          const f = getFundById(state.fundFilter);
+          chips.push({ key: 'fund', label: 'Fund: "' + (f ? f.fundCode : state.fundFilter) + '"' });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('is-visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('is-visible');
+        bar.innerHTML =
+          '<span class="active-filter-label">Active:</span>' +
+          chips.map(function (c) {
+            return (
+              '<span class="filter-chip">' +
+                '<span>' + esc(c.label) + '</span>' +
+                '<button type="button" data-clear-chip="' + esc(c.key) + '" aria-label="Remove ' + esc(c.label) + '"><i class="fas fa-times" aria-hidden="true"></i></button>' +
+              '</span>'
+            );
+          }).join('') +
+          '<button type="button" class="clear-all-link" id="btnClearAllFilters">' +
+            '<i class="fas fa-times-circle" aria-hidden="true"></i>' +
+            '<span>Clear all</span>' +
+          '</button>';
+      }
+
+      function clearAllFilters() {
+        state.searchTerm = '';
+        state.statusFilter = 'ALL';
+        state.sourceFilter = 'ALL';
+        state.campusFilter = 'ALL';
+        state.fundFilter = 'ALL';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('filterSourceType').value = 'ALL';
+        document.getElementById('filterCampus').value = 'ALL';
+        document.getElementById('filterFund').value = 'ALL';
+        document.querySelectorAll('[data-status-pill]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-status-pill') === 'ALL');
+        });
+        renderHeroAndFunds();
+        renderTableAndInspector();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      function renderBatchTable() {
+        const filtered = getFilteredBatches();
+        const tbody = document.getElementById('batchTableBody');
+        const wrapper = document.getElementById('batchTableWrapper');
+        const empty = document.getElementById('batchEmptyState');
+
+        document.getElementById('batchResultCount').textContent =
+          filtered.length + (filtered.length === 1 ? ' batch' : ' batches');
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          wrapper.style.display = 'none';
+          empty.classList.add('is-visible');
+          return;
+        }
+
+        wrapper.style.display = 'block';
+        empty.classList.remove('is-visible');
+
+        const table = document.getElementById('batchTable');
+        table.style.setProperty('--label-2', '"Restricted Fund"');
+        table.style.setProperty('--label-3', '"Plate / Envelope Split"');
+        table.style.setProperty('--label-4', '"Control & Variance"');
+        table.style.setProperty('--label-5', '"Dual-Custody & Sync"');
+        table.style.setProperty('--label-6', '"Actions"');
+
+        tbody.innerHTML = filtered.map(function (b) {
+          const st = getBatchEnvelopeStats(b);
+          const fund = getFundById(b.restrictedFundId);
+          const locName = getLocationName(b.campusLocationId);
+          const meta = STATUS_META[b.status] || { label: b.status, tag: 'tag-neutral' };
+          const cashPct = st.countedCents > 0 ? Math.round((st.looseCents / st.countedCents) * 100) : 0;
+          const envPct = Math.max(0, 100 - cashPct);
+          const isLocked = b.status === 'VERIFIED_LOCKED' || b.status === 'POSTED_TO_FINANCE';
+          const isSelected = b.id === state.selectedBatchId;
+
+          const varianceHtml = st.varianceCents === 0
+            ? '<span class="tag tag-success tabular">$0.00 Balanced</span>'
+            : '<span class="tag tag-danger tabular">' + esc(fmtSignedMoney(st.varianceCents)) + ' Variance</span>';
+
+          const counter1 = resolveCounterLabel(b.primaryCounterUserId);
+          const counter2 = b.secondaryVerifierUserId ? resolveCounterLabel(b.secondaryVerifierUserId) : 'Awaiting 2nd Verifier';
+
+          const editBtnText = b.status === 'PENDING_SECOND_VERIFIER' ? 'Verify' : 'Edit';
+
+          return (
+            '<tr data-batch-row="' + esc(b.id) + '" class="' + (isSelected ? 'is-selected' : '') + '">' +
+              '<th scope="row">' +
+                '<button type="button" class="primary-id-link tabular" data-select-batch="' + esc(b.id) + '" data-record-code="' + esc(b.batchNumber) + '">' +
+                  '<i class="fas fa-receipt" aria-hidden="true"></i>' +
+                  '<span>' + esc(b.batchNumber) + '</span>' +
+                '</button>' +
+                '<div class="cell-sub tabular">' + esc(b.collectionDate) + ' · ' + esc(SOURCE_LABELS[b.sourceType] || b.sourceType) + '</div>' +
+                '<div class="cell-sub">' + esc(locName) + '</div>' +
+              '</th>' +
+              '<td>' +
+                '<div style="font-weight:600;" class="tabular">' + esc(fund ? fund.fundCode : 'FUND-GEN-01') + '</div>' +
+                '<div class="cell-sub">' + esc(fund ? fund.name : 'General Operating') + '</div>' +
+              '</td>' +
+              '<td>' +
+                '<div class="tabular" style="font-weight:600;">' + esc(fmtMoney(fromCents(st.looseCents))) + ' cash · ' + esc(fmtMoney(fromCents(st.envCents))) + ' env</div>' +
+                '<div class="mini-split-bar" aria-hidden="true">' +
+                  '<div class="mini-split-cash" style="width:' + cashPct + '%;"></div>' +
+                  '<div class="mini-split-env" style="width:' + envPct + '%;"></div>' +
+                '</div>' +
+                '<div class="cell-sub tabular">' + st.envCount + ' numbered envelopes</div>' +
+              '</td>' +
+              '<td>' +
+                '<div class="tabular" style="font-weight:700;">' + esc(fmtMoney(b.countedTotalAmount, b.currencyCode)) + '</div>' +
+                '<div class="cell-sub tabular">Expected ' + esc(fmtMoney(b.expectedControlTotal, b.currencyCode)) + '</div>' +
+                '<div style="margin-top:4px;">' + varianceHtml + '</div>' +
+              '</td>' +
+              '<td>' +
+                '<span class="tag ' + meta.tag + '">' + esc(meta.label) + '</span>' +
+                '<div class="cell-sub">1st: ' + esc(counter1) + '</div>' +
+                '<div class="cell-sub">2nd: ' + esc(counter2) + (b.journalEntryId ? ' · GL Posted' : '') + '</div>' +
+              '</td>' +
+              '<td>' +
+                '<div class="row-actions">' +
+                  '<button type="button" class="btn sm" data-edit-batch="' + esc(b.id) + '">' +
+                    '<i class="fas fa-edit mr-1" aria-hidden="true"></i><span>' + esc(editBtnText) + '</span>' +
+                  '</button>' +
+                  '<button type="button" class="btn sm icon-only danger-ghost" data-delete-batch="' + esc(b.id) + '" ' +
+                    (isLocked ? 'disabled title="Audit-locked offering batches cannot be deleted"' : 'title="Delete" aria-label="Delete"') + '>' +
+                    '<i class="fas fa-trash-alt" aria-hidden="true"></i>' +
+                  '</button>' +
+                '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function renderInspector() {
+        const b = state.batches.find(function (x) { return x.id === state.selectedBatchId; }) || state.batches[0];
+        const titleEl = document.getElementById('inspectorBatchTitle');
+        const subEl = document.getElementById('inspectorBatchSub');
+        const badgeEl = document.getElementById('inspectorStatusBadge');
+        const gateAlert = document.getElementById('inspectorGateAlert');
+        const gateMsg = document.getElementById('inspectorGateMsg');
+        const btnVerify = document.getElementById('btnInspectorVerifyLock');
+        const btnPost = document.getElementById('btnInspectorPostFinance');
+        const btnSwitchB = document.getElementById('btnInspectorSwitchCounterB');
+        const envList = document.getElementById('inspEnvelopeList');
+
+        if (!b) {
+          titleEl.textContent = 'Batch Inspector';
+          subEl.textContent = 'No batch selected';
+          badgeEl.className = 'tag tag-neutral';
+          badgeEl.textContent = 'Empty';
+          btnVerify.style.display = 'none';
+          btnPost.style.display = 'none';
+          btnSwitchB.style.display = 'none';
+          envList.innerHTML = '<div class="cell-sub">Start a new offering batch to inspect envelopes.</div>';
+          return;
+        }
+
+        const st = getBatchEnvelopeStats(b);
+        const fund = getFundById(b.restrictedFundId);
+        const meta = STATUS_META[b.status] || { label: b.status, tag: 'tag-neutral' };
+
+        titleEl.textContent = b.batchNumber + ' Inspector';
+        subEl.textContent = b.collectionDate + ' · ' + (fund ? fund.fundCode : 'FUND-GEN-01') + ' · ' + getLocationName(b.campusLocationId);
+        badgeEl.className = 'tag ' + meta.tag;
+        badgeEl.textContent = meta.label;
+
+        document.getElementById('inspCounterA').textContent = resolveCounterLabel(b.primaryCounterUserId);
+        document.getElementById('inspCounterB').textContent = b.secondaryVerifierUserId ? resolveCounterLabel(b.secondaryVerifierUserId) : 'Pending Sign-Off';
+        document.getElementById('inspExpected').textContent = fmtMoney(b.expectedControlTotal, b.currencyCode);
+        document.getElementById('inspVariance').textContent = fmtMoney(b.countedTotalAmount, b.currencyCode) + ' (' + fmtSignedMoney(st.varianceCents) + ')';
+        document.getElementById('inspEnvelopeCountLabel').textContent = st.envCount + ' envelopes';
+
+        btnVerify.style.display = 'none';
+        btnPost.style.display = 'none';
+        btnSwitchB.style.display = 'none';
+
+        if (state.activeRole === 'CLERGY') {
+          gateAlert.className = 'gate-alert is-warn';
+          gateMsg.innerHTML = '<strong>Clergy View (CHM-016):</strong> Clergy cannot self-verify or alter cash batches, and individual donor amounts are masked below.';
+        } else if (b.status === 'POSTED_TO_FINANCE') {
+          gateAlert.className = 'gate-alert is-ok';
+          gateMsg.innerHTML = '<strong>Dual-Custody Complete &amp; Synced:</strong> Locked by ' + esc(resolveCounterLabel(b.secondaryVerifierUserId)) + ' and posted to #188 Gift Ledger &amp; <code>FinJournalEntry</code>.';
+        } else if (b.status === 'VERIFIED_LOCKED') {
+          gateAlert.className = 'gate-alert is-ok';
+          gateMsg.innerHTML = '<strong>Verified &amp; Locked:</strong> Independent two-counter sign-off recorded. Ready to post balanced journal entry to Finance &amp; #188.';
+          btnPost.style.display = 'inline-flex';
+        } else if (st.varianceCents !== 0) {
+          gateAlert.className = 'gate-alert is-danger';
+          gateMsg.innerHTML = '<strong>Lock Blocked (Variance ' + esc(fmtSignedMoney(st.varianceCents)) + '):</strong> Counted total must equal Expected Control Total before submitting or locking.';
+        } else if (b.status === 'OPEN_COUNTING') {
+          gateAlert.className = 'gate-alert is-warn';
+          gateMsg.innerHTML = '<strong>Open Counting:</strong> Totals balance ($0.00 variance). Click Edit to submit for Second Verifier sign-off.';
+        } else if (b.status === 'PENDING_SECOND_VERIFIER') {
+          if (isSameCounterIdentity(b.primaryCounterUserId, state.activeRole)) {
+            gateAlert.className = 'gate-alert is-danger';
+            gateMsg.innerHTML = '<strong>Self-Verification Blocked (CHM-014):</strong> <code>primaryCounterUserId == secondaryVerifierUserId</code>. Switch to Counter B to verify &amp; lock.';
+            btnVerify.style.display = 'inline-flex';
+            btnVerify.disabled = true;
+            btnSwitchB.style.display = 'inline-flex';
+          } else {
+            gateAlert.className = 'gate-alert is-ok';
+            gateMsg.innerHTML = '<strong>Ready for Independent Lock:</strong> Counted total matches control ($0.00 variance) and your identity differs from Primary Counter.';
+            btnVerify.style.display = 'inline-flex';
+            btnVerify.disabled = false;
+          }
+        }
+
+        // Envelope & Loose Plate breakdown
+        const itemsHtml = [];
+        itemsHtml.push(
+          '<div class="envelope-item is-loose">' +
+            '<div>' +
+              '<div style="font-weight:700;color:var(--warn);">Anonymous Loose Plate Cash</div>' +
+              '<div class="cell-sub">Attributed directly to ' + esc(fund ? fund.fundCode : 'FUND-GEN-01') + ' (No tax receipt)</div>' +
+            '</div>' +
+            '<div class="tabular" style="font-weight:700;color:var(--warn);">' + esc(fmtMoney(fromCents(st.looseCents))) + '</div>' +
+          '</div>'
+        );
+
+        if (st.lines.length > 0) {
+          st.lines.forEach(function (ln) {
+            const matchedMember = findCongregantByEnvelopeOrName(ln.envelopeNumber, ln.congregantName);
+            const isMasked = state.activeRole === 'CLERGY';
+            const amtHtml = isMasked
+              ? '<span class="tag tag-primary">Active Giver: Yes</span>'
+              : '<span class="tabular" style="font-weight:700;">' + esc(fmtMoney(ln.amount)) + '</span>';
+            const nameTrigger = matchedMember
+              ? '<button type="button" class="envelope-link" data-nav-congregant="' + esc(matchedMember.id) + '">' + esc(ln.congregantName || matchedMember.fullName) + '</button>'
+              : '<span style="font-weight:600;">' + esc(ln.congregantName || 'Numbered Envelope') + '</span>';
+
+            itemsHtml.push(
+              '<div class="envelope-item">' +
+                '<div>' +
+                  '<div><span class="tag tag-neutral tabular" style="margin-right:5px;">' + esc(ln.envelopeNumber || 'ENV') + '</span>' + nameTrigger + '</div>' +
+                  '<div class="cell-sub">' + esc(ln.tender || 'CHECK') + ' · ' + esc(ln.fundCode || (fund ? fund.fundCode : 'FUND-GEN-01')) + '</div>' +
+                '</div>' +
+                amtHtml +
+              '</div>'
+            );
+          });
+        } else {
+          itemsHtml.push(
+            '<div class="envelope-item">' +
+              '<div>' +
+                '<div style="font-weight:600;">' + st.envCount + ' Consolidated Numbered Envelopes</div>' +
+                '<div class="cell-sub">Attributed to #188 Donor Profiles &amp; ' + esc(fund ? fund.fundCode : 'FUND-GEN-01') + '</div>' +
+              '</div>' +
+              (state.activeRole === 'CLERGY'
+                ? '<span class="tag tag-primary">Aggregated</span>'
+                : '<span class="tabular" style="font-weight:700;">' + esc(fmtMoney(fromCents(st.envCents))) + '</span>') +
+            '</div>'
+          );
+        }
+
+        envList.innerHTML = itemsHtml.join('');
+      }
+
+      function renderSyncTabs() {
+        const isClergy = state.activeRole === 'CLERGY';
+
+        // 1. #188 Gift Ledger
+        document.getElementById('giftsSyncBody').innerHTML = state.gifts.map(function (g) {
+          const donorName = getDonorName(g.hardCreditDonorId);
+          const allocs = Array.isArray(g.fundAllocationsJson)
+            ? g.fundAllocationsJson.map(function (a) { return a.fundCode + (isClergy ? '' : ' (' + fmtMoney(a.amount) + ')'); }).join(' + ')
+            : 'FUND-GEN-01';
+          const tributeText = g.tributeType && g.tributeType !== 'NONE'
+            ? g.tributeType.replace(/_/g, ' ') + ': ' + (g.tributeHonoreeName || '')
+            : 'Standard Tithe / Offering';
+          return (
+            '<tr>' +
+              '<th scope="row"><div class="tabular" style="font-weight:700;">' + esc(g.giftNumber) + '</div><div class="cell-sub tabular">' + esc(String(g.receivedAt || '').slice(0, 10)) + '</div></th>' +
+              '<td><div style="font-weight:600;">' + esc(donorName) + '</div><div class="cell-sub">' + (g.isAnonymous ? 'Anonymous' : 'Hard Credit') + '</div></td>' +
+              '<td><div>' + esc(g.tenderType) + '</div><div class="cell-sub">' + esc(tributeText) + '</div></td>' +
+              '<td>' +
+                (isClergy
+                  ? '<span class="tag tag-primary">Active Giver: Yes (Amount Masked)</span>'
+                  : '<div class="tabular" style="font-weight:700;">' + esc(fmtMoney(g.grossAmount, g.currencyCode)) + '</div><div class="cell-sub tabular">Deductible: ' + esc(fmtMoney(g.taxDeductibleAmount)) + '</div>') +
+                '<div class="cell-sub">' + esc(allocs) + '</div>' +
+              '</td>' +
+              '<td>' +
+                '<span class="tag ' + (g.glPostingStatus === 'POSTED_TO_GL' ? 'tag-success' : 'tag-warning') + '">' + esc(g.glPostingStatus) + '</span>' +
+                '<div class="cell-sub">' + esc(g.acknowledgmentStatus) + '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        // 2. Tax Receipts
+        document.getElementById('receiptsSyncBody').innerHTML = state.receipts.map(function (r) {
+          return (
+            '<tr>' +
+              '<th scope="row"><div class="tabular" style="font-weight:700;">' + esc(r.receiptSequenceNumber) + '</div><div class="cell-sub">Tax Year ' + esc(r.taxYear) + '</div></th>' +
+              '<td style="font-weight:600;">' + esc(r.legalDonorNameSnapshot) + '</td>' +
+              '<td><div>' + esc(r.receiptScope) + '</div><div class="cell-sub">' + esc(r.taxJurisdiction) + '</div></td>' +
+              '<td class="tabular" style="font-weight:700;">' + (isClergy ? '<span class="tag tag-primary">Masked (CHM-016)</span>' : esc(fmtMoney(r.eligibleTaxDeductibleTotal))) + '</td>' +
+              '<td><span class="tag tag-success"><i class="fas fa-lock" aria-hidden="true"></i> ' + esc(r.status) + '</span></td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        // 3. GL Journals & Online Payments
+        document.getElementById('glEntryCountTag').textContent = state.journals.length + ' posted';
+        document.getElementById('glJournalsFeed').innerHTML = state.journals.map(function (j) {
+          return (
+            '<div class="sync-feed-row">' +
+              '<div>' +
+                '<div style="font-weight:600;">' + esc(j.description) + '</div>' +
+                '<div class="cell-sub tabular">Entry Date: ' + esc(j.entryDate) + '</div>' +
+              '</div>' +
+              '<span class="tag tag-success">' + esc(j.status) + '</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        document.getElementById('paymentIntentCountTag').textContent = state.payments.length + ' intents';
+        document.getElementById('paymentIntentsFeed').innerHTML = state.payments.map(function (p) {
+          const isInbound = p.direction === 'INBOUND_COLLECTION';
+          return (
+            '<div class="sync-feed-row">' +
+              '<div>' +
+                '<div style="font-weight:600;">' + esc(p.payeeName) + '</div>' +
+                '<div class="cell-sub tabular">' + esc(p.providerRef) + ' · ' + esc(isInbound ? 'Inbound Online Tithe' : 'Outbound AP Payout') + '</div>' +
+              '</div>' +
+              '<div style="text-align:right;">' +
+                '<div class="tabular" style="font-weight:700;">' + esc(fmtMoney(p.amount, p.currencyCode)) + '</div>' +
+                '<span class="tag ' + (p.status === 'SETTLED' ? 'tag-success' : 'tag-warning') + '">' + esc(p.status) + '</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        // 4. Redacted Benevolence AP Bills
+        document.getElementById('benevolenceBillsBody').innerHTML = state.bills.map(function (bill) {
+          const vendor = getVendorName(bill.supplierId, bill.vendorNumber);
+          const isPending = bill.approvalStatus === 'PENDING' || bill.status === 'PENDING_APPROVAL';
+          const statusTag = bill.paymentStatus === 'PAID'
+            ? 'tag-success'
+            : (bill.approvalStatus === 'APPROVED' ? 'tag-info' : 'tag-warning');
+          return (
+            '<tr>' +
+              '<th scope="row"><div class="tabular" style="font-weight:700;">' + esc(bill.billNumber) + '</div><div class="cell-sub tabular">Ref: ' + esc(bill.poNumber) + '</div></th>' +
+              '<td><div style="font-weight:600;">' + esc(vendor) + '</div><div class="cell-sub tabular">' + esc(bill.vendorNumber || 'VND') + '</div></td>' +
+              '<td><div>' + esc(bill.category) + '</div><div class="cell-sub tabular">Due ' + esc(bill.dueDate) + '</div></td>' +
+              '<td class="tabular" style="font-weight:700;">' + esc(fmtMoney(bill.totalAmount)) + '</td>' +
+              '<td>' +
+                '<div class="row-actions">' +
+                  '<span class="tag ' + statusTag + '">' + esc(bill.status) + '</span>' +
+                  (isPending && !isClergy
+                    ? '<button type="button" class="btn xs primary" data-approve-bill="' + esc(bill.id) + '" style="color: #ffffff !important;">Approve Bill</button>'
+                    : '') +
+                '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function renderTableAndInspector() {
+        renderActiveFilterTags();
+        renderBatchTable();
+        renderInspector();
+      }
+
+      function renderAll() {
+        renderHeroAndFunds();
+        renderTableAndInspector();
+        renderSyncTabs();
+      }
+
+      // Confirmation Dialog Helper (Never uses native alert/confirm/prompt)
+      function openConfirmDialog(opts) {
+        document.getElementById('confirmDialogTitle').textContent = opts.title || 'Confirm Action';
+        document.getElementById('confirmDialogMessage').textContent = opts.message || '';
+        const okBtn = document.getElementById('rapiderConfirmOkBtn');
+        okBtn.textContent = opts.okText || 'Confirm';
+        okBtn.className = 'btn ' + (opts.isDanger === false ? 'primary' : 'danger');
+        okBtn.style.setProperty('color', '#ffffff', 'important');
+        state.pendingConfirmFn = opts.onConfirm;
+        const dlg = document.getElementById('confirmDialog');
+        if (typeof dlg.showModal === 'function') dlg.showModal();
+      }
+
+      // Modal Envelope Editor Helpers
+      function renderModalEnvelopeRows() {
+        const container = document.getElementById('envelopeEditorRows');
+        const fundOptions = state.funds.map(function (f) {
+          return '<option value="' + esc(f.fundCode) + '">' + esc(f.fundCode) + '</option>';
+        }).join('');
+
+        container.innerHTML = state.modalEnvelopeRows.map(function (row, idx) {
+          return (
+            '<div class="envelope-editor-row" data-env-idx="' + idx + '">' +
+              '<input type="text" data-env-field="envelopeNumber" value="' + esc(row.envelopeNumber || '') + '" placeholder="ENV-1042" aria-label="Envelope number" />' +
+              '<input type="text" data-env-field="congregantName" value="' + esc(row.congregantName || '') + '" placeholder="Donor or Household Name" aria-label="Donor name" />' +
+              '<select data-env-field="tender" aria-label="Tender">' +
+                '<option value="CHECK"' + (row.tender === 'CHECK' ? ' selected' : '') + '>CHECK</option>' +
+                '<option value="CASH_ENVELOPE"' + (row.tender === 'CASH_ENVELOPE' ? ' selected' : '') + '>CASH_ENVELOPE</option>' +
+                '<option value="MIXED_CHECK_CASH"' + (row.tender === 'MIXED_CHECK_CASH' ? ' selected' : '') + '>MIXED</option>' +
+              '</select>' +
+              '<input type="number" step="0.01" min="0" data-env-field="amount" value="' + esc(row.amount != null ? row.amount : 0) + '" aria-label="Envelope amount" />' +
+              '<select data-env-field="fundCode" aria-label="Fund code">' + fundOptions + '</select>' +
+              '<button type="button" class="btn xs icon-only danger-ghost" data-remove-env="' + idx + '" aria-label="Remove envelope line">' +
+                '<i class="fas fa-trash-alt" aria-hidden="true"></i>' +
+              '</button>' +
+            '</div>'
+          );
+        }).join('');
+
+        container.querySelectorAll('.envelope-editor-row').forEach(function (el, idx) {
+          const sel = el.querySelector('[data-env-field="fundCode"]');
+          if (sel && state.modalEnvelopeRows[idx] && state.modalEnvelopeRows[idx].fundCode) {
+            sel.value = state.modalEnvelopeRows[idx].fundCode;
+          }
+        });
+
+        recomputeModalTotals();
+      }
+
+      function recomputeModalTotals() {
+        const looseCents = toCents(document.getElementById('batchLooseCashInput').value);
+        const expectedCents = toCents(document.getElementById('batchExpectedInput').value);
+        const envCents = state.modalEnvelopeRows.reduce(function (acc, r) { return acc + toCents(r.amount); }, 0);
+        const countedCents = looseCents + envCents;
+        const varianceCents = countedCents - expectedCents;
+
+        document.getElementById('modalSummaryLoose').textContent = fmtMoney(fromCents(looseCents));
+        document.getElementById('modalSummaryEnv').textContent = fmtMoney(fromCents(envCents));
+        document.getElementById('modalSummaryCounted').textContent = fmtMoney(fromCents(countedCents));
+        const varEl = document.getElementById('modalSummaryVariance');
+        varEl.textContent = fmtSignedMoney(varianceCents);
+        varEl.style.color = varianceCents === 0 ? 'var(--ok)' : 'var(--danger)';
+      }
+
+      function openBatchModal(batchToEdit) {
+        const modal = document.getElementById('batchModal');
+        const title = document.getElementById('batchModalTitle');
+        state.editingBatchId = batchToEdit ? batchToEdit.id : null;
+
+        if (batchToEdit) {
+          title.textContent = 'Count & Reconcile ' + batchToEdit.batchNumber;
+          document.getElementById('batchNumberInput').value = batchToEdit.batchNumber || '';
+          document.getElementById('batchDateInput').value = batchToEdit.collectionDate || '2026-11-30';
+          document.getElementById('batchSourceInput').value = batchToEdit.sourceType || 'WEEKEND_PLATE_ENVELOPE';
+          document.getElementById('batchCampusInput').value = batchToEdit.campusLocationId || (state.locations[0] ? state.locations[0].id : '');
+          document.getElementById('batchFundInput').value = batchToEdit.restrictedFundId || (state.funds[0] ? state.funds[0].id : '');
+          document.getElementById('batchExpectedInput').value = String(batchToEdit.expectedControlTotal || 0);
+          document.getElementById('batchLooseCashInput').value = String(batchToEdit.looseCashAmount || 0);
+
+          const envJson = batchToEdit.envelopeLinesJson || {};
+          if (Array.isArray(envJson.sampleLines) && envJson.sampleLines.length > 0) {
+            state.modalEnvelopeRows = envJson.sampleLines.map(function (ln) { return Object.assign({}, ln); });
+          } else {
+            const fund = getFundById(batchToEdit.restrictedFundId);
+            const envAmt = fromCents(Math.max(0, toCents(batchToEdit.countedTotalAmount) - toCents(batchToEdit.looseCashAmount)));
+            state.modalEnvelopeRows = [{
+              envelopeNumber: 'ENV-CONSOLIDATED',
+              congregantName: (envJson.envelopeCount || 1) + ' Numbered Envelopes',
+              tender: 'MIXED_CHECK_CASH',
+              amount: envAmt,
+              fundCode: fund ? fund.fundCode : 'FUND-GEN-01'
+            }];
+          }
+        } else {
+          const nextSeq = 44 + state.batches.length;
+          title.textContent = 'Count New Offering Batch';
+          document.getElementById('batchNumberInput').value = 'BAT-2026-' + nextSeq;
+          document.getElementById('batchDateInput').value = '2026-11-30';
+          document.getElementById('batchSourceInput').value = 'WEEKEND_PLATE_ENVELOPE';
+          document.getElementById('batchCampusInput').value = state.locations[0] ? state.locations[0].id : '';
+          document.getElementById('batchFundInput').value = state.funds[0] ? state.funds[0].id : '';
+          document.getElementById('batchExpectedInput').value = '1500.00';
+          document.getElementById('batchLooseCashInput').value = '250.00';
+          state.modalEnvelopeRows = [
+            { envelopeNumber: 'ENV-1042', congregantName: 'Sarah & David Miller', tender: 'CHECK', amount: 1250, fundCode: 'FUND-GEN-01' }
+          ];
+        }
+
+        renderModalEnvelopeRows();
+        if (typeof modal.showModal === 'function') modal.showModal();
+      }
+
+      async function verifyAndLockBatch(batch) {
+        const st = getBatchEnvelopeStats(batch);
+        if (isSameCounterIdentity(batch.primaryCounterUserId, state.activeRole)) {
+          showToast('Dual-custody block: Switch to Counter B to verify a batch counted by Counter A.');
+          return;
+        }
+        if (st.varianceCents !== 0) {
+          showToast('Lock blocked: Variance must be $0.00 before verifying.');
+          return;
+        }
+
+        const verifierId = getCounterActorId(state.activeRole === 'COUNTER_B' ? 'COUNTER_B' : 'COUNTER_A');
+        const verifiedAt = new Date().toISOString();
+        const nextVersion = Number(batch.version || 1) + 1;
+        const prev = state.batches.slice();
+
+        state.batches = state.batches.map(function (b) {
+          return b.id === batch.id
+            ? Object.assign({}, b, { secondaryVerifierUserId: verifierId, verifiedAt: verifiedAt, status: 'VERIFIED_LOCKED', version: nextVersion })
+            : b;
+        });
+        renderAll();
+
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            await window.rapiderApi.updateById('IndGivingBatch', batch.id, {
+              secondaryVerifierUserId: verifierId,
+              verifiedAt: verifiedAt,
+              status: 'VERIFIED_LOCKED',
+              version: nextVersion
+            });
+            clearSwrCache('IndGivingBatch');
+            if (typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'IndGivingBatch', id: batch.id });
+            }
+          }
+          showToast('Verified & locked ' + batch.batchNumber + ' cleanly');
+        } catch (err) {
+          state.batches = prev;
+          renderAll();
+          showToast('Verification failed: ' + (err && err.message ? err.message : 'error'));
+        }
+      }
+
+      async function postBatchToFinance(batch) {
+        const fund = getFundById(batch.restrictedFundId);
+        const entryDate = new Date().toISOString().slice(0, 10);
+        const desc = 'GL Posting — ' + (SOURCE_LABELS[batch.sourceType] || 'Offering') + ' Batch ' + batch.batchNumber + ' (' + fmtMoney(batch.countedTotalAmount) + ' ' + (fund ? fund.fundCode : '') + ')';
+        const nextVersion = Number(batch.version || 1) + 1;
+        const prevBatches = state.batches.slice();
+
+        const newGl = {
+          id: 'gl-' + Date.now(),
+          entryDate: entryDate,
+          description: desc,
+          status: 'POSTED'
+        };
+
+        state.journals.unshift(newGl);
+        state.batches = state.batches.map(function (b) {
+          return b.id === batch.id
+            ? Object.assign({}, b, { journalEntryId: newGl.id, status: 'POSTED_TO_FINANCE', version: nextVersion })
+            : b;
+        });
+        renderAll();
+
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+            const glCreated = await window.rapiderApi.create('FinJournalEntry', {
+              entryDate: entryDate,
+              description: desc,
+              status: 'POSTED'
+            });
+            if (glCreated && glCreated.id) newGl.id = glCreated.id;
+            clearSwrCache('FinJournalEntry');
+          }
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            await window.rapiderApi.updateById('IndGivingBatch', batch.id, {
+              status: 'POSTED_TO_FINANCE',
+              version: nextVersion
+            });
+            clearSwrCache('IndGivingBatch');
+          }
+          showToast('Posted ' + batch.batchNumber + ' to Finance & #188');
+        } catch (err) {
+          state.batches = prevBatches;
+          renderAll();
+          showToast('Finance sync failed: ' + (err && err.message ? err.message : 'error'));
+        }
+      }
+
+      async function approveBenevolenceBill(bill) {
+        const prev = state.bills.slice();
+        state.bills = state.bills.map(function (it) {
+          return it.id === bill.id
+            ? Object.assign({}, it, { status: 'APPROVED', approvalStatus: 'APPROVED', paymentStatus: 'SCHEDULED' })
+            : it;
+        });
+        renderSyncTabs();
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            await window.rapiderApi.updateById('FinSupplierBill', bill.id, {
+              status: 'APPROVED',
+              approvalStatus: 'APPROVED',
+              paymentStatus: 'SCHEDULED'
+            });
+            clearSwrCache('FinSupplierBill');
+          }
+          showToast('Approved direct-to-vendor bill ' + bill.billNumber);
+        } catch (err) {
+          state.bills = prev;
+          renderSyncTabs();
+          showToast('Approval failed: ' + (err && err.message ? err.message : 'error'));
+        }
+      }
+
+      function switchSyncTab(tabBtn) {
+        if (!tabBtn) return;
+        const tablist = tabBtn.closest('[role="tablist"]');
+        const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+        const panelMap = {
+          gifts: 'panelGifts',
+          receipts: 'panelReceipts',
+          glpayments: 'panelGlPayments',
+          benevolence: 'panelBenevolence'
+        };
+        const chosenKey = tabBtn.getAttribute('data-sync-tab');
+        state.activeSyncTab = chosenKey;
+
+        tabs.forEach(function (t) {
+          const isSel = t === tabBtn;
+          t.setAttribute('aria-selected', isSel ? 'true' : 'false');
+          t.toggleAttribute('focusgroupstart', isSel);
+          const pId = panelMap[t.getAttribute('data-sync-tab')];
+          const panelEl = pId ? document.getElementById(pId) : null;
+          if (panelEl) {
+            if (isSel) {
+              panelEl.removeAttribute('hidden');
+              panelEl.setAttribute('tabindex', '0');
+            } else {
+              panelEl.setAttribute('hidden', 'until-found');
+              panelEl.removeAttribute('tabindex');
+            }
+          }
+        });
+        if (typeof tabBtn.scrollIntoView === 'function') {
+          try { tabBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (_) {}
+        }
+      }
+
+      function runGroundedAiQuery(promptText) {
+        const q = (promptText || '').trim().toLowerCase();
+        const box = document.getElementById('aiResponseBox');
+        const bat43 = state.batches.find(function (b) { return b.batchNumber === 'BAT-2026-43'; });
+        const benFund = state.funds.find(function (f) { return f.fundCode === 'FUND-BEN-02'; });
+        const benBills = state.bills.filter(function (b) { return String(b.billNumber || '').indexOf('BILL-BEN') === 0; });
+        const pendingBatches = state.batches.filter(function (b) { return b.status === 'PENDING_SECOND_VERIFIER'; });
+
+        let out = '';
+        if (q.indexOf('43') !== -1 || q.indexOf('variance') !== -1 || q.indexOf('benevolence') !== -1 || q.indexOf('fund-ben') !== -1) {
+          const st43 = bat43 ? getBatchEnvelopeStats(bat43) : { countedCents: 365000, expectedCents: 380000, varianceCents: -15000 };
+          const benTotal = benBills.reduce(function (a, b) { return a + toCents(b.totalAmount); }, 0);
+          out = [
+            'Grounded Stewardship Reconciliation Summary (IndGivingBatch, IndRestrictedFund, FinSupplierBill):',
+            '',
+            '1. Open Batch Variance — ' + (bat43 ? bat43.batchNumber : 'BAT-2026-43') + ':',
+            '   • Expected Control: ' + fmtMoney(fromCents(st43.expectedCents)) + ' | Counted: ' + fmtMoney(fromCents(st43.countedCents)) + ' | Variance: ' + fmtSignedMoney(st43.varianceCents),
+            '   • Action Required: Recount Zakat envelopes against deposit slip before submitting to Counter B (lock blocked while variance != $0.00).',
+            '',
+            '2. Benevolence Fund (FUND-BEN-02) vs Direct-to-Vendor Payouts (CHM-015):',
+            '   • Fund Contributed: ' + (benFund ? fmtMoney(benFund.totalContributedAmt) : '$28,400.00') + ' | Available Balance: ' + (benFund ? fmtMoney(benFund.availableRestrictedBalance) : '$9,150.00'),
+            '   • Active Benevolence Bills: ' + benBills.map(function (b) { return b.billNumber + ' (' + fmtMoney(b.totalAmount) + ' · ' + b.status + ')'; }).join('; '),
+            '   • Total Queued/Approved Aid: ' + fmtMoney(fromCents(benTotal)) + ' (Zero CLERGY_CONFIDENTIAL notes exposed).'
+          ].join('\n');
+        } else if (q.indexOf('pending') !== -1 || q.indexOf('verifier') !== -1 || q.indexOf('second') !== -1) {
+          out = [
+            'Dual-Custody Second-Verifier Queue (CHM-014):',
+            '',
+            '• Awaiting 2nd Verifier (' + pendingBatches.length + '): ' + (pendingBatches.length ? pendingBatches.map(function (b) {
+              return b.batchNumber + ' (' + fmtMoney(b.countedTotalAmount) + ', counted by ' + resolveCounterLabel(b.primaryCounterUserId) + ')';
+            }).join('; ') : 'None'),
+            '• Verified Locked (Ready for GL Sync): ' + state.batches.filter(function (b) { return b.status === 'VERIFIED_LOCKED'; }).map(function (b) { return b.batchNumber; }).join(', ')
+          ].join('\n');
+        } else {
+          let totalLoose = 0;
+          let totalEnv = 0;
+          state.batches.forEach(function (b) {
+            const s = getBatchEnvelopeStats(b);
+            totalLoose += s.looseCents;
+            totalEnv += s.envCents;
+          });
+          out = [
+            'Loose Cash vs. Attributed Envelope Breakdown (CHM-022):',
+            '',
+            '• Total Counted Across ' + state.batches.length + ' Batches: ' + fmtMoney(fromCents(totalLoose + totalEnv)),
+            '• Anonymous Loose Plate Cash: ' + fmtMoney(fromCents(totalLoose)) + ' (posted directly to fund dimensions without tax receipts)',
+            '• Numbered Tithe Envelopes & Checks: ' + fmtMoney(fromCents(totalEnv)) + ' (attributed to #188 IndDonorProfile & IndTaxReceipt)',
+            '• Privacy Guardrail: Zero CLERGY_CONFIDENTIAL pastoral records accessed.'
+          ].join('\n');
+        }
+
+        box.textContent = out;
+      }
+
+      function setupDialogLightDismiss() {
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          const outside = function (e, dialog) {
+            const r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          document.querySelectorAll('dialog[closedby="any"]').forEach(function (dlg) {
+            let pressedOutside = false;
+            dlg.addEventListener('pointerdown', function (e) { pressedOutside = outside(e, dlg); });
+            dlg.addEventListener('pointerup', function (e) { if (pressedOutside && outside(e, dlg)) dlg.close(); });
+          });
+        }
+      }
+
+      function bindEvents() {
+        setupDialogLightDismiss();
+
+        // Active Counter & Role Switcher
+        document.getElementById('counterIdentitySwitch').addEventListener('click', function (ev) {
+          const btn = ev.target.closest('[data-counter-role]');
+          if (!btn) return;
+          state.activeRole = btn.getAttribute('data-counter-role');
+          document.querySelectorAll('[data-counter-role]').forEach(function (el) {
+            el.classList.toggle('active', el === btn);
+          });
+          renderAll();
+        });
+
+        // Fund tile quick filter
+        document.getElementById('fundBalancesGrid').addEventListener('click', function (ev) {
+          const tile = ev.target.closest('[data-fund-tile]');
+          if (!tile) return;
+          const fid = tile.getAttribute('data-fund-tile');
+          state.fundFilter = state.fundFilter === fid ? 'ALL' : fid;
+          document.getElementById('filterFund').value = state.fundFilter;
+          renderHeroAndFunds();
+          renderTableAndInspector();
+        });
+
+        // Status filter pills
+        document.getElementById('statusPillsRow').addEventListener('click', function (ev) {
+          const btn = ev.target.closest('[data-status-pill]');
+          if (!btn) return;
+          state.statusFilter = btn.getAttribute('data-status-pill');
+          document.querySelectorAll('[data-status-pill]').forEach(function (el) {
+            el.classList.toggle('active', el === btn);
+          });
+          renderTableAndInspector();
+        });
+
+        // Search & Filter inputs
+        document.getElementById('searchInput').addEventListener('input', function (ev) {
+          state.searchTerm = ev.target.value || '';
+          renderTableAndInspector();
+        });
+        document.getElementById('filterSourceType').addEventListener('change', function (ev) {
+          state.sourceFilter = ev.target.value || 'ALL';
+          renderTableAndInspector();
+        });
+        document.getElementById('filterCampus').addEventListener('change', function (ev) {
+          state.campusFilter = ev.target.value || 'ALL';
+          renderTableAndInspector();
+        });
+        document.getElementById('filterFund').addEventListener('change', function (ev) {
+          state.fundFilter = ev.target.value || 'ALL';
+          renderHeroAndFunds();
+          renderTableAndInspector();
+        });
+
+        // Active Filter Chips & Clear All
+        document.getElementById('activeFilterTagsBar').addEventListener('click', function (ev) {
+          const rm = ev.target.closest('[data-clear-chip]');
+          if (rm) {
+            const key = rm.getAttribute('data-clear-chip');
+            if (key === 'search') { state.searchTerm = ''; document.getElementById('searchInput').value = ''; }
+            if (key === 'status') {
+              state.statusFilter = 'ALL';
+              document.querySelectorAll('[data-status-pill]').forEach(function (el) {
+                el.classList.toggle('active', el.getAttribute('data-status-pill') === 'ALL');
+              });
+            }
+            if (key === 'source') { state.sourceFilter = 'ALL'; document.getElementById('filterSourceType').value = 'ALL'; }
+            if (key === 'campus') { state.campusFilter = 'ALL'; document.getElementById('filterCampus').value = 'ALL'; }
+            if (key === 'fund') { state.fundFilter = 'ALL'; document.getElementById('filterFund').value = 'ALL'; renderHeroAndFunds(); }
+            renderTableAndInspector();
+            return;
+          }
+          if (ev.target.closest('#btnClearAllFilters')) {
+            clearAllFilters();
+          }
+        });
+
+        document.getElementById('btnEmptyClearFilters').addEventListener('click', clearAllFilters);
+        document.getElementById('btnNewBatch').addEventListener('click', function () { openBatchModal(null); });
+        document.getElementById('btnEmptyStartBatch').addEventListener('click', function () { openBatchModal(null); });
+
+        // Batch Table Interactions (Row select, Edit/Verify, Delete)
+        document.getElementById('batchTableBody').addEventListener('click', function (ev) {
+          const editBtn = ev.target.closest('[data-edit-batch]');
+          if (editBtn) {
+            const id = editBtn.getAttribute('data-edit-batch');
+            const batch = state.batches.find(function (b) { return b.id === id; });
+            if (batch) {
+              state.selectedBatchId = batch.id;
+              renderTableAndInspector();
+              openBatchModal(batch);
+            }
+            return;
+          }
+
+          const delBtn = ev.target.closest('[data-delete-batch]');
+          if (delBtn) {
+            if (delBtn.disabled) return;
+            const id = delBtn.getAttribute('data-delete-batch');
+            const batch = state.batches.find(function (b) { return b.id === id; });
+            if (!batch) return;
+            openConfirmDialog({
+              title: 'Delete Offering Batch',
+              message: 'Are you sure you want to delete unverified offering batch "' + batch.batchNumber + '"? Verified or posted batches remain audit-locked.',
+              okText: 'Delete Batch',
+              isDanger: true,
+              onConfirm: async function () {
+                const prev = state.batches.slice();
+                state.batches = state.batches.filter(function (b) { return b.id !== id; });
+                if (state.selectedBatchId === id) {
+                  state.selectedBatchId = state.batches[0] ? state.batches[0].id : null;
+                }
+                renderAll();
+                try {
+                  if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+                    await window.rapiderApi.deleteById('IndGivingBatch', id);
+                    clearSwrCache('IndGivingBatch');
+                  }
+                  showToast('Deleted ' + batch.batchNumber);
+                } catch (err) {
+                  state.batches = prev;
+                  renderAll();
+                  showToast('Delete failed: ' + (err && err.message ? err.message : 'error'));
+                }
+              }
+            });
+            return;
+          }
+
+          const selTrigger = ev.target.closest('[data-select-batch]') || ev.target.closest('[data-batch-row]');
+          if (selTrigger) {
+            const id = selTrigger.getAttribute('data-select-batch') || selTrigger.getAttribute('data-batch-row');
+            if (id) {
+              state.selectedBatchId = id;
+              renderTableAndInspector();
+            }
+          }
+        });
+
+        // Inspector Actions
+        document.getElementById('btnInspectorVerifyLock').addEventListener('click', function () {
+          const b = state.batches.find(function (x) { return x.id === state.selectedBatchId; });
+          if (!b) return;
+          openConfirmDialog({
+            title: 'Verify & Lock Offering Batch',
+            message: 'Sign off as Counter B (Marcus Reid) on "' + b.batchNumber + '" for ' + fmtMoney(b.countedTotalAmount) + '? Locked batches cannot be edited or deleted.',
+            okText: 'Verify & Lock',
+            isDanger: false,
+            onConfirm: function () { return verifyAndLockBatch(b); }
+          });
+        });
+
+        document.getElementById('btnInspectorPostFinance').addEventListener('click', function () {
+          const b = state.batches.find(function (x) { return x.id === state.selectedBatchId; });
+          if (!b) return;
+          openConfirmDialog({
+            title: 'Post Batch to Finance & #188',
+            message: 'Generate a balanced FinJournalEntry and sync attributed envelopes for "' + b.batchNumber + '" (' + fmtMoney(b.countedTotalAmount) + ')?',
+            okText: 'Post to Finance',
+            isDanger: false,
+            onConfirm: function () { return postBatchToFinance(b); }
+          });
+        });
+
+        document.getElementById('btnInspectorSwitchCounterB').addEventListener('click', function () {
+          const bBtn = document.querySelector('[data-counter-role="COUNTER_B"]');
+          if (bBtn) bBtn.click();
+          showToast('Switched active session to Counter B · Marcus Reid');
+        });
+
+        document.getElementById('btnOpenCounterDrawer').addEventListener('click', function () {
+          const b = state.batches.find(function (x) { return x.id === state.selectedBatchId; });
+          if (window.rapiderApi && typeof window.rapiderApi.showPageDrawer === 'function') {
+            window.rapiderApi.showPageDrawer({
+              route: 'giving-batch-drawer',
+              payload: { id: b ? b.id : null },
+              title: b ? ('Count / Verify ' + b.batchNumber) : 'Count Offering Batch',
+              placement: 'right',
+              width: '760px'
+            });
+            return;
+          }
+          if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function' && b) {
+            window.rapiderApi.navigate(['giving-batch-drawer', b.id]);
+            return;
+          }
+          openBatchModal(b || null);
+        });
+
+        // Envelope congregant path drilldown
+        document.getElementById('inspEnvelopeList').addEventListener('click', function (ev) {
+          const btn = ev.target.closest('[data-nav-congregant]');
+          if (!btn) return;
+          const memId = btn.getAttribute('data-nav-congregant');
+          if (!memId) return;
+          if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+            window.rapiderApi.navigate(['congregant-detail', memId]);
+          } else {
+            window.location.hash = '#/congregant-detail/' + encodeURIComponent(memId);
+          }
+        });
+
+        // Sync Tabs (Click, Keyboard Arrow/Home/End fallback, and beforematch for hidden=until-found)
+        const syncTablist = document.querySelector('.sync-tablist');
+        const syncTabs = Array.from(syncTablist.querySelectorAll('[role="tab"]'));
+        syncTablist.addEventListener('click', function (ev) {
+          const tab = ev.target.closest('[role="tab"]');
+          if (tab) switchSyncTab(tab);
+        });
+        syncTablist.addEventListener('keydown', function (ev) {
+          const idx = syncTabs.indexOf(document.activeElement);
+          if (idx === -1) return;
+          let nextIdx = -1;
+          if (ev.key === 'ArrowRight') nextIdx = (idx + 1) % syncTabs.length;
+          else if (ev.key === 'ArrowLeft') nextIdx = (idx - 1 + syncTabs.length) % syncTabs.length;
+          else if (ev.key === 'Home') nextIdx = 0;
+          else if (ev.key === 'End') nextIdx = syncTabs.length - 1;
+          if (nextIdx >= 0) {
+            ev.preventDefault();
+            syncTabs[nextIdx].focus();
+            switchSyncTab(syncTabs[nextIdx]);
+          }
+        });
+
+        ['panelGifts', 'panelReceipts', 'panelGlPayments', 'panelBenevolence'].forEach(function (pid) {
+          const pEl = document.getElementById(pid);
+          if (!pEl) return;
+          pEl.addEventListener('beforematch', function () {
+            const labelId = pEl.getAttribute('aria-labelledby');
+            const tabBtn = labelId ? document.getElementById(labelId) : null;
+            if (tabBtn) switchSyncTab(tabBtn);
+          });
+        });
+
+        // Benevolence Bill Approval
+        document.getElementById('benevolenceBillsBody').addEventListener('click', function (ev) {
+          const btn = ev.target.closest('[data-approve-bill]');
+          if (!btn) return;
+          const id = btn.getAttribute('data-approve-bill');
+          const bill = state.bills.find(function (x) { return x.id === id; });
+          if (!bill) return;
+          openConfirmDialog({
+            title: 'Approve Redacted Benevolence Bill',
+            message: 'Approve direct-to-vendor disbursement "' + bill.billNumber + '" for ' + fmtMoney(bill.totalAmount) + ' (' + bill.poNumber + ')?',
+            okText: 'Approve Disbursement',
+            isDanger: false,
+            onConfirm: function () { return approveBenevolenceBill(bill); }
+          });
+        });
+
+        // Batch Modal Envelope Editor & Submit
+        const batchModal = document.getElementById('batchModal');
+        document.getElementById('btnCloseBatchModal').addEventListener('click', function () { batchModal.close(); });
+        document.getElementById('btnCancelBatchModal').addEventListener('click', function () { batchModal.close(); });
+        document.getElementById('batchExpectedInput').addEventListener('input', recomputeModalTotals);
+        document.getElementById('batchLooseCashInput').addEventListener('input', recomputeModalTotals);
+
+        document.getElementById('btnAddEnvelopeRow').addEventListener('click', function () {
+          const fund = getFundById(document.getElementById('batchFundInput').value);
+          state.modalEnvelopeRows.push({
+            envelopeNumber: 'ENV-' + (1130 + state.modalEnvelopeRows.length),
+            congregantName: '',
+            tender: 'CHECK',
+            amount: 0,
+            fundCode: fund ? fund.fundCode : 'FUND-GEN-01'
+          });
+          renderModalEnvelopeRows();
+        });
+
+        document.getElementById('envelopeEditorRows').addEventListener('input', function (ev) {
+          const rowEl = ev.target.closest('[data-env-idx]');
+          if (!rowEl) return;
+          const idx = Number(rowEl.getAttribute('data-env-idx'));
+          const field = ev.target.getAttribute('data-env-field');
+          if (!field || !state.modalEnvelopeRows[idx]) return;
+          state.modalEnvelopeRows[idx][field] = field === 'amount' ? Number(ev.target.value || 0) : ev.target.value;
+          recomputeModalTotals();
+        });
+
+        document.getElementById('envelopeEditorRows').addEventListener('change', function (ev) {
+          const rowEl = ev.target.closest('[data-env-idx]');
+          if (!rowEl) return;
+          const idx = Number(rowEl.getAttribute('data-env-idx'));
+          const field = ev.target.getAttribute('data-env-field');
+          if (!field || !state.modalEnvelopeRows[idx]) return;
+          state.modalEnvelopeRows[idx][field] = ev.target.value;
+        });
+
+        document.getElementById('envelopeEditorRows').addEventListener('click', function (ev) {
+          const rm = ev.target.closest('[data-remove-env]');
+          if (!rm) return;
+          const idx = Number(rm.getAttribute('data-remove-env'));
+          state.modalEnvelopeRows.splice(idx, 1);
+          renderModalEnvelopeRows();
+        });
+
+        document.getElementById('batchForm').addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          const submitter = ev.submitter || document.getElementById('btnSubmitForVerifier');
+          const mode = submitter.getAttribute('data-submit-mode') || 'OPEN_COUNTING';
+          const origText = submitter.textContent;
+
+          const looseCents = toCents(document.getElementById('batchLooseCashInput').value);
+          const expectedCents = toCents(document.getElementById('batchExpectedInput').value);
+          const envCents = state.modalEnvelopeRows.reduce(function (acc, r) { return acc + toCents(r.amount); }, 0);
+          const countedCents = looseCents + envCents;
+
+          if (mode === 'PENDING_SECOND_VERIFIER' && countedCents !== expectedCents) {
+            showToast('Variance must be $0.00 before submitting for Second Verifier.');
+            return;
+          }
+
+          submitter.disabled = true;
+          submitter.textContent = 'Saving...';
+
+          try {
+            const batchNumber = document.getElementById('batchNumberInput').value.trim();
+            const collectionDate = document.getElementById('batchDateInput').value;
+            const sourceType = document.getElementById('batchSourceInput').value;
+            const campusLocationId = document.getElementById('batchCampusInput').value;
+            const restrictedFundId = document.getElementById('batchFundInput').value;
+            const actorId = getCounterActorId(state.activeRole === 'COUNTER_B' ? 'COUNTER_B' : 'COUNTER_A');
+            const envJson = {
+              envelopeCount: state.modalEnvelopeRows.length,
+              attributedEnvelopeTotal: fromCents(envCents),
+              sampleLines: state.modalEnvelopeRows.map(function (r) { return Object.assign({}, r); })
+            };
+
+            if (state.editingBatchId) {
+              const existing = state.batches.find(function (b) { return b.id === state.editingBatchId; });
+              if (!existing) return;
+              const nextVersion = Number(existing.version || 1) + 1;
+              const apiPatch = {
+                batchNumber: batchNumber,
+                collectionDate: collectionDate,
+                sourceType: sourceType,
+                expectedControlTotal: fromCents(expectedCents),
+                countedTotalAmount: fromCents(countedCents),
+                looseCashAmount: fromCents(looseCents),
+                envelopeLinesJson: envJson,
+                status: mode,
+                version: nextVersion
+              };
+              const localPatch = Object.assign({}, apiPatch, {
+                campusLocationId: campusLocationId,
+                restrictedFundId: restrictedFundId
+              });
+              state.batches = state.batches.map(function (b) {
+                return b.id === existing.id ? Object.assign({}, b, localPatch) : b;
+              });
+              state.selectedBatchId = existing.id;
+              renderAll();
+
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('IndGivingBatch', existing.id, apiPatch);
+                clearSwrCache('IndGivingBatch');
+                if (typeof window.rapiderApi.broadcast === 'function') {
+                  window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'IndGivingBatch', id: existing.id });
+                }
+              }
+              showToast('Updated ' + batchNumber);
+            } else {
+              const newId = 'bat-' + Date.now();
+              const apiCreate = {
+                batchNumber: batchNumber,
+                collectionDate: collectionDate,
+                sourceType: sourceType,
+                expectedControlTotal: fromCents(expectedCents),
+                countedTotalAmount: fromCents(countedCents),
+                looseCashAmount: fromCents(looseCents),
+                envelopeLinesJson: envJson,
+                currencyCode: 'USD',
+                primaryCounterUserId: actorId,
+                secondaryVerifierUserId: null,
+                verifiedAt: null,
+                status: mode,
+                version: 1
+              };
+              let saved = Object.assign({ id: newId, campusLocationId: campusLocationId, restrictedFundId: restrictedFundId, journalEntryId: null, isDeleted: false }, apiCreate);
+
+              if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+                const created = await window.rapiderApi.create('IndGivingBatch', apiCreate);
+                if (created && created.id) saved = Object.assign({}, saved, created);
+                clearSwrCache('IndGivingBatch');
+                if (typeof window.rapiderApi.broadcast === 'function') {
+                  window.rapiderApi.broadcast('RECORD_CREATED', { entity: 'IndGivingBatch', id: saved.id });
+                }
+              }
+              state.batches.unshift(saved);
+              state.selectedBatchId = saved.id;
+              renderAll();
+              showToast('Recorded ' + batchNumber);
+            }
+            batchModal.close();
+          } catch (err) {
+            showToast('Could not save batch: ' + (err && err.message ? err.message : 'error'));
+          } finally {
+            submitter.disabled = false;
+            submitter.textContent = origText;
+          }
+        });
+
+        // Confirm Dialog Events
+        const confirmDlg = document.getElementById('confirmDialog');
+        document.getElementById('btnCloseConfirmDialog').addEventListener('click', function () { confirmDlg.close(); });
+        document.getElementById('btnCancelConfirm').addEventListener('click', function () { confirmDlg.close(); });
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          const btn = document.getElementById('rapiderConfirmOkBtn');
+          const orig = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Processing...';
+          try {
+            if (typeof state.pendingConfirmFn === 'function') {
+              await state.pendingConfirmFn();
+            }
+            confirmDlg.close();
+          } finally {
+            state.pendingConfirmFn = null;
+            btn.disabled = false;
+            btn.textContent = orig;
+          }
+        });
+
+        // Ask Rapider Dialog Events
+        const aiDlg = document.getElementById('aiCopilotDialog');
+        document.getElementById('btnAskRapider').addEventListener('click', function () {
+          runGroundedAiQuery(document.getElementById('aiPromptInput').value);
+          if (typeof aiDlg.showModal === 'function') aiDlg.showModal();
+        });
+        document.getElementById('btnCloseAiCopilot').addEventListener('click', function () { aiDlg.close(); });
+        document.getElementById('btnCancelAiCopilot').addEventListener('click', function () { aiDlg.close(); });
+        document.querySelectorAll('[data-ai-preset]').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            const p = chip.getAttribute('data-ai-preset') || '';
+            document.getElementById('aiPromptInput').value = p;
+            runGroundedAiQuery(p);
+          });
+        });
+        document.getElementById('aiCopilotForm').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          const promptVal = document.getElementById('aiPromptInput').value;
+          runGroundedAiQuery(promptVal);
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              route: 'giving-batches',
+              prompt: promptVal
+            });
+          }
+        });
+
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          window.rapiderApi.on('RECORD_CREATED', loadData);
+          window.rapiderApi.on('RECORD_UPDATED', loadData);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        bindEvents();
+        loadData();
+      });
+    })();
+  </script>
+</body>
+</html>

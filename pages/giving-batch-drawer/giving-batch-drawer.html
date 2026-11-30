@@ -1,0 +1,3561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Count / Verify Plate Batch — Grace &amp; Shalom Church Management</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <script src="/assets/js/rapider-components.js" defer></script>
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5844cc;
+      --accent-soft: #f3f0ff;
+      --accent-soft-border: #dfd8fb;
+      --accent-ink: #53389e;
+      --surface-hero: #252840;
+      --hero-border: #323654;
+      --hero-ink: #ffffff;
+      --hero-muted: #c2c7e0;
+      --canvas: #f5f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #fafbfe;
+      --ink: #172137;
+      --ink-secondary: #344054;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --line-strong: #dfe3ed;
+      --ok: #1d7a5f;
+      --ok-bg: #e7f6f0;
+      --ok-border: #bfe5d7;
+      --warn: #b25e09;
+      --warn-bg: #fef3e2;
+      --warn-border: #f4d3a1;
+      --danger: #c42b3b;
+      --danger-bg: #fdebec;
+      --danger-border: #f3c4c9;
+      --info: #1d5fb8;
+      --info-bg: #ebf3fe;
+      --info-border: #c5dcfb;
+      --neutral: #4f5b72;
+      --neutral-bg: #eff1f6;
+      --radius-card: 14px;
+      --radius-tag: 5px;
+      --radius-btn: 9px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .mr-1 {
+      margin-right: 4px;
+    }
+
+    /* Shell & Pass-21 Collapsible Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+      transition: grid-template-columns 0.18s ease;
+    }
+
+    .shell.sidebar-collapsed {
+      grid-template-columns: 68px minmax(0, 1fr) !important;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+      width: 224px;
+      transition: width 0.18s ease, padding 0.18s ease, transform 0.2s ease;
+    }
+
+    .sidebar.sidebar-collapsed {
+      width: 68px;
+      padding: 16px 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 4px 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 4px;
+      border-radius: 9px;
+      cursor: pointer;
+      color: var(--ink);
+      text-align: left;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand:hover {
+      background: var(--surface-subtle);
+    }
+
+    .suite-icon-container {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      font-size: 14px;
+    }
+
+    .suite-expand-icon {
+      display: none;
+      font-size: 12px;
+    }
+
+    .sidebar.sidebar-collapsed .brand:hover .suite-icon {
+      display: none;
+    }
+
+    .sidebar.sidebar-collapsed .brand:hover .suite-expand-icon {
+      display: inline-block;
+    }
+
+    .suite-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-collapse-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+    }
+
+    .sidebar-collapse-btn:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+      background: var(--surface-subtle);
+    }
+
+    .sidebar.sidebar-collapsed .suite-title,
+    .sidebar.sidebar-collapsed .sidebar-collapse-btn,
+    .sidebar.sidebar-collapsed .nav-section-title,
+    .sidebar.sidebar-collapsed .sidebar-label,
+    .sidebar.sidebar-collapsed .sidebar-foot-text {
+      display: none !important;
+    }
+
+    .nav-section {
+      margin-bottom: 14px;
+    }
+
+    .nav-section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 4px 10px 6px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: #5b667d;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link i {
+      width: 16px;
+      text-align: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .sidebar.sidebar-collapsed .nav-link {
+      justify-content: center;
+      padding: 9px 6px;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 25;
+    }
+
+    main.ds-main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--canvas);
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 22px 28px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Breadcrumb & Quick Batch Switcher */
+    .crumb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: transparent;
+      border: 0;
+      padding: 4px 2px;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .back-btn:hover {
+      color: var(--accent-ink);
+    }
+
+    .batch-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .batch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .batch-pill:hover {
+      border-color: var(--accent);
+      background: var(--surface-subtle);
+    }
+
+    .batch-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .batch-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-warn { background: var(--warn); }
+    .dot-info { background: var(--info); }
+    .dot-primary { background: var(--accent); }
+    .dot-ok { background: var(--ok); }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: #c9d0df;
+    }
+
+    .btn:disabled {
+      opacity: 0.54;
+      cursor: not-allowed;
+    }
+
+    .btn.sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.xs {
+      height: 26px;
+      padding: 0 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    .btn.icon-only {
+      width: 34px;
+      padding: 0;
+    }
+
+    .btn.sm.icon-only {
+      width: 30px;
+      padding: 0;
+    }
+
+    .btn.quiet {
+      background: transparent;
+      border-color: var(--line);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff !important;
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger-ghost {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--danger);
+    }
+
+    .btn.danger-ghost:hover:not(:disabled) {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    /* Segmented Controls */
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-btn);
+      padding: 3px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    /* Semantic Tags (5px radius) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tag-primary { background: var(--accent-soft); color: var(--accent-ink); }
+    .tag-success { background: var(--ok-bg); color: var(--ok); }
+    .tag-warning { background: var(--warn-bg); color: var(--warn); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger); }
+    .tag-info { background: var(--info-bg); color: var(--info); }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+    /* Dual-Custody Lifecycle Stepper */
+    .custody-stepper {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .step-node {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .step-node.done {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+    }
+
+    .step-node.current {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .step-idx {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--neutral-bg);
+      color: var(--neutral);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-node.done .step-idx {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .step-node.current .step-idx {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .step-meta {
+      min-width: 0;
+    }
+
+    .step-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .step-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Alert / Status Banners */
+    .notice-banner {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px 15px;
+      border-radius: var(--radius-card);
+      font-size: 12.5px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .notice-banner.visible {
+      display: flex;
+    }
+
+    .notice-banner.warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+    }
+
+    .notice-banner.ok {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok);
+    }
+
+    .notice-banner.info {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info);
+    }
+
+    .notice-banner.danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    /* Split-Pane Guided Counter Workspace */
+    .counter-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 378px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .workspace-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .sticky-rail {
+      position: sticky;
+      top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .panel-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+    }
+
+    .panel-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .panel-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 14px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .form-field.span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .req-star {
+      color: var(--danger);
+    }
+
+    .field-control {
+      width: 100%;
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid #cfd6e4;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .field-control:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+
+    .field-control:disabled,
+    .field-control[readonly] {
+      background: var(--surface-subtle);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    :is(.field-control:user-invalid, .field-control.user-invalid-fallback) {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .error-msg {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--danger);
+    }
+
+    :is(.field-control:user-invalid, .field-control.user-invalid-fallback) ~ .error-msg {
+      display: block;
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Money Prefix Input */
+    .money-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .money-prefix {
+      position: absolute;
+      left: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .money-input-wrap .field-control {
+      padding-left: 24px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* Denomination Counter Tray */
+    .denom-tray {
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .denom-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .denom-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .denom-cell label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .denom-cell input {
+      width: 100%;
+      height: 34px;
+      padding: 0 6px;
+      text-align: center;
+      border-radius: 7px;
+      border: 1px solid #cfd6e4;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .denom-cell input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .denom-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* Envelope Lines Builder */
+    .env-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+    }
+
+    .env-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .env-row {
+      display: grid;
+      grid-template-columns: 118px minmax(150px, 1.35fr) 142px 136px 118px 34px;
+      gap: 8px;
+      align-items: center;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      transition: border-color 0.14s ease;
+    }
+
+    .env-row:hover {
+      border-color: var(--line-strong);
+    }
+
+    .env-row-head {
+      display: grid;
+      grid-template-columns: 118px minmax(150px, 1.35fr) 142px 136px 118px 34px;
+      gap: 8px;
+      padding: 0 10px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .env-cell-input {
+      width: 100%;
+      height: 34px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: 1px solid #cfd6e4;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+
+    .env-cell-input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .env-donor-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .donor-match-link {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      width: fit-content;
+    }
+
+    .donor-match-link:hover {
+      text-decoration: underline;
+    }
+
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-top: 1px solid var(--line);
+      background: var(--surface-subtle);
+    }
+
+    .action-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Dark Treasury Hero Card (Right Rail Top) */
+    .treasury-rail-hero {
+      background: var(--surface-hero);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      color: var(--hero-ink);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--hero-muted);
+    }
+
+    .hero-big-total {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-top: 3px;
+    }
+
+    .variance-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .variance-pill.balanced {
+      background: rgba(29, 122, 95, 0.28);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      color: #a7f3d0;
+    }
+
+    .variance-pill.off {
+      background: rgba(196, 43, 59, 0.3);
+      border: 1px solid rgba(252, 165, 165, 0.45);
+      color: #fecaca;
+    }
+
+    .split-meter-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .split-meter-cash {
+      background: #f59e0b;
+      height: 100%;
+      transition: width 0.2s ease;
+    }
+
+    .split-meter-env {
+      background: #8b7bf7;
+      height: 100%;
+      transition: width 0.2s ease;
+    }
+
+    .hero-ledger-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-ledger-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--hero-muted);
+    }
+
+    .hero-ledger-row strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Callouts inside cards */
+    .safeguard-callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .safeguard-callout.danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .safeguard-callout.ok {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok);
+    }
+
+    .safeguard-callout.warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+    }
+
+    .safeguard-callout.info {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* .paper GL & #188 Handoff Slip */
+    .paper {
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-strong);
+      border-radius: 11px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .paper-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--line-strong);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .gl-line {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .gl-side {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-right: 5px;
+    }
+
+    .gl-dr { background: var(--info-bg); color: var(--info); }
+    .gl-cr { background: var(--ok-bg); color: var(--ok); }
+
+    /* Native Modal Dialog */
+    dialog {
+      border: 1px solid var(--line-strong);
+      border-radius: 15px;
+      padding: 0;
+      width: min(500px, calc(100vw - 28px));
+      max-height: calc(100vh - 36px);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 22px 54px rgba(23, 33, 55, 0.22);
+      overflow: hidden;
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(23, 33, 55, 0.48);
+      backdrop-filter: blur(2px);
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dialog-body {
+      padding: 16px 18px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      overflow-y: auto;
+    }
+
+    .dialog-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 12px 18px;
+      border-top: 1px solid var(--line);
+      background: var(--surface-subtle);
+    }
+
+    /* Toast Region */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--surface-hero);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(23, 33, 55, 0.22);
+      pointer-events: auto;
+    }
+
+    @media (max-width: 1180px) {
+      .counter-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sticky-rail {
+        position: static;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .env-row-head {
+        display: none;
+      }
+      .env-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .denom-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .custody-stepper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .shell,
+      .shell.sidebar-collapsed {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        width: 248px;
+      }
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      .shade.mobile-open {
+        display: block;
+      }
+      .mobile-menu {
+        display: inline-flex;
+      }
+      .page {
+        padding: 18px 16px 36px;
+      }
+      .form-grid,
+      .form-grid-3,
+      .custody-stepper {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell ds-shell layout" id="appShell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" data-action="expand-sidebar" title="Grace &amp; Shalom — Church Management">
+          <span class="suite-icon-container">
+            <i class="fas fa-hands-praying suite-icon" aria-hidden="true"></i>
+            <i class="fas fa-chevron-right suite-expand-icon" aria-hidden="true"></i>
+          </span>
+          <span class="suite-title">Grace &amp; Shalom</span>
+        </button>
+        <button type="button" class="sidebar-collapse-btn" data-action="collapse-sidebar" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Overview</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/dashboard">
+            <i class="fas fa-home" aria-hidden="true"></i>
+            <span class="sidebar-label">Congregation Hub</span>
+          </a>
+          <a class="nav-link" href="#/congregants">
+            <i class="fas fa-users" aria-hidden="true"></i>
+            <span class="sidebar-label">People &amp; Households</span>
+          </a>
+          <a class="nav-link" href="#/assimilation-groups">
+            <i class="fas fa-diagram-project" aria-hidden="true"></i>
+            <span class="sidebar-label">Assimilation &amp; Groups</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Ministry &amp; Youth Safety</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/child-checkin">
+            <i class="fas fa-child-reaching" aria-hidden="true"></i>
+            <span class="sidebar-label">Child Check-In &amp; Safety</span>
+          </a>
+          <a class="nav-link" href="#/service-plans">
+            <i class="fas fa-calendar-week" aria-hidden="true"></i>
+            <span class="sidebar-label">Worship &amp; Service Plans</span>
+          </a>
+          <a class="nav-link" href="#/volunteer-rosters">
+            <i class="fas fa-user-shield" aria-hidden="true"></i>
+            <span class="sidebar-label">Volunteer Scheduling</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Care, Rites &amp; Stewardship</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/pastoral-care">
+            <i class="fas fa-lock" aria-hidden="true"></i>
+            <span class="sidebar-label">Confidential Pastoral Care</span>
+          </a>
+          <a class="nav-link" href="#/sacraments-lifecycle">
+            <i class="fas fa-scroll" aria-hidden="true"></i>
+            <span class="sidebar-label">Sacraments &amp; Milestones</span>
+          </a>
+          <a class="nav-link active" href="#/giving-batches" aria-current="page">
+            <i class="fas fa-hand-holding-dollar" aria-hidden="true"></i>
+            <span class="sidebar-label">Tithes &amp; Offering Batches</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-foot">
+        <i class="fas fa-circle-nodes" aria-hidden="true"></i>
+        <span class="sidebar-foot-text">Interfaith Multi-Campus · IND</span>
+      </div>
+    </aside>
+
+    <div class="shade" id="mobileShade" data-action="close-menu"></div>
+
+    <main class="ds-main" id="main-content" style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box;">
+        <div class="crumb-bar">
+          <button type="button" class="back-btn" id="btnGoBack">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            <span>Back to Tithes &amp; Offering Batches</span>
+          </button>
+
+          <div class="batch-switcher" id="batchQuickSwitcher" aria-label="Switch offering batch"></div>
+        </div>
+
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="btn icon-only quiet mobile-menu" data-action="menu" aria-label="Open navigation">
+              <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <div>
+              <span class="eyebrow">Grace &amp; Shalom Interfaith Network · Dual-Custody Treasury Counter</span>
+              <h1 class="page-title" id="pageMainTitle">Count / Verify Plate Batch</h1>
+              <p class="subtitle">Record loose plate cash and numbered envelopes with Decimal128 precision, enforce independent two-verifier custody, and sync balanced totals to #188 and General Ledger.</p>
+            </div>
+          </div>
+
+          <div class="head-actions">
+            <div class="segmented" id="counterRoleSwitcher" role="group" aria-label="Active counter and governance role">
+              <button type="button" class="seg-btn" data-counter-role="COUNTER_A">
+                <i class="fas fa-user-check" aria-hidden="true"></i>
+                <span>Counter A · Elena Vance</span>
+              </button>
+              <button type="button" class="seg-btn active" data-counter-role="COUNTER_B">
+                <i class="fas fa-user-shield" aria-hidden="true"></i>
+                <span>Counter B · Marcus Reid</span>
+              </button>
+              <button type="button" class="seg-btn" data-counter-role="CLERGY">
+                <i class="fas fa-eye-slash" aria-hidden="true"></i>
+                <span>Clergy View (Anti-Bias)</span>
+              </button>
+            </div>
+
+            <button type="button" class="btn quiet" id="btnCloseDrawerTop">
+              <i class="fas fa-xmark" aria-hidden="true"></i>
+              <span>Close Drawer</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Dual-Custody Lifecycle Stepper -->
+        <section class="custody-stepper" id="custodyStepper" aria-label="Batch custody verification lifecycle"></section>
+
+        <!-- Governance / Transaction Status Banners -->
+        <div class="notice-banner warn" id="clergyAntiBiasBanner" role="status">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <i class="fas fa-eye-slash" aria-hidden="true"></i>
+            <span><strong>Pastor Anti-Bias Policy (CHM-016):</strong> Individual envelope dollar amounts are masked for preaching clergy (showing <em>Active Giver</em> status and aggregate batch totals only). Counting and locking require Counter A / Counter B credentials.</span>
+          </div>
+          <button type="button" class="btn sm" id="btnExitClergyView">Switch to Counter B</button>
+        </div>
+
+        <div class="notice-banner info" id="lockedAuditBanner" role="status">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <i class="fas fa-lock" aria-hidden="true"></i>
+            <span id="lockedAuditText">This offering batch is dual-custody verified and audit-locked.</span>
+          </div>
+          <span class="tag tag-primary" id="lockedStatusBadge">VERIFIED_LOCKED</span>
+        </div>
+
+        <div class="notice-banner ok" id="txBanner" role="status" aria-live="polite">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <i class="fas fa-circle-check" aria-hidden="true"></i>
+            <span id="txBannerText" style="font-weight:600;">Batch update saved.</span>
+          </div>
+          <button type="button" class="btn sm" id="btnBannerReturnList">Return to Tithes &amp; Offering Batches</button>
+        </div>
+
+        <div class="counter-workspace">
+          <!-- LEFT COLUMN: Batch Header + Loose Cash + Numbered Envelopes -->
+          <div class="workspace-col">
+            <form id="givingBatchForm" novalidate aria-labelledby="pageMainTitle">
+              <div class="workspace-col">
+                <!-- Panel 1: Batch Control Header & Fund Dimension -->
+                <article class="panel">
+                  <div class="panel-head">
+                    <div class="panel-title-wrap">
+                      <span class="step-badge">1</span>
+                      <div>
+                        <h2 class="panel-title">Batch Control Header &amp; Fund Dimension</h2>
+                        <p class="panel-sub">Set service collection date, source channel, campus location, and expected deposit control total.</p>
+                      </div>
+                    </div>
+                    <span class="tag tag-neutral" id="batchHeaderStatusTag">OPEN_COUNTING</span>
+                  </div>
+
+                  <div class="panel-body">
+                    <div class="form-grid-3">
+                      <div class="form-field">
+                        <label class="field-label" for="batchNumberInput">
+                          Batch Number <span class="req-star" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          id="batchNumberInput"
+                          name="batchNumber"
+                          class="field-control tabular"
+                          required
+                          autocorrect="off"
+                          autocapitalize="none"
+                          spellcheck="false"
+                          data-error="errBatchNumber"
+                        />
+                        <span class="error-msg" id="errBatchNumber">Enter a unique batch code (e.g. BAT-2026-44).</span>
+                      </div>
+
+                      <div class="form-field">
+                        <label class="field-label" for="collectionDateInput">
+                          Collection Date <span class="req-star" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          type="date"
+                          id="collectionDateInput"
+                          name="collectionDate"
+                          class="field-control tabular"
+                          required
+                          data-error="errCollectionDate"
+                        />
+                        <span class="error-msg" id="errCollectionDate">Select the service collection date.</span>
+                      </div>
+
+                      <div class="form-field">
+                        <label class="field-label" for="sourceTypeSelect">Offering Source Type</label>
+                        <select id="sourceTypeSelect" name="sourceType" class="field-control">
+                          <option value="WEEKEND_PLATE_ENVELOPE">Weekend Plate &amp; Envelope</option>
+                          <option value="SPECIAL_OFFERING">Special Offering</option>
+                          <option value="HIGH_HOLIDAY_APPEAL">High Holiday Appeal</option>
+                          <option value="ZAKAT_COLLECTION">Zakat Collection</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="form-grid">
+                      <div class="form-field">
+                        <label class="field-label" for="campusSelect">Campus Location (HrLocation)</label>
+                        <select id="campusSelect" name="campusLocationId" class="field-control"></select>
+                      </div>
+
+                      <div class="form-field">
+                        <label class="field-label" for="expectedControlInput">
+                          Expected Control Total (USD) <span class="req-star" aria-hidden="true">*</span>
+                        </label>
+                        <div class="money-input-wrap">
+                          <span class="money-prefix" aria-hidden="true">$</span>
+                          <input
+                            type="text"
+                            inputmode="decimal"
+                            id="expectedControlInput"
+                            name="expectedControlTotal"
+                            class="field-control tabular"
+                            required
+                            pattern="^\d+(\.\d{1,2})?$"
+                            data-error="errExpectedTotal"
+                          />
+                        </div>
+                        <span class="error-msg" id="errExpectedTotal">Enter a valid USD amount up to 2 decimals (e.g. 10000.00).</span>
+                      </div>
+
+                      <div class="form-field span-2">
+                        <label class="field-label" for="fundSelect">Primary Restricted Fund Dimension (IndRestrictedFund)</label>
+                        <select id="fundSelect" name="restrictedFundId" class="field-control"></select>
+                        <span class="field-hint" id="fundDimensionHint">
+                          <i class="fas fa-vault" aria-hidden="true"></i>
+                          <span>Fund restriction and available balance will appear here.</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Panel 2: Loose Plate Cash Counting -->
+                <article class="panel">
+                  <div class="panel-head">
+                    <div class="panel-title-wrap">
+                      <span class="step-badge">2</span>
+                      <div>
+                        <h2 class="panel-title">Anonymous Loose-Plate Cash (CHM-022)</h2>
+                        <p class="panel-sub">Unattributed plate currency posts directly to the selected fund dimension with zero tax receipt generation.</p>
+                      </div>
+                    </div>
+                    <button type="button" class="btn sm" id="btnToggleDenomTray" aria-expanded="false" aria-controls="denomTrayPanel">
+                      <i class="fas fa-calculator" aria-hidden="true"></i>
+                      <span>Bill &amp; Coin Tray</span>
+                    </button>
+                  </div>
+
+                  <div class="panel-body">
+                    <div class="form-grid">
+                      <div class="form-field">
+                        <label class="field-label" for="looseCashInput">Loose Plate Cash Total (USD)</label>
+                        <div class="money-input-wrap">
+                          <span class="money-prefix" aria-hidden="true">$</span>
+                          <input
+                            type="text"
+                            inputmode="decimal"
+                            id="looseCashInput"
+                            name="looseCashAmount"
+                            class="field-control tabular"
+                            pattern="^\d+(\.\d{1,2})?$"
+                            data-error="errLooseCash"
+                          />
+                        </div>
+                        <span class="error-msg" id="errLooseCash">Enter a valid non-negative USD amount (max 2 decimals).</span>
+                      </div>
+
+                      <div class="form-field">
+                        <span class="field-label">Loose Cash Composition</span>
+                        <div class="field-control tabular" id="looseCashShareDisplay" style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-subtle);">
+                          <span>$0.00</span>
+                          <span class="tag tag-neutral" id="looseCashPctTag">0.0% of batch</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="denom-tray" id="denomTrayPanel" hidden>
+                      <div class="denom-grid">
+                        <div class="denom-cell">
+                          <label for="denom100">$100 bills</label>
+                          <input type="text" inputmode="numeric" id="denom100" data-denom="10000" value="0" />
+                        </div>
+                        <div class="denom-cell">
+                          <label for="denom50">$50 bills</label>
+                          <input type="text" inputmode="numeric" id="denom50" data-denom="5000" value="0" />
+                        </div>
+                        <div class="denom-cell">
+                          <label for="denom20">$20 bills</label>
+                          <input type="text" inputmode="numeric" id="denom20" data-denom="2000" value="0" />
+                        </div>
+                        <div class="denom-cell">
+                          <label for="denom10">$10 bills</label>
+                          <input type="text" inputmode="numeric" id="denom10" data-denom="1000" value="0" />
+                        </div>
+                        <div class="denom-cell">
+                          <label for="denom5">$5 bills</label>
+                          <input type="text" inputmode="numeric" id="denom5" data-denom="500" value="0" />
+                        </div>
+                        <div class="denom-cell">
+                          <label for="denom1">$1 bills</label>
+                          <input type="text" inputmode="numeric" id="denom1" data-denom="100" value="0" />
+                        </div>
+                        <div class="denom-cell">
+                          <label for="denomCoins">Coins ($)</label>
+                          <input type="text" inputmode="decimal" id="denomCoins" data-denom-coins="1" value="0.00" />
+                        </div>
+                      </div>
+                      <div class="denom-foot">
+                        <span>Tray Subtotal: <strong class="tabular" id="denomTraySubtotal">$0.00</strong></span>
+                        <button type="button" class="btn sm primary" id="btnApplyDenomTotal" style="color: #ffffff !important;">
+                          <i class="fas fa-check" aria-hidden="true"></i>
+                          <span>Apply to Loose Cash</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Panel 3: Numbered Tithe Envelope & Check Line Builder -->
+                <article class="panel">
+                  <div class="panel-head">
+                    <div class="panel-title-wrap">
+                      <span class="step-badge">3</span>
+                      <div>
+                        <h2 class="panel-title">Numbered Tithe Envelopes &amp; Checks (#188 Attribution)</h2>
+                        <p class="panel-sub">Match envelope codes (`ENV-1042`, `ENV-1061`, `ENV-1088`) to `IndCongregantProfile` for automated year-end tax receipting.</p>
+                      </div>
+                    </div>
+                    <button type="button" class="btn sm" id="btnAddEnvelopeRow">
+                      <i class="fas fa-plus" aria-hidden="true"></i>
+                      <span>Add Envelope Line</span>
+                    </button>
+                  </div>
+
+                  <div class="panel-body">
+                    <div class="env-summary-bar">
+                      <span>
+                        Attributed Envelopes: <strong class="tabular" id="envSummaryCount">0 lines</strong>
+                      </span>
+                      <span>
+                        Envelope Subtotal: <strong class="tabular" id="envSummaryTotal">$0.00</strong>
+                      </span>
+                    </div>
+
+                    <datalist id="envelopeLookupList"></datalist>
+
+                    <div>
+                      <div class="env-row-head" aria-hidden="true">
+                        <span>Envelope #</span>
+                        <span>Donor / Congregant</span>
+                        <span>Tender</span>
+                        <span>Fund</span>
+                        <span>Amount (USD)</span>
+                        <span></span>
+                      </div>
+                      <div class="env-rows" id="envelopeLinesContainer"></div>
+                    </div>
+
+                    <div class="safeguard-callout warn" id="varianceHelperBox" style="display:none;">
+                      <i class="fas fa-scale-unbalanced" aria-hidden="true"></i>
+                      <span id="varianceHelperText"></span>
+                    </div>
+                  </div>
+
+                  <div class="action-bar">
+                    <span class="field-hint">
+                      <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                      <span id="formCustodyHint">Submitting requires $0.00 variance against Expected Control Total.</span>
+                    </span>
+                    <div class="action-bar-right">
+                      <button type="button" class="btn" id="btnCancelForm">Cancel</button>
+                      <button type="submit" class="btn" id="btnSaveDraft" data-submit-mode="OPEN_COUNTING">
+                        <i class="fas fa-floppy-disk" aria-hidden="true"></i>
+                        <span>Save Counting Draft</span>
+                      </button>
+                      <button type="submit" class="btn primary" id="btnSubmitForVerifier" data-submit-mode="PENDING_SECOND_VERIFIER" style="color: #ffffff !important;">
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                        <span>Submit for 2nd Verifier</span>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </form>
+          </div>
+
+          <!-- RIGHT STICKY RAIL: Live Variance Monitor + Two-Verifier Lock Gate + GL/188 Handoff Slip -->
+          <aside class="sticky-rail" aria-label="Dual-custody reconciliation and two-verifier lock controls">
+            <!-- Dark Executive Reconciliation Hero -->
+            <section class="treasury-rail-hero">
+              <div class="hero-top">
+                <div>
+                  <div class="hero-kicker" id="railBatchCodeLabel">BAT-2026-42 · Decimal128</div>
+                  <div class="hero-big-total tabular" id="railCountedTotal">$0.00</div>
+                </div>
+                <span class="variance-pill balanced tabular" id="railVarianceBadge">$0.00 Balanced</span>
+              </div>
+
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--hero-muted);margin-bottom:6px;">
+                  <span>Tender Split</span>
+                  <span class="tabular" id="railSplitPctLabel">Cash 0% · Envelopes 100%</span>
+                </div>
+                <div class="split-meter-track" aria-hidden="true">
+                  <div class="split-meter-cash" id="railCashBar" style="width: 14%;"></div>
+                  <div class="split-meter-env" id="railEnvBar" style="width: 86%;"></div>
+                </div>
+              </div>
+
+              <div class="hero-ledger-list">
+                <div class="hero-ledger-row">
+                  <span>Loose Plate Cash</span>
+                  <strong class="tabular" id="railLooseCashVal">$0.00</strong>
+                </div>
+                <div class="hero-ledger-row">
+                  <span id="railEnvLabel">Attributed Envelopes (0)</span>
+                  <strong class="tabular" id="railEnvVal">$0.00</strong>
+                </div>
+                <div class="hero-ledger-row">
+                  <span>Expected Control Total</span>
+                  <strong class="tabular" id="railExpectedVal">$0.00</strong>
+                </div>
+                <div class="hero-ledger-row">
+                  <span>Control Variance</span>
+                  <strong class="tabular" id="railVarianceVal">$0.00</strong>
+                </div>
+              </div>
+            </section>
+
+            <!-- Dual-Custody Two-Verifier Lock Gate -->
+            <section class="panel" id="verifierGatePanel">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <div>
+                    <h2 class="panel-title">Two-Verifier Lock Gate</h2>
+                    <p class="panel-sub">Enforces <code>primaryCounterUserId != secondaryVerifierUserId</code>.</p>
+                  </div>
+                </div>
+                <span class="tag tag-info" id="gateReadyTag">CHM-014</span>
+              </div>
+
+              <div class="panel-body">
+                <div class="form-field">
+                  <span class="field-label">Primary Counter (1st Custody)</span>
+                  <div class="field-control" id="primaryCounterDisplay" style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-subtle);font-weight:600;">
+                    <span>Elena Vance (Counter A)</span>
+                    <span class="tag tag-neutral">1st Sign-Off</span>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label class="field-label" for="secondaryVerifierSelect">Secondary Verifier (Independent 2nd Custody)</label>
+                  <select id="secondaryVerifierSelect" class="field-control">
+                    <option value="usr-counter-b">Marcus Reid (Counter B)</option>
+                    <option value="usr-counter-a">Elena Vance (Counter A)</option>
+                    <option value="usr-counter-c">Devon Brooks (Finance Elder)</option>
+                  </select>
+                </div>
+
+                <div class="safeguard-callout danger" id="selfVerifyBlockAlert" style="display:none;" role="alert">
+                  <i class="fas fa-ban" aria-hidden="true" style="margin-top:2px;"></i>
+                  <div>
+                    <strong>Dual-Custody Violation:</strong> Secondary Verifier must be a different person from the Primary Counter.
+                    <div style="margin-top:7px;">
+                      <button type="button" class="btn xs" id="btnSwitchVerifierToOther">
+                        <i class="fas fa-user-shield" aria-hidden="true"></i>
+                        <span id="btnSwitchVerifierLabel">Switch to Counter B</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="safeguard-callout danger" id="varianceLockAlert" style="display:none;" role="alert">
+                  <i class="fas fa-scale-unbalanced" aria-hidden="true" style="margin-top:2px;"></i>
+                  <span id="varianceLockAlertText">Counted total must equal Expected Control Total ($0.00 variance) before locking.</span>
+                </div>
+
+                <div class="form-field" id="recountConfirmWrap">
+                  <label class="field-label" for="verifierRecountInput">2nd Verifier Independent Recount (USD)</label>
+                  <div class="money-input-wrap">
+                    <span class="money-prefix" aria-hidden="true">$</span>
+                    <input
+                      type="text"
+                      inputmode="decimal"
+                      id="verifierRecountInput"
+                      class="field-control tabular"
+                      placeholder="Enter verified total..."
+                    />
+                  </div>
+                </div>
+
+                <label class="check-row" id="verifierAttestWrap">
+                  <input type="checkbox" id="verifierAttestCheck" />
+                  <span>I independently recounted loose cash and envelopes and authorize dual-custody lock (`ind.church.verifyAndLockGivingBatch`).</span>
+                </label>
+
+                <button type="button" class="btn primary" id="btnVerifyAndLock" style="width:100%;color: #ffffff !important;">
+                  <i class="fas fa-lock" aria-hidden="true"></i>
+                  <span>Verify &amp; Lock Batch</span>
+                </button>
+
+                <button type="button" class="btn primary" id="btnPostToFinance" style="width:100%;display:none;color: #ffffff !important;">
+                  <i class="fas fa-file-invoice-dollar" aria-hidden="true"></i>
+                  <span>Post to #188 &amp; GL Journal</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- .paper Accounting & #188 Handoff Preview -->
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">#188 &amp; GL Handoff Preview</h2>
+                  <p class="panel-sub">Balanced `FinJournalEntry` &amp; tax-receipt scope generated on lock.</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="paper" id="accountingPaperPreview"></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Accessible Confirmation Dialog -->
+  <dialog id="confirmActionDialog" closedby="closerequest" aria-labelledby="confirmDialogTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="confirmDialogTitle">
+        <i class="fas fa-shield-halved" style="color:var(--accent);" aria-hidden="true"></i>
+        <span>Confirm Dual-Custody Action</span>
+      </h1>
+      <button type="button" class="btn icon-only quiet sm" id="btnCloseConfirmDialog" aria-label="Close confirmation dialog">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body" id="confirmDialogMessage">
+      Confirm action?
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="btnCancelConfirm" autofocus>Cancel</button>
+      <button type="button" class="btn primary" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script data-collapsible-sidebar>
+    (function () {
+      const STORAGE_KEY = 'rapider_sidebar_collapsed';
+      const sidebar = document.getElementById('suiteSidebar');
+      const shell = document.getElementById('appShell');
+      const shade = document.getElementById('mobileShade');
+
+      function setCollapsed(collapsed) {
+        if (!sidebar || !shell) return;
+        sidebar.classList.toggle('sidebar-collapsed', Boolean(collapsed));
+        shell.classList.toggle('sidebar-collapsed', Boolean(collapsed));
+        try {
+          localStorage.setItem(STORAGE_KEY, collapsed ? 'true' : 'false');
+        } catch (_) {}
+      }
+
+      function setMobileOpen(open) {
+        if (!sidebar || !shade) return;
+        sidebar.classList.toggle('mobile-open', Boolean(open));
+        shade.classList.toggle('mobile-open', Boolean(open));
+      }
+
+      try {
+        if (localStorage.getItem(STORAGE_KEY) === 'true') {
+          setCollapsed(true);
+        }
+      } catch (_) {}
+
+      window.addEventListener('click', function (ev) {
+        const target = ev.target;
+        if (!target || typeof target.closest !== 'function') return;
+
+        const collapseBtn = target.closest('[data-action="collapse-sidebar"], .sidebar-collapse-btn');
+        if (collapseBtn) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          setCollapsed(true);
+          return;
+        }
+
+        const expandBtn = target.closest('[data-action="expand-sidebar"], .brand');
+        if (expandBtn && sidebar && sidebar.classList.contains('sidebar-collapsed')) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          setCollapsed(false);
+          return;
+        }
+
+        const menuBtn = target.closest('[data-action="menu"], .mobile-menu');
+        if (menuBtn) {
+          ev.preventDefault();
+          setMobileOpen(true);
+          return;
+        }
+
+        const closeMenuBtn = target.closest('[data-action="close-menu"]');
+        if (closeMenuBtn) {
+          ev.preventDefault();
+          setMobileOpen(false);
+        }
+      }, true);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function toCents(val) {
+        const cleaned = String(val == null ? '' : val).replace(/[$,\s]/g, '').trim();
+        if (!cleaned) return 0;
+        const num = Number(cleaned);
+        if (!Number.isFinite(num) || num < 0) return 0;
+        return Math.round(num * 100);
+      }
+
+      function toSignedCents(val) {
+        const cleaned = String(val == null ? '' : val).replace(/[$,\s]/g, '').trim();
+        if (!cleaned) return 0;
+        const num = Number(cleaned);
+        if (!Number.isFinite(num)) return 0;
+        return Math.round(num * 100);
+      }
+
+      function fromCents(cents) {
+        return Number((Math.round(Number(cents || 0)) / 100).toFixed(2));
+      }
+
+      function fmtMoney(amount) {
+        const n = Number(amount || 0);
+        return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtSignedMoney(cents) {
+        if (cents === 0) return '$0.00';
+        const sign = cents < 0 ? '-' : '+';
+        return sign + fmtMoney(Math.abs(cents) / 100);
+      }
+
+      function fmtPlainDecimal(cents) {
+        return (Math.round(Number(cents || 0)) / 100).toFixed(2);
+      }
+
+      function showToast(message, type) {
+        const msg = String(message || '').trim();
+        if (!msg) return;
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type || 'info', message: msg });
+          return;
+        }
+        const region = document.getElementById('toastRegion');
+        if (!region) return;
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        region.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3600);
+      }
+      window.showToast = showToast;
+
+      function navigateTo(route, entityId) {
+        const cleanRoute = String(route || 'giving-batches').replace(/^#?\//, '');
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(entityId ? [cleanRoute, String(entityId)] : [cleanRoute]);
+          return;
+        }
+        window.location.hash = entityId
+          ? '#/' + encodeURIComponent(cleanRoute) + '/' + encodeURIComponent(String(entityId))
+          : '#/' + encodeURIComponent(cleanRoute);
+      }
+
+      function closeDrawerContainer() {
+        if (window.rapiderApi && typeof window.rapiderApi.closePageDrawer === 'function') {
+          window.rapiderApi.closePageDrawer();
+          return true;
+        }
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'RAPIDER_UI_ACTION', action: { type: 'closePageDrawer' } }, '*');
+          return true;
+        }
+        return false;
+      }
+
+      function clearSwrCaches() {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+            window.rapiderApi.clearCache('IndGivingBatch');
+            window.rapiderApi.clearCache('FinJournalEntry');
+            window.rapiderApi.clearCache('IndRestrictedFund');
+          }
+        } catch (_) {}
+        try {
+          const keys = [];
+          for (let i = 0; i < sessionStorage.length; i++) {
+            const k = sessionStorage.key(i);
+            if (k && (k.startsWith('swr_find_') || k.startsWith('swr_count_'))) {
+              keys.push(k);
+            }
+          }
+          keys.forEach(function (k) { sessionStorage.removeItem(k); });
+        } catch (_) {}
+      }
+
+      const COUNTER_DIRECTORY = {
+        COUNTER_A: { id: 'usr-counter-a', label: 'Elena Vance (Counter A)' },
+        COUNTER_B: { id: 'usr-counter-b', label: 'Marcus Reid (Counter B)' },
+        COUNTER_C: { id: 'usr-counter-c', label: 'Devon Brooks (Finance Elder)' }
+      };
+
+      function resolveCounterRoleKey(userId) {
+        if (!userId) return '';
+        const str = String(userId);
+        if (str === 'usr-counter-a' || str.indexOf('3dce-44bd-b8db-f50c3524fe76') !== -1) return 'COUNTER_A';
+        if (str === 'usr-counter-b' || str.indexOf('36d6-48ba-873e-f49ecf4ee0df') !== -1) return 'COUNTER_B';
+        if (str === 'usr-counter-c') return 'COUNTER_C';
+        return 'CUSTOM';
+      }
+
+      function resolveCounterLabel(userId) {
+        if (!userId) return 'Awaiting Assignment';
+        const roleKey = resolveCounterRoleKey(userId);
+        if (roleKey === 'COUNTER_A') return COUNTER_DIRECTORY.COUNTER_A.label;
+        if (roleKey === 'COUNTER_B') return COUNTER_DIRECTORY.COUNTER_B.label;
+        if (roleKey === 'COUNTER_C') return COUNTER_DIRECTORY.COUNTER_C.label;
+        return 'Authorized Finance Steward';
+      }
+
+      function getActorUserId(roleKey) {
+        if (roleKey === 'COUNTER_A') return state.knownCounterAId || COUNTER_DIRECTORY.COUNTER_A.id;
+        if (roleKey === 'COUNTER_B') return state.knownCounterBId || COUNTER_DIRECTORY.COUNTER_B.id;
+        if (roleKey === 'COUNTER_C') return COUNTER_DIRECTORY.COUNTER_C.id;
+        return state.knownCounterAId || COUNTER_DIRECTORY.COUNTER_A.id;
+      }
+
+      function isSameCounterIdentity(userIdA, userIdB) {
+        if (!userIdA || !userIdB) return false;
+        if (String(userIdA) === String(userIdB)) return true;
+        const rkA = resolveCounterRoleKey(userIdA);
+        const rkB = resolveCounterRoleKey(userIdB);
+        return Boolean(rkA && rkB && rkA !== 'CUSTOM' && rkA === rkB);
+      }
+
+      const STATUS_META = {
+        OPEN_COUNTING: { label: 'Open Counting', tag: 'tag-warning', dot: 'dot-warn' },
+        PENDING_SECOND_VERIFIER: { label: 'Pending 2nd Verifier', tag: 'tag-info', dot: 'dot-info' },
+        VERIFIED_LOCKED: { label: 'Verified & Locked', tag: 'tag-primary', dot: 'dot-primary' },
+        POSTED_TO_FINANCE: { label: 'Posted to Finance', tag: 'tag-success', dot: 'dot-ok' }
+      };
+
+      // Authentic preview fallback aligned with sample-data.json (strictly non-zero preview IDs)
+      const PREVIEW_DATA = {
+        locations: [
+          { id: 'loc-main-sanc', code: 'CAMP-MAIN-SANC', name: 'Main Campus — Sanctuary', isDeleted: false },
+          { id: 'loc-north-chap', code: 'CAMP-NORTH-CHAP', name: 'Northside Campus — Chapel', isDeleted: false }
+        ],
+        funds: [
+          {
+            id: 'fund-gen-01',
+            fundCode: 'FUND-GEN-01',
+            name: 'General Tithes & Operating Fund',
+            restrictionClass: 'UNRESTRICTED_GENERAL',
+            availableRestrictedBalance: 36100,
+            isDeleted: false
+          },
+          {
+            id: 'fund-ben-02',
+            fundCode: 'FUND-BEN-02',
+            name: 'Benevolence & Mercy Care Fund',
+            restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED',
+            availableRestrictedBalance: 9150,
+            isDeleted: false
+          },
+          {
+            id: 'fund-kids-03',
+            fundCode: 'FUND-KIDS-03',
+            name: 'NextGen Youth & Family Wing Fund',
+            restrictionClass: 'TIME_RESTRICTED',
+            availableRestrictedBalance: 15200,
+            isDeleted: false
+          },
+          {
+            id: 'fund-zak-04',
+            fundCode: 'FUND-ZAK-04',
+            name: 'Global Relief & Zakat Assistance Fund',
+            restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED',
+            availableRestrictedBalance: 5500,
+            isDeleted: false
+          }
+        ],
+        congregants: [
+          { id: 'prev-mem-101', memberCode: 'MEM-2026-101', fullName: 'Sarah Miller', householdRole: 'HEAD', envelopeNumber: 'ENV-1042', isDeleted: false },
+          { id: 'prev-mem-102', memberCode: 'MEM-2026-102', fullName: 'David Miller', householdRole: 'SPOUSE', envelopeNumber: 'ENV-1042', isDeleted: false },
+          { id: 'prev-mem-104', memberCode: 'MEM-2026-104', fullName: 'Daniel Cho', householdRole: 'HEAD', envelopeNumber: 'ENV-1055', isDeleted: false },
+          { id: 'prev-mem-105', memberCode: 'MEM-2026-105', fullName: 'Rachel Green', householdRole: 'HEAD', envelopeNumber: 'ENV-1061', isDeleted: false },
+          { id: 'prev-mem-106', memberCode: 'MEM-2026-106', fullName: 'Rev. Nathaniel Brooks', householdRole: 'HEAD', envelopeNumber: 'ENV-1001', isDeleted: false },
+          { id: 'prev-mem-107', memberCode: 'MEM-2026-107', fullName: 'Rabbi Miriam Goldstein', householdRole: 'HEAD', envelopeNumber: 'ENV-1088', isDeleted: false },
+          { id: 'prev-mem-109', memberCode: 'MEM-2026-109', fullName: 'Chidi Okafor', householdRole: 'HEAD', envelopeNumber: 'ENV-1114', isDeleted: false },
+          { id: 'prev-mem-112', memberCode: 'MEM-2026-112', fullName: 'Marcus Sterling', householdRole: 'HEAD', envelopeNumber: 'ENV-1120', isDeleted: false }
+        ],
+        batches: [
+          {
+            id: 'bat-2026-42',
+            batchNumber: 'BAT-2026-42',
+            collectionDate: '2026-11-29',
+            sourceType: 'WEEKEND_PLATE_ENVELOPE',
+            expectedControlTotal: 10000,
+            countedTotalAmount: 10000,
+            looseCashAmount: 1420,
+            envelopeLinesJson: {
+              envelopeCount: 38,
+              attributedEnvelopeTotal: 8580,
+              sampleLines: [
+                { envelopeNumber: 'ENV-1042', congregantName: 'Sarah & David Miller', tender: 'CHECK', amount: 250, fundCode: 'FUND-GEN-01' },
+                { envelopeNumber: 'ENV-1061', congregantName: 'Rachel Green', tender: 'CHECK', amount: 1200, fundCode: 'FUND-GEN-01' },
+                { envelopeNumber: 'ENV-1088', congregantName: 'Rabbi Miriam Goldstein', tender: 'CHECK', amount: 1800, fundCode: 'FUND-GEN-01' },
+                { envelopeNumber: 'ENV-1114', congregantName: 'Chidi & Amara Okafor', tender: 'CASH_ENVELOPE', amount: 750, fundCode: 'FUND-GEN-01' },
+                { envelopeNumber: 'ENV-1120', congregantName: 'Marcus Sterling', tender: 'CHECK', amount: 500, fundCode: 'FUND-GEN-01' },
+                { envelopeNumber: 'ENV-OTHER-33', congregantName: '33 Numbered Parish Envelopes', tender: 'MIXED_CHECK_CASH', amount: 4080, fundCode: 'FUND-GEN-01' }
+              ]
+            },
+            currencyCode: 'USD',
+            primaryCounterUserId: 'usr-counter-a',
+            secondaryVerifierUserId: null,
+            verifiedAt: null,
+            campusLocationId: 'loc-main-sanc',
+            restrictedFundId: 'fund-gen-01',
+            journalEntryId: null,
+            status: 'PENDING_SECOND_VERIFIER',
+            version: 2,
+            isDeleted: false
+          },
+          {
+            id: 'bat-2026-43',
+            batchNumber: 'BAT-2026-43',
+            collectionDate: '2026-11-27',
+            sourceType: 'ZAKAT_COLLECTION',
+            expectedControlTotal: 3800,
+            countedTotalAmount: 3650,
+            looseCashAmount: 450,
+            envelopeLinesJson: {
+              envelopeCount: 14,
+              attributedEnvelopeTotal: 3200,
+              sampleLines: [
+                { envelopeNumber: 'ENV-2011', congregantName: 'Al-Hassan Household', tender: 'CHECK', amount: 1500, fundCode: 'FUND-ZAK-04' },
+                { envelopeNumber: 'ENV-OTHER-13', congregantName: '13 Designated Zakat Envelopes', tender: 'CASH_ENVELOPE', amount: 1700, fundCode: 'FUND-ZAK-04' }
+              ]
+            },
+            currencyCode: 'USD',
+            primaryCounterUserId: 'usr-counter-a',
+            secondaryVerifierUserId: null,
+            verifiedAt: null,
+            campusLocationId: 'loc-main-sanc',
+            restrictedFundId: 'fund-zak-04',
+            journalEntryId: null,
+            status: 'OPEN_COUNTING',
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'bat-2026-40',
+            batchNumber: 'BAT-2026-40',
+            collectionDate: '2026-11-15',
+            sourceType: 'SPECIAL_OFFERING',
+            expectedControlTotal: 4250,
+            countedTotalAmount: 4250,
+            looseCashAmount: 620,
+            envelopeLinesJson: {
+              envelopeCount: 21,
+              attributedEnvelopeTotal: 3630,
+              sampleLines: [
+                { envelopeNumber: 'ENV-1061', congregantName: 'Rachel Green', tender: 'CHECK', amount: 1250, fundCode: 'FUND-BEN-02' },
+                { envelopeNumber: 'ENV-1088', congregantName: 'Rabbi Miriam Goldstein', tender: 'CHECK', amount: 1200, fundCode: 'FUND-BEN-02' },
+                { envelopeNumber: 'ENV-OTHER-19', congregantName: '19 Mercy Care Envelopes', tender: 'MIXED_CHECK_CASH', amount: 1180, fundCode: 'FUND-BEN-02' }
+              ]
+            },
+            currencyCode: 'USD',
+            primaryCounterUserId: 'usr-counter-b',
+            secondaryVerifierUserId: 'usr-counter-a',
+            verifiedAt: '2026-11-15T12:45:00Z',
+            campusLocationId: 'loc-main-sanc',
+            restrictedFundId: 'fund-ben-02',
+            journalEntryId: null,
+            status: 'VERIFIED_LOCKED',
+            version: 3,
+            isDeleted: false
+          },
+          {
+            id: 'bat-2026-41',
+            batchNumber: 'BAT-2026-41',
+            collectionDate: '2026-11-22',
+            sourceType: 'WEEKEND_PLATE_ENVELOPE',
+            expectedControlTotal: 9450,
+            countedTotalAmount: 9450,
+            looseCashAmount: 1180,
+            envelopeLinesJson: {
+              envelopeCount: 35,
+              attributedEnvelopeTotal: 8270,
+              sampleLines: [
+                { envelopeNumber: 'ENV-1061', congregantName: 'Rachel Green', tender: 'CHECK', amount: 1200, fundCode: 'FUND-GEN-01' },
+                { envelopeNumber: 'ENV-1001', congregantName: 'Brooks Family Stewardship', tender: 'CHECK', amount: 2500, fundCode: 'FUND-GEN-01' },
+                { envelopeNumber: 'ENV-OTHER-33', congregantName: '33 Numbered Parish Envelopes', tender: 'MIXED_CHECK_CASH', amount: 4570, fundCode: 'FUND-GEN-01' }
+              ]
+            },
+            currencyCode: 'USD',
+            primaryCounterUserId: 'usr-counter-a',
+            secondaryVerifierUserId: 'usr-counter-b',
+            verifiedAt: '2026-11-22T13:10:00Z',
+            campusLocationId: 'loc-main-sanc',
+            restrictedFundId: 'fund-gen-01',
+            journalEntryId: 'gl-bat-41',
+            status: 'POSTED_TO_FINANCE',
+            version: 4,
+            isDeleted: false
+          }
+        ]
+      };
+
+      const state = {
+        activeRole: 'COUNTER_B',
+        isNewMode: false,
+        activeBatchId: null,
+        knownCounterAId: null,
+        knownCounterBId: null,
+        batches: [],
+        funds: [],
+        locations: [],
+        congregants: [],
+        envelopeLines: [],
+        pendingConfirmFn: null
+      };
+
+      function getTargetRouteContext() {
+        let payload = null;
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.getDrawerPayload === 'function') {
+            payload = window.rapiderApi.getDrawerPayload();
+          } else if (window.rapiderApi && typeof window.rapiderApi.getPagePayload === 'function') {
+            payload = window.rapiderApi.getPagePayload();
+          }
+        } catch (_) {}
+
+        let routeId = null;
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.getRouteParam === 'function') {
+            routeId = window.rapiderApi.getRouteParam('id');
+          }
+        } catch (_) {}
+
+        if (!routeId && window.location.hash) {
+          const match = window.location.hash.match(/^#\/giving-batch-drawer\/([^/?#]+)/i);
+          if (match && match[1]) {
+            routeId = decodeURIComponent(match[1]);
+          }
+        }
+
+        if (payload && payload.mode === 'NEW') {
+          return { mode: 'NEW', id: null };
+        }
+        if (routeId && routeId.toLowerCase() === 'new') {
+          return { mode: 'NEW', id: null };
+        }
+        return {
+          mode: 'EDIT',
+          id: (payload && payload.id) || routeId || null
+        };
+      }
+
+      function getFundById(id) {
+        return state.funds.find(function (f) { return f.id === id; }) || state.funds[0] || null;
+      }
+
+      function getFundByCode(code) {
+        return state.funds.find(function (f) { return f.fundCode === code; }) || state.funds[0] || null;
+      }
+
+      function findCongregantByEnvelope(envCode) {
+        const clean = String(envCode || '').trim().toUpperCase();
+        if (!clean) return null;
+        return state.congregants.find(function (m) {
+          return m.envelopeNumber && m.envelopeNumber.toUpperCase() === clean;
+        }) || null;
+      }
+
+      function getActiveBatch() {
+        if (state.isNewMode) return null;
+        return state.batches.find(function (b) { return b.id === state.activeBatchId; }) || null;
+      }
+
+      function isCurrentBatchLocked() {
+        const b = getActiveBatch();
+        return Boolean(b && (b.status === 'VERIFIED_LOCKED' || b.status === 'POSTED_TO_FINANCE'));
+      }
+
+      function computeLiveMetrics() {
+        const expectedCents = toCents(document.getElementById('expectedControlInput').value);
+        const looseCashCents = toCents(document.getElementById('looseCashInput').value);
+        const envelopeCents = state.envelopeLines.reduce(function (sum, line) {
+          return sum + toCents(line.amount);
+        }, 0);
+        const countedCents = looseCashCents + envelopeCents;
+        const varianceCents = countedCents - expectedCents;
+        return {
+          expectedCents: expectedCents,
+          looseCashCents: looseCashCents,
+          envelopeCents: envelopeCents,
+          countedCents: countedCents,
+          varianceCents: varianceCents
+        };
+      }
+
+      function populateStaticSelectors() {
+        const campusSel = document.getElementById('campusSelect');
+        const fundSel = document.getElementById('fundSelect');
+        const datalist = document.getElementById('envelopeLookupList');
+
+        campusSel.innerHTML = state.locations.map(function (loc) {
+          return '<option value="' + esc(loc.id) + '">' + esc(loc.name) + '</option>';
+        }).join('');
+
+        fundSel.innerHTML = state.funds.map(function (f) {
+          return '<option value="' + esc(f.id) + '">' + esc(f.fundCode + ' — ' + f.name) + '</option>';
+        }).join('');
+
+        const seenEnv = new Set();
+        const opts = [];
+        state.congregants.forEach(function (m) {
+          if (!m.envelopeNumber || seenEnv.has(m.envelopeNumber)) return;
+          seenEnv.add(m.envelopeNumber);
+          opts.push('<option value="' + esc(m.envelopeNumber) + '">' + esc(m.fullName + ' (' + m.memberCode + ')') + '</option>');
+        });
+        datalist.innerHTML = opts.join('');
+      }
+
+      function renderQuickBatchSwitcher() {
+        const container = document.getElementById('batchQuickSwitcher');
+        const pills = state.batches.slice(0, 4).map(function (b) {
+          const meta = STATUS_META[b.status] || STATUS_META.OPEN_COUNTING;
+          const isActive = !state.isNewMode && state.activeBatchId === b.id;
+          return '<button type="button" class="batch-pill' + (isActive ? ' active' : '') + '" data-pick-batch="' + esc(b.id) + '">' +
+            '<span class="dot ' + meta.dot + '" aria-hidden="true"></span>' +
+            '<span class="tabular">' + esc(b.batchNumber) + '</span>' +
+          '</button>';
+        });
+        pills.push(
+          '<button type="button" class="batch-pill' + (state.isNewMode ? ' active' : '') + '" id="btnNewBatchMode">' +
+            '<i class="fas fa-plus" aria-hidden="true"></i>' +
+            '<span>New Batch</span>' +
+          '</button>'
+        );
+        container.innerHTML = pills.join('');
+      }
+
+      function buildInitialLinesForBatch(batch) {
+        const defaultFund = getFundById(batch.restrictedFundId) || state.funds[0];
+        const defaultFundCode = defaultFund ? defaultFund.fundCode : 'FUND-GEN-01';
+        const envJson = batch.envelopeLinesJson || {};
+        if (Array.isArray(envJson.sampleLines) && envJson.sampleLines.length > 0) {
+          return envJson.sampleLines.map(function (line) {
+            return {
+              envelopeNumber: line.envelopeNumber || '',
+              congregantName: line.congregantName || '',
+              tender: line.tender || 'CHECK',
+              amount: Number(line.amount || 0),
+              fundCode: line.fundCode || defaultFundCode
+            };
+          });
+        }
+        const totalEnv = Number(envJson.attributedEnvelopeTotal || 0);
+        const count = Number(envJson.envelopeCount || 1);
+        return [
+          {
+            envelopeNumber: 'ENV-SUMMARY-' + count,
+            congregantName: count + ' Numbered Envelopes',
+            tender: 'MIXED_CHECK_CASH',
+            amount: totalEnv,
+            fundCode: defaultFundCode
+          }
+        ];
+      }
+
+      function loadBatchIntoForm(batch) {
+        if (!batch) {
+          state.isNewMode = true;
+          state.activeBatchId = null;
+          const nextNum = 'BAT-2026-' + (44 + Math.max(0, state.batches.length - 4));
+          const defCampus = state.locations[0] ? state.locations[0].id : '';
+          const defFund = state.funds[0] ? state.funds[0].id : '';
+          const defFundCode = state.funds[0] ? state.funds[0].fundCode : 'FUND-GEN-01';
+
+          document.getElementById('batchNumberInput').value = nextNum;
+          document.getElementById('collectionDateInput').value = '2026-11-30';
+          document.getElementById('sourceTypeSelect').value = 'WEEKEND_PLATE_ENVELOPE';
+          document.getElementById('campusSelect').value = defCampus;
+          document.getElementById('fundSelect').value = defFund;
+          document.getElementById('expectedControlInput').value = '0.00';
+          document.getElementById('looseCashInput').value = '0.00';
+          document.getElementById('verifierRecountInput').value = '';
+          document.getElementById('verifierAttestCheck').checked = false;
+
+          state.envelopeLines = [
+            { envelopeNumber: '', congregantName: '', tender: 'CHECK', amount: 0, fundCode: defFundCode }
+          ];
+        } else {
+          state.isNewMode = false;
+          state.activeBatchId = batch.id;
+          document.getElementById('batchNumberInput').value = batch.batchNumber || '';
+          document.getElementById('collectionDateInput').value = batch.collectionDate || '2026-11-29';
+          document.getElementById('sourceTypeSelect').value = batch.sourceType || 'WEEKEND_PLATE_ENVELOPE';
+          document.getElementById('campusSelect').value = batch.campusLocationId || (state.locations[0] ? state.locations[0].id : '');
+          document.getElementById('fundSelect').value = batch.restrictedFundId || (state.funds[0] ? state.funds[0].id : '');
+          document.getElementById('expectedControlInput').value = fmtPlainDecimal(toCents(batch.expectedControlTotal));
+          document.getElementById('looseCashInput').value = fmtPlainDecimal(toCents(batch.looseCashAmount));
+
+          state.envelopeLines = buildInitialLinesForBatch(batch);
+
+          const verifierSel = document.getElementById('secondaryVerifierSelect');
+          if (batch.secondaryVerifierUserId) {
+            const roleKey = resolveCounterRoleKey(batch.secondaryVerifierUserId);
+            if (roleKey === 'COUNTER_A') verifierSel.value = 'usr-counter-a';
+            else if (roleKey === 'COUNTER_B') verifierSel.value = 'usr-counter-b';
+            else verifierSel.value = 'usr-counter-c';
+          } else {
+            verifierSel.value = state.activeRole === 'COUNTER_A' ? 'usr-counter-a' : 'usr-counter-b';
+          }
+
+          const metrics = computeLiveMetrics();
+          document.getElementById('verifierRecountInput').value =
+            batch.status === 'PENDING_SECOND_VERIFIER' ? fmtPlainDecimal(metrics.countedCents) : fmtPlainDecimal(toCents(batch.countedTotalAmount));
+          document.getElementById('verifierAttestCheck').checked =
+            batch.status === 'VERIFIED_LOCKED' || batch.status === 'POSTED_TO_FINANCE';
+        }
+
+        renderAll();
+      }
+
+      function renderStepperAndBanners() {
+        const batch = getActiveBatch();
+        const status = batch ? batch.status : 'OPEN_COUNTING';
+        const order = ['OPEN_COUNTING', 'PENDING_SECOND_VERIFIER', 'VERIFIED_LOCKED', 'POSTED_TO_FINANCE'];
+        const curIdx = order.indexOf(status);
+
+        const primaryLabel = batch ? resolveCounterLabel(batch.primaryCounterUserId) : COUNTER_DIRECTORY[state.activeRole === 'COUNTER_B' ? 'COUNTER_B' : 'COUNTER_A'].label;
+        const verifierLabel = batch && batch.secondaryVerifierUserId ? resolveCounterLabel(batch.secondaryVerifierUserId) : 'Awaiting 2nd Verifier';
+
+        const steps = [
+          { title: 'Open Counting', sub: 'Primary: ' + primaryLabel.split(' (')[0] },
+          { title: 'Pending 2nd Verifier', sub: 'Requires $0.00 variance' },
+          { title: 'Verified & Locked', sub: verifierLabel.split(' (')[0] },
+          { title: 'Posted to #188 & GL', sub: batch && batch.journalEntryId ? 'GL Journal Posted' : 'Awaiting Finance Sync' }
+        ];
+
+        document.getElementById('custodyStepper').innerHTML = steps.map(function (st, idx) {
+          const cls = idx < curIdx ? 'done' : (idx === curIdx ? 'current' : '');
+          return '<div class="step-node ' + cls + '">' +
+            '<span class="step-idx">' + (idx < curIdx ? '<i class="fas fa-check" aria-hidden="true"></i>' : String(idx + 1)) + '</span>' +
+            '<div class="step-meta">' +
+              '<div class="step-name">' + esc(st.title) + '</div>' +
+              '<div class="step-sub">' + esc(st.sub) + '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        const meta = STATUS_META[status] || STATUS_META.OPEN_COUNTING;
+        const headerTag = document.getElementById('batchHeaderStatusTag');
+        headerTag.className = 'tag ' + meta.tag;
+        headerTag.textContent = status;
+
+        const isClergy = state.activeRole === 'CLERGY';
+        document.getElementById('clergyAntiBiasBanner').classList.toggle('visible', isClergy);
+
+        const isLocked = isCurrentBatchLocked();
+        const lockBanner = document.getElementById('lockedAuditBanner');
+        lockBanner.classList.toggle('visible', isLocked);
+        if (isLocked && batch) {
+          const verifiedDate = batch.verifiedAt ? batch.verifiedAt.slice(0, 16).replace('T', ' ') : 'Verified';
+          document.getElementById('lockedAuditText').textContent =
+            batch.batchNumber + ' was dual-custody verified by ' + resolveCounterLabel(batch.secondaryVerifierUserId) +
+            ' (' + verifiedDate + '). Line edits are locked for audit integrity.';
+          const lockedBadge = document.getElementById('lockedStatusBadge');
+          lockedBadge.className = 'tag ' + meta.tag;
+          lockedBadge.textContent = status;
+        }
+      }
+
+      function renderFundHint() {
+        const fund = getFundById(document.getElementById('fundSelect').value);
+        const hintEl = document.getElementById('fundDimensionHint');
+        if (!fund) return;
+        hintEl.innerHTML =
+          '<i class="fas fa-vault" aria-hidden="true"></i>' +
+          '<span><strong>' + esc(fund.fundCode) + '</strong> · ' + esc(fund.restrictionClass) +
+          ' · Available Balance: <strong class="tabular">' + esc(fmtMoney(fund.availableRestrictedBalance)) + '</strong></span>';
+      }
+
+      function renderEnvelopeRows() {
+        const container = document.getElementById('envelopeLinesContainer');
+        const isLocked = isCurrentBatchLocked();
+        const isClergy = state.activeRole === 'CLERGY';
+        const readOnly = isLocked || isClergy;
+
+        const fundOptionsHtml = function (selectedCode) {
+          return state.funds.map(function (f) {
+            return '<option value="' + esc(f.fundCode) + '"' + (f.fundCode === selectedCode ? ' selected' : '') + '>' + esc(f.fundCode) + '</option>';
+          }).join('');
+        };
+
+        if (state.envelopeLines.length === 0) {
+          container.innerHTML =
+            '<div class="safeguard-callout info">' +
+              '<i class="fas fa-envelope-open-text" aria-hidden="true"></i>' +
+              '<span>No numbered envelopes added yet. Click <strong>Add Envelope Line</strong> to record check or cash envelopes.</span>' +
+            '</div>';
+          return;
+        }
+
+        container.innerHTML = state.envelopeLines.map(function (line, idx) {
+          const matchedMember = findCongregantByEnvelope(line.envelopeNumber);
+          const donorDisplay = isClergy && matchedMember
+            ? 'Active Giver: Yes (' + line.envelopeNumber + ')'
+            : (line.congregantName || '');
+          const amountDisplay = isClergy ? 'Protected (CHM-016)' : fmtPlainDecimal(toCents(line.amount));
+
+          return '<div class="env-row" data-env-idx="' + idx + '">' +
+            '<input type="text" class="env-cell-input tabular" list="envelopeLookupList" data-env-field="envelopeNumber" value="' + esc(line.envelopeNumber) + '" placeholder="ENV-1042" aria-label="Envelope number row ' + (idx + 1) + '"' + (readOnly ? ' disabled' : '') + ' />' +
+            '<div class="env-donor-wrap">' +
+              '<input type="text" class="env-cell-input" data-env-field="congregantName" value="' + esc(donorDisplay) + '" placeholder="Donor or household name" aria-label="Donor name row ' + (idx + 1) + '"' + (readOnly ? ' disabled' : '') + ' />' +
+              (matchedMember
+                ? '<button type="button" class="donor-match-link" data-nav-congregant="' + esc(matchedMember.id) + '">' +
+                    '<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>' +
+                    '<span>' + esc(matchedMember.memberCode + ' · Household 360') + '</span>' +
+                  '</button>'
+                : '') +
+            '</div>' +
+            '<select class="env-cell-input" data-env-field="tender" aria-label="Tender type row ' + (idx + 1) + '"' + (readOnly ? ' disabled' : '') + '>' +
+              '<option value="CHECK"' + (line.tender === 'CHECK' ? ' selected' : '') + '>Check</option>' +
+              '<option value="CASH_ENVELOPE"' + (line.tender === 'CASH_ENVELOPE' ? ' selected' : '') + '>Cash Envelope</option>' +
+              '<option value="MIXED_CHECK_CASH"' + (line.tender === 'MIXED_CHECK_CASH' ? ' selected' : '') + '>Mixed Check/Cash</option>' +
+              '<option value="ONLINE_RECONCILED"' + (line.tender === 'ONLINE_RECONCILED' ? ' selected' : '') + '>Online Reconciled</option>' +
+            '</select>' +
+            '<select class="env-cell-input" data-env-field="fundCode" aria-label="Restricted fund row ' + (idx + 1) + '"' + (readOnly ? ' disabled' : '') + '>' +
+              fundOptionsHtml(line.fundCode) +
+            '</select>' +
+            '<input type="text" inputmode="decimal" class="env-cell-input tabular" data-env-field="amount" value="' + esc(amountDisplay) + '" aria-label="Amount USD row ' + (idx + 1) + '"' + (readOnly ? ' disabled' : '') + ' />' +
+            '<button type="button" class="btn xs icon-only danger-ghost" data-remove-env="' + idx + '" title="Remove envelope line" aria-label="Remove envelope line"' + (readOnly ? ' disabled' : '') + '>' +
+              '<i class="fas fa-trash-alt" aria-hidden="true"></i>' +
+            '</button>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderMetricsAndRail() {
+        const metrics = computeLiveMetrics();
+        const batch = getActiveBatch();
+        const batchCode = document.getElementById('batchNumberInput').value.trim() || 'NEW-BATCH';
+        const isLocked = isCurrentBatchLocked();
+        const isClergy = state.activeRole === 'CLERGY';
+
+        // Loose cash share
+        const cashPct = metrics.countedCents > 0 ? Math.round((metrics.looseCashCents / metrics.countedCents) * 100) : 0;
+        const envPct = metrics.countedCents > 0 ? (100 - cashPct) : 0;
+        document.getElementById('looseCashShareDisplay').innerHTML =
+          '<span>' + esc(fmtMoney(fromCents(metrics.looseCashCents))) + '</span>' +
+          '<span class="tag tag-neutral">' + cashPct + '% of batch</span>';
+
+        // Envelope summary bar
+        const envCount = batch && batch.envelopeLinesJson && batch.envelopeLinesJson.envelopeCount && state.envelopeLines.some(function (l) { return String(l.envelopeNumber).indexOf('OTHER') !== -1; })
+          ? batch.envelopeLinesJson.envelopeCount
+          : state.envelopeLines.length;
+        document.getElementById('envSummaryCount').textContent = envCount + ' envelopes (' + state.envelopeLines.length + ' lines)';
+        document.getElementById('envSummaryTotal').textContent = fmtMoney(fromCents(metrics.envelopeCents));
+
+        // Variance Helper on Form
+        const varBox = document.getElementById('varianceHelperBox');
+        if (metrics.varianceCents !== 0 && !isLocked) {
+          varBox.style.display = 'flex';
+          document.getElementById('varianceHelperText').textContent =
+            'Control Variance Alert: Counted total (' + fmtMoney(fromCents(metrics.countedCents)) +
+            ') differs from Expected Control Total (' + fmtMoney(fromCents(metrics.expectedCents)) +
+            ') by ' + fmtSignedMoney(metrics.varianceCents) + '. Reconcile envelopes or loose plate cash before submitting for 2nd Verifier.';
+        } else {
+          varBox.style.display = 'none';
+        }
+
+        // Dark Hero Rail
+        document.getElementById('railBatchCodeLabel').textContent = batchCode + ' · Decimal128';
+        document.getElementById('railCountedTotal').textContent = fmtMoney(fromCents(metrics.countedCents));
+        const varBadge = document.getElementById('railVarianceBadge');
+        if (metrics.varianceCents === 0) {
+          varBadge.className = 'variance-pill balanced tabular';
+          varBadge.textContent = '$0.00 Balanced';
+        } else {
+          varBadge.className = 'variance-pill off tabular';
+          varBadge.textContent = fmtSignedMoney(metrics.varianceCents) + ' Variance';
+        }
+        document.getElementById('railSplitPctLabel').textContent = 'Cash ' + cashPct + '% · Envelopes ' + envPct + '%';
+        document.getElementById('railCashBar').style.width = cashPct + '%';
+        document.getElementById('railEnvBar').style.width = envPct + '%';
+        document.getElementById('railLooseCashVal').textContent = fmtMoney(fromCents(metrics.looseCashCents));
+        document.getElementById('railEnvLabel').textContent = 'Attributed Envelopes (' + envCount + ')';
+        document.getElementById('railEnvVal').textContent = fmtMoney(fromCents(metrics.envelopeCents));
+        document.getElementById('railExpectedVal').textContent = fmtMoney(fromCents(metrics.expectedCents));
+        document.getElementById('railVarianceVal').textContent = fmtSignedMoney(metrics.varianceCents);
+
+        // Form Read-Only / Disabled states
+        const formDisabled = isLocked || isClergy;
+        ['batchNumberInput', 'collectionDateInput', 'sourceTypeSelect', 'campusSelect', 'fundSelect', 'expectedControlInput', 'looseCashInput'].forEach(function (id) {
+          document.getElementById(id).disabled = formDisabled;
+        });
+        document.getElementById('btnToggleDenomTray').disabled = formDisabled;
+        document.getElementById('btnAddEnvelopeRow').disabled = formDisabled;
+        document.getElementById('btnSaveDraft').disabled = formDisabled || state.isNewMode === false && isLocked;
+        document.getElementById('btnSubmitForVerifier').disabled = formDisabled;
+
+        // Dual-Custody Two-Verifier Gate
+        const primaryCounterId = batch ? batch.primaryCounterUserId : getActorUserId(state.activeRole === 'COUNTER_B' ? 'COUNTER_B' : 'COUNTER_A');
+        const primaryLabel = resolveCounterLabel(primaryCounterId);
+        document.getElementById('primaryCounterDisplay').innerHTML =
+          '<span>' + esc(primaryLabel) + '</span>' +
+          '<span class="tag tag-neutral">1st Sign-Off</span>';
+
+        const verifierSel = document.getElementById('secondaryVerifierSelect');
+        const chosenVerifierId = verifierSel.value;
+        const sameCounter = isSameCounterIdentity(primaryCounterId, chosenVerifierId);
+
+        const selfAlert = document.getElementById('selfVerifyBlockAlert');
+        selfAlert.style.display = (!isLocked && sameCounter) ? 'flex' : 'none';
+        if (!isLocked && sameCounter) {
+          const altLabel = resolveCounterRoleKey(primaryCounterId) === 'COUNTER_A' ? 'Switch to Counter B (Marcus Reid)' : 'Switch to Counter A (Elena Vance)';
+          document.getElementById('btnSwitchVerifierLabel').textContent = altLabel;
+        }
+
+        const varAlert = document.getElementById('varianceLockAlert');
+        varAlert.style.display = (!isLocked && metrics.varianceCents !== 0) ? 'flex' : 'none';
+
+        const gateTag = document.getElementById('gateReadyTag');
+        const btnLock = document.getElementById('btnVerifyAndLock');
+        const btnPost = document.getElementById('btnPostToFinance');
+
+        verifierSel.disabled = isLocked || isClergy;
+        document.getElementById('verifierRecountInput').disabled = isLocked || isClergy;
+        document.getElementById('verifierAttestCheck').disabled = isLocked || isClergy;
+
+        if (batch && batch.status === 'POSTED_TO_FINANCE') {
+          gateTag.className = 'tag tag-success';
+          gateTag.textContent = 'Synced GL';
+          btnLock.style.display = 'none';
+          btnPost.style.display = 'none';
+        } else if (batch && batch.status === 'VERIFIED_LOCKED') {
+          gateTag.className = 'tag tag-primary';
+          gateTag.textContent = 'Audit Locked';
+          btnLock.style.display = 'none';
+          btnPost.style.display = 'inline-flex';
+          btnPost.disabled = isClergy;
+        } else {
+          btnPost.style.display = 'none';
+          btnLock.style.display = 'inline-flex';
+          if (isClergy) {
+            gateTag.className = 'tag tag-warning';
+            gateTag.textContent = 'Clergy Masked';
+            btnLock.disabled = true;
+          } else if (sameCounter) {
+            gateTag.className = 'tag tag-danger';
+            gateTag.textContent = 'Self-Verify Blocked';
+            btnLock.disabled = true;
+          } else if (metrics.varianceCents !== 0) {
+            gateTag.className = 'tag tag-danger';
+            gateTag.textContent = 'Variance Block';
+            btnLock.disabled = true;
+          } else {
+            gateTag.className = 'tag tag-success';
+            gateTag.textContent = 'Ready to Lock';
+            btnLock.disabled = false;
+          }
+        }
+
+        // .paper Accounting & #188 Preview
+        renderAccountingPreview(metrics, batchCode, batch);
+      }
+
+      function renderAccountingPreview(metrics, batchCode, batch) {
+        const primaryFund = getFundById(document.getElementById('fundSelect').value);
+        const primaryFundCode = primaryFund ? primaryFund.fundCode : 'FUND-GEN-01';
+        const creditsByFund = new Map();
+
+        if (metrics.looseCashCents > 0) {
+          creditsByFund.set(primaryFundCode, (creditsByFund.get(primaryFundCode) || 0) + metrics.looseCashCents);
+        }
+        state.envelopeLines.forEach(function (line) {
+          const amtCents = toCents(line.amount);
+          if (amtCents <= 0) return;
+          const fCode = line.fundCode || primaryFundCode;
+          creditsByFund.set(fCode, (creditsByFund.get(fCode) || 0) + amtCents);
+        });
+
+        const crRows = [];
+        creditsByFund.forEach(function (cents, fCode) {
+          const fObj = getFundByCode(fCode);
+          crRows.push(
+            '<div class="gl-line">' +
+              '<span><span class="gl-side gl-cr">CR</span>' + esc(fCode + (fObj ? ' · ' + fObj.name : '')) + '</span>' +
+              '<strong class="tabular">' + esc(fmtMoney(fromCents(cents))) + '</strong>' +
+            '</div>'
+          );
+        });
+        if (crRows.length === 0) {
+          crRows.push(
+            '<div class="gl-line"><span><span class="gl-side gl-cr">CR</span>' + esc(primaryFundCode) + '</span><strong class="tabular">$0.00</strong></div>'
+          );
+        }
+
+        const namedLines = state.envelopeLines.filter(function (l) {
+          return toCents(l.amount) > 0 && l.envelopeNumber && String(l.envelopeNumber).indexOf('OTHER') === -1;
+        }).length;
+
+        document.getElementById('accountingPaperPreview').innerHTML =
+          '<div class="paper-head">' +
+            '<span>FinJournalEntry Preview · ' + esc(batchCode) + '</span>' +
+            '<span>' + esc(batch && batch.status === 'POSTED_TO_FINANCE' ? 'POSTED' : 'READY ON LOCK') + '</span>' +
+          '</div>' +
+          '<div class="gl-line">' +
+            '<span><span class="gl-side gl-dr">DR</span>1010 Undeposited Plate &amp; Envelope Cash</span>' +
+            '<strong class="tabular">' + esc(fmtMoney(fromCents(metrics.countedCents))) + '</strong>' +
+          '</div>' +
+          crRows.join('') +
+          '<div style="border-top:1px dashed var(--line-strong);padding-top:8px;font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;gap:3px;">' +
+            '<span><strong>#188 Donor Ledger:</strong> ' + namedLines + ' attributed envelope gift(s) queued for <code>IndGiftTransaction</code> &amp; <code>IndTaxReceipt</code>.</span>' +
+            '<span><strong>Loose Plate Cash:</strong> ' + esc(fmtMoney(fromCents(metrics.looseCashCents))) + ' excluded from individual tax receipts (CHM-022).</span>' +
+          '</div>';
+      }
+
+      function renderAll() {
+        renderQuickBatchSwitcher();
+        renderStepperAndBanners();
+        renderFundHint();
+        renderEnvelopeRows();
+        renderMetricsAndRail();
+      }
+
+      // Confirmation <dialog> handler using native returnValue reset
+      const confirmDlg = document.getElementById('confirmActionDialog');
+      confirmDlg.addEventListener('close', function () {
+        confirmDlg.returnValue = '';
+      });
+
+      function openConfirmDialog(opts) {
+        document.getElementById('confirmDialogTitle').querySelector('span').textContent = opts.title || 'Confirm Action';
+        document.getElementById('confirmDialogMessage').textContent = opts.message || 'Proceed?';
+        const okBtn = document.getElementById('rapiderConfirmOkBtn');
+        okBtn.textContent = opts.okText || 'Confirm';
+        okBtn.className = opts.isDanger ? 'btn danger' : 'btn primary';
+        okBtn.style.setProperty('color', '#ffffff', 'important');
+        state.pendingConfirmFn = opts.onConfirm;
+        if (typeof confirmDlg.showModal === 'function') {
+          confirmDlg.showModal();
+        }
+      }
+
+      // Accessible form error synchronization (:user-invalid + aria-invalid + single polite live region)
+      function setupAccessibleValidation() {
+        const form = document.getElementById('givingBatchForm');
+        const announcer = document.createElement('div');
+        announcer.setAttribute('aria-live', 'polite');
+        announcer.classList.add('visually-hidden');
+        document.body.appendChild(announcer);
+        let announceTimer = null;
+        const flagged = new WeakSet();
+        const announced = new WeakSet();
+
+        function linkError(el, shown) {
+          const errId = el.dataset.error;
+          if (!errId) return;
+          const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(function (id) {
+            return id && id !== errId;
+          });
+          if (shown) ids.push(errId);
+          if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+          else el.removeAttribute('aria-describedby');
+        }
+
+        function syncAria(el, announce) {
+          if (!el || !el.matches || !el.matches('input, select, textarea')) return;
+          let invalid = false;
+          try {
+            invalid = el.matches(':user-invalid') || el.classList.contains('user-invalid-fallback');
+          } catch (_) {
+            invalid = el.classList.contains('user-invalid-fallback');
+          }
+          if (invalid) {
+            if (announce && !announced.has(el)) {
+              const errEl = el.dataset.error ? document.getElementById(el.dataset.error) : null;
+              if (errEl) {
+                clearTimeout(announceTimer);
+                announcer.textContent = '';
+                announceTimer = setTimeout(function () {
+                  announcer.textContent = errEl.textContent.trim();
+                }, 400);
+              }
+              announced.add(el);
+            }
+            el.setAttribute('aria-invalid', 'true');
+            linkError(el, true);
+            flagged.add(el);
+          } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+            el.setAttribute('aria-invalid', 'false');
+            linkError(el, false);
+            flagged.delete(el);
+            announced.delete(el);
+          }
+        }
+
+        form.querySelectorAll('input, select, textarea').forEach(function (el) {
+          el.setAttribute('aria-invalid', 'false');
+        });
+
+        form.addEventListener('blur', function (ev) {
+          if (ev.target && ev.target.checkValidity && !ev.target.checkValidity()) {
+            ev.target.classList.add('user-invalid-fallback');
+          } else if (ev.target) {
+            ev.target.classList.remove('user-invalid-fallback');
+          }
+          syncAria(ev.target, true);
+        }, true);
+
+        form.addEventListener('input', function (ev) {
+          if (ev.target && ev.target.checkValidity && ev.target.checkValidity()) {
+            ev.target.classList.remove('user-invalid-fallback');
+          }
+          if (ev.target && ev.target.hasAttribute('aria-invalid')) {
+            syncAria(ev.target, false);
+          }
+        });
+
+        form.addEventListener('invalid', function (ev) {
+          if (ev.target) ev.target.classList.add('user-invalid-fallback');
+          announced.add(ev.target);
+          syncAria(ev.target, false);
+        }, true);
+      }
+
+      async function saveBatchForm(submitMode, triggerBtn) {
+        const form = document.getElementById('givingBatchForm');
+        if (!form.checkValidity()) {
+          const firstInvalid = form.querySelector(':invalid');
+          form.querySelectorAll(':invalid').forEach(function (el) {
+            el.classList.add('user-invalid-fallback');
+            el.setAttribute('aria-invalid', 'true');
+          });
+          if (firstInvalid) firstInvalid.focus();
+          showToast('Please fix highlighted required batch fields.', 'warning');
+          return;
+        }
+
+        if (state.activeRole === 'CLERGY') {
+          showToast('Clergy Anti-Bias mode cannot modify or submit offering counts.', 'warning');
+          return;
+        }
+
+        const metrics = computeLiveMetrics();
+        if (submitMode === 'PENDING_SECOND_VERIFIER' && metrics.varianceCents !== 0) {
+          showToast('Variance must be $0.00 before submitting for 2nd Verifier.', 'error');
+          return;
+        }
+
+        const origHtml = triggerBtn.innerHTML;
+        triggerBtn.disabled = true;
+        triggerBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Saving...</span>';
+
+        try {
+          const batchNumber = document.getElementById('batchNumberInput').value.trim();
+          const collectionDate = document.getElementById('collectionDateInput').value;
+          const sourceType = document.getElementById('sourceTypeSelect').value;
+          const campusLocationId = document.getElementById('campusSelect').value;
+          const restrictedFundId = document.getElementById('fundSelect').value;
+          const actorId = getActorUserId(state.activeRole === 'COUNTER_B' ? 'COUNTER_B' : 'COUNTER_A');
+
+          const cleanLines = state.envelopeLines.map(function (l) {
+            return {
+              envelopeNumber: String(l.envelopeNumber || '').trim(),
+              congregantName: String(l.congregantName || '').trim(),
+              tender: l.tender || 'CHECK',
+              amount: fromCents(toCents(l.amount)),
+              fundCode: l.fundCode || 'FUND-GEN-01'
+            };
+          });
+
+          const envJson = {
+            envelopeCount: cleanLines.length,
+            attributedEnvelopeTotal: fromCents(metrics.envelopeCents),
+            sampleLines: cleanLines
+          };
+
+          const existing = getActiveBatch();
+          if (existing && !state.isNewMode) {
+            const nextVersion = Number(existing.version || 1) + 1;
+            const patch = {
+              batchNumber: batchNumber,
+              collectionDate: collectionDate,
+              sourceType: sourceType,
+              expectedControlTotal: fromCents(metrics.expectedCents),
+              countedTotalAmount: fromCents(metrics.countedCents),
+              looseCashAmount: fromCents(metrics.looseCashCents),
+              envelopeLinesJson: envJson,
+              primaryCounterUserId: actorId,
+              campusLocationId: campusLocationId,
+              restrictedFundId: restrictedFundId,
+              status: submitMode,
+              version: nextVersion
+            };
+
+            const prev = Object.assign({}, existing);
+            state.batches = state.batches.map(function (b) {
+              return b.id === existing.id ? Object.assign({}, b, patch) : b;
+            });
+            clearSwrCaches();
+            renderAll();
+
+            try {
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('IndGivingBatch', existing.id, patch);
+                window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'IndGivingBatch', id: existing.id });
+              }
+              document.getElementById('txBannerText').textContent =
+                batchNumber + ' saved as ' + submitMode + ' (' + fmtMoney(patch.countedTotalAmount) + ').';
+              document.getElementById('txBanner').classList.add('visible');
+              showToast('Saved ' + batchNumber + ' (' + submitMode + ').', 'success');
+              if (submitMode === 'PENDING_SECOND_VERIFIER') {
+                closeDrawerContainer();
+              }
+            } catch (apiErr) {
+              state.batches = state.batches.map(function (b) { return b.id === existing.id ? prev : b; });
+              renderAll();
+              showToast('Save failed: ' + (apiErr && apiErr.message ? apiErr.message : 'Error'), 'error');
+            }
+          } else {
+            const payload = {
+              batchNumber: batchNumber,
+              collectionDate: collectionDate,
+              sourceType: sourceType,
+              expectedControlTotal: fromCents(metrics.expectedCents),
+              countedTotalAmount: fromCents(metrics.countedCents),
+              looseCashAmount: fromCents(metrics.looseCashCents),
+              envelopeLinesJson: envJson,
+              currencyCode: 'USD',
+              primaryCounterUserId: actorId,
+              secondaryVerifierUserId: null,
+              verifiedAt: null,
+              campusLocationId: campusLocationId,
+              restrictedFundId: restrictedFundId,
+              journalEntryId: null,
+              status: submitMode,
+              version: 1
+            };
+
+            let saved = Object.assign({ id: 'bat-' + Date.now(), isDeleted: false }, payload);
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              const created = await window.rapiderApi.create('IndGivingBatch', payload);
+              if (created && created.id) saved = Object.assign({}, saved, created);
+              clearSwrCaches();
+              window.rapiderApi.broadcast('RECORD_CREATED', { entity: 'IndGivingBatch', id: saved.id });
+            }
+            state.batches.unshift(saved);
+            state.isNewMode = false;
+            state.activeBatchId = saved.id;
+            renderAll();
+            document.getElementById('txBannerText').textContent =
+              'Created ' + batchNumber + ' (' + fmtMoney(saved.countedTotalAmount) + ').';
+            document.getElementById('txBanner').classList.add('visible');
+            showToast('Recorded ' + batchNumber + '.', 'success');
+            closeDrawerContainer();
+          }
+        } finally {
+          triggerBtn.disabled = false;
+          triggerBtn.innerHTML = origHtml;
+        }
+      }
+
+      async function verifyAndLockActiveBatch() {
+        const batch = getActiveBatch();
+        const metrics = computeLiveMetrics();
+        const verifierId = document.getElementById('secondaryVerifierSelect').value;
+        const recountCents = toCents(document.getElementById('verifierRecountInput').value);
+
+        if (!batch) {
+          showToast('Save the new batch before performing 2nd-verifier lock.', 'warning');
+          return;
+        }
+        if (isSameCounterIdentity(batch.primaryCounterUserId, verifierId)) {
+          showToast('Dual-Custody Violation: Secondary Verifier must differ from Primary Counter.', 'error');
+          return;
+        }
+        if (metrics.varianceCents !== 0) {
+          showToast('Counted total must equal Expected Control Total ($0.00 variance) before locking.', 'error');
+          return;
+        }
+        if (recountCents !== metrics.countedCents) {
+          showToast('2nd Verifier recount (' + fmtMoney(fromCents(recountCents)) + ') does not match batch total (' + fmtMoney(fromCents(metrics.countedCents)) + ').', 'error');
+          return;
+        }
+        if (!document.getElementById('verifierAttestCheck').checked) {
+          showToast('Check the dual-custody attestation box before locking.', 'warning');
+          return;
+        }
+
+        const btnLock = document.getElementById('btnVerifyAndLock');
+        const origHtml = btnLock.innerHTML;
+        btnLock.disabled = true;
+        btnLock.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Verifying &amp; Locking...</span>';
+
+        const prev = Object.assign({}, batch);
+        const nowIso = new Date().toISOString();
+        const resolvedVerifierId = verifierId === 'usr-counter-a'
+          ? getActorUserId('COUNTER_A')
+          : (verifierId === 'usr-counter-b' ? getActorUserId('COUNTER_B') : verifierId);
+
+        const patch = {
+          expectedControlTotal: fromCents(metrics.expectedCents),
+          countedTotalAmount: fromCents(metrics.countedCents),
+          looseCashAmount: fromCents(metrics.looseCashCents),
+          secondaryVerifierUserId: resolvedVerifierId,
+          verifiedAt: nowIso,
+          status: 'VERIFIED_LOCKED',
+          version: Number(batch.version || 1) + 1
+        };
+
+        try {
+          state.batches = state.batches.map(function (b) {
+            return b.id === batch.id ? Object.assign({}, b, patch) : b;
+          });
+          clearSwrCaches();
+          renderAll();
+
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            await window.rapiderApi.updateById('IndGivingBatch', batch.id, patch);
+            window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'IndGivingBatch', id: batch.id });
+          }
+
+          document.getElementById('txBannerText').textContent =
+            batch.batchNumber + ' dual-custody locked (' + fmtMoney(patch.countedTotalAmount) + '). Synced for #188 & GL.';
+          document.getElementById('txBanner').classList.add('visible');
+          showToast('Verified & locked ' + batch.batchNumber + '!', 'success');
+          closeDrawerContainer();
+        } catch (err) {
+          state.batches = state.batches.map(function (b) { return b.id === batch.id ? prev : b; });
+          renderAll();
+          showToast('Lock failed: ' + (err && err.message ? err.message : 'Error'), 'error');
+        } finally {
+          btnLock.disabled = false;
+          btnLock.innerHTML = origHtml;
+        }
+      }
+
+      async function postActiveBatchToFinance() {
+        const batch = getActiveBatch();
+        if (!batch || batch.status !== 'VERIFIED_LOCKED') return;
+        const btnPost = document.getElementById('btnPostToFinance');
+        const origHtml = btnPost.innerHTML;
+        btnPost.disabled = true;
+        btnPost.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Posting to #188 &amp; GL...</span>';
+
+        const prev = Object.assign({}, batch);
+        try {
+          let jeId = batch.journalEntryId || ('gl-' + Date.now());
+          const fund = getFundById(batch.restrictedFundId);
+          if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+            const je = await window.rapiderApi.create('FinJournalEntry', {
+              entryDate: batch.collectionDate,
+              description: 'GL Posting — Offering Batch ' + batch.batchNumber + ' (' + fmtMoney(batch.countedTotalAmount) + ' ' + (fund ? fund.fundCode : '') + ')',
+              status: 'POSTED'
+            });
+            if (je && je.id) jeId = je.id;
+          }
+
+          const patch = {
+            journalEntryId: jeId,
+            status: 'POSTED_TO_FINANCE',
+            version: Number(batch.version || 1) + 1
+          };
+
+          state.batches = state.batches.map(function (b) {
+            return b.id === batch.id ? Object.assign({}, b, patch) : b;
+          });
+          clearSwrCaches();
+          renderAll();
+
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            await window.rapiderApi.updateById('IndGivingBatch', batch.id, patch);
+            window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'IndGivingBatch', id: batch.id });
+          }
+
+          document.getElementById('txBannerText').textContent =
+            batch.batchNumber + ' posted to #188 & FinJournalEntry.';
+          document.getElementById('txBanner').classList.add('visible');
+          showToast('Posted ' + batch.batchNumber + ' to Finance & #188.', 'success');
+          closeDrawerContainer();
+        } catch (err) {
+          state.batches = state.batches.map(function (b) { return b.id === batch.id ? prev : b; });
+          renderAll();
+          showToast('Finance post failed: ' + (err && err.message ? err.message : 'Error'), 'error');
+        } finally {
+          btnPost.disabled = false;
+          btnPost.innerHTML = origHtml;
+        }
+      }
+
+      async function loadData() {
+        const api = window.rapiderApi;
+        let batches = PREVIEW_DATA.batches.slice();
+        let funds = PREVIEW_DATA.funds.slice();
+        let locations = PREVIEW_DATA.locations.slice();
+        let congregants = PREVIEW_DATA.congregants.slice();
+
+        if (api && typeof api.findSWR === 'function') {
+          try {
+            const results = await Promise.all([
+              api.findSWR('IndGivingBatch', { order: ['collectionDate DESC'] }).catch(function () { return []; }),
+              api.findSWR('IndRestrictedFund', { order: ['fundCode ASC'] }).catch(function () { return []; }),
+              api.findSWR('HrLocation', { order: ['name ASC'] }).catch(function () { return []; }),
+              api.findSWR('IndCongregantProfile', { order: ['fullName ASC'] }).catch(function () { return []; })
+            ]);
+            const liveBatches = (results[0] || []).filter(function (r) { return r && r.isDeleted !== true; });
+            const liveFunds = (results[1] || []).filter(function (r) { return r && r.isDeleted !== true; });
+            const liveLocations = (results[2] || []).filter(function (r) { return r && r.isDeleted !== true; });
+            const liveCongregants = (results[3] || []).filter(function (r) { return r && r.isDeleted !== true; });
+
+            if (liveBatches.length > 0) batches = liveBatches;
+            if (liveFunds.length > 0) funds = liveFunds;
+            if (liveLocations.length > 0) locations = liveLocations;
+            if (liveCongregants.length > 0) congregants = liveCongregants;
+          } catch (_) {}
+        }
+
+        state.batches = batches;
+        state.funds = funds;
+        state.locations = locations;
+        state.congregants = congregants;
+
+        batches.forEach(function (b) {
+          if (resolveCounterRoleKey(b.primaryCounterUserId) === 'COUNTER_A') state.knownCounterAId = b.primaryCounterUserId;
+          if (resolveCounterRoleKey(b.secondaryVerifierUserId) === 'COUNTER_B') state.knownCounterBId = b.secondaryVerifierUserId;
+          if (resolveCounterRoleKey(b.primaryCounterUserId) === 'COUNTER_B') state.knownCounterBId = b.primaryCounterUserId;
+          if (resolveCounterRoleKey(b.secondaryVerifierUserId) === 'COUNTER_A') state.knownCounterAId = b.secondaryVerifierUserId;
+        });
+
+        populateStaticSelectors();
+
+        const ctx = getTargetRouteContext();
+        if (ctx.mode === 'NEW') {
+          loadBatchIntoForm(null);
+          return;
+        }
+        const preferred = (ctx.id && batches.find(function (b) { return b.id === ctx.id; }))
+          || batches.find(function (b) { return b.status === 'PENDING_SECOND_VERIFIER'; })
+          || batches[0]
+          || null;
+        loadBatchIntoForm(preferred);
+      }
+
+      function bindEvents() {
+        setupAccessibleValidation();
+
+        document.getElementById('btnGoBack').addEventListener('click', function () {
+          navigateTo('giving-batches');
+        });
+        document.getElementById('btnBannerReturnList').addEventListener('click', function () {
+          navigateTo('giving-batches');
+        });
+        document.getElementById('btnCloseDrawerTop').addEventListener('click', function () {
+          if (!closeDrawerContainer()) navigateTo('giving-batches');
+        });
+        document.getElementById('btnCancelForm').addEventListener('click', function () {
+          if (!closeDrawerContainer()) navigateTo('giving-batches');
+        });
+
+        // Quick batch switcher
+        document.getElementById('batchQuickSwitcher').addEventListener('click', function (ev) {
+          if (ev.target.closest('#btnNewBatchMode')) {
+            loadBatchIntoForm(null);
+            return;
+          }
+          const pill = ev.target.closest('[data-pick-batch]');
+          if (!pill) return;
+          const batchId = pill.getAttribute('data-pick-batch');
+          const found = state.batches.find(function (b) { return b.id === batchId; });
+          if (found) loadBatchIntoForm(found);
+        });
+
+        // Active Counter Identity Switcher
+        document.getElementById('counterRoleSwitcher').addEventListener('click', function (ev) {
+          const btn = ev.target.closest('[data-counter-role]');
+          if (!btn) return;
+          state.activeRole = btn.getAttribute('data-counter-role') || 'COUNTER_B';
+          document.querySelectorAll('#counterRoleSwitcher [data-counter-role]').forEach(function (el) {
+            el.classList.toggle('active', el === btn);
+          });
+          if (state.activeRole === 'COUNTER_A') {
+            document.getElementById('secondaryVerifierSelect').value = 'usr-counter-a';
+          } else if (state.activeRole === 'COUNTER_B') {
+            document.getElementById('secondaryVerifierSelect').value = 'usr-counter-b';
+          }
+          renderAll();
+        });
+
+        document.getElementById('btnExitClergyView').addEventListener('click', function () {
+          const bBtn = document.querySelector('[data-counter-role="COUNTER_B"]');
+          if (bBtn) bBtn.click();
+        });
+
+        document.getElementById('btnSwitchVerifierToOther').addEventListener('click', function () {
+          const batch = getActiveBatch();
+          const primaryId = batch ? batch.primaryCounterUserId : '';
+          const targetRole = resolveCounterRoleKey(primaryId) === 'COUNTER_A' ? 'COUNTER_B' : 'COUNTER_A';
+          const roleBtn = document.querySelector('[data-counter-role="' + targetRole + '"]');
+          if (roleBtn) roleBtn.click();
+          showToast('Switched verifier identity to ' + COUNTER_DIRECTORY[targetRole].label, 'info');
+        });
+
+        // Form inputs live recalculation
+        ['batchNumberInput', 'expectedControlInput', 'looseCashInput'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', renderMetricsAndRail);
+        });
+        document.getElementById('fundSelect').addEventListener('change', function () {
+          renderFundHint();
+          renderMetricsAndRail();
+        });
+        document.getElementById('secondaryVerifierSelect').addEventListener('change', renderMetricsAndRail);
+
+        // Bill & Coin Denomination Tray
+        const denomToggle = document.getElementById('btnToggleDenomTray');
+        const denomPanel = document.getElementById('denomTrayPanel');
+        denomToggle.addEventListener('click', function () {
+          const expanded = denomToggle.getAttribute('aria-expanded') === 'true';
+          denomToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          denomPanel.hidden = expanded;
+        });
+
+        function recomputeDenomTray() {
+          let cents = 0;
+          denomPanel.querySelectorAll('[data-denom]').forEach(function (inp) {
+            const count = Math.max(0, Math.floor(Number(inp.value || 0)));
+            const unitCents = Number(inp.getAttribute('data-denom') || 0);
+            cents += count * unitCents;
+          });
+          cents += toCents(document.getElementById('denomCoins').value);
+          document.getElementById('denomTraySubtotal').textContent = fmtMoney(fromCents(cents));
+          return cents;
+        }
+
+        denomPanel.addEventListener('input', recomputeDenomTray);
+        document.getElementById('btnApplyDenomTotal').addEventListener('click', function () {
+          const cents = recomputeDenomTray();
+          document.getElementById('looseCashInput').value = fmtPlainDecimal(cents);
+          renderMetricsAndRail();
+          showToast('Applied denomination tray total (' + fmtMoney(fromCents(cents)) + ') to Loose Plate Cash.', 'success');
+        });
+
+        // Envelope Lines interactions
+        document.getElementById('btnAddEnvelopeRow').addEventListener('click', function () {
+          const fund = getFundById(document.getElementById('fundSelect').value);
+          state.envelopeLines.push({
+            envelopeNumber: '',
+            congregantName: '',
+            tender: 'CHECK',
+            amount: 0,
+            fundCode: fund ? fund.fundCode : 'FUND-GEN-01'
+          });
+          renderEnvelopeRows();
+          renderMetricsAndRail();
+        });
+
+        const envContainer = document.getElementById('envelopeLinesContainer');
+        envContainer.addEventListener('input', function (ev) {
+          const row = ev.target.closest('[data-env-idx]');
+          if (!row) return;
+          const idx = Number(row.getAttribute('data-env-idx'));
+          const field = ev.target.getAttribute('data-env-field');
+          if (!field || !state.envelopeLines[idx]) return;
+
+          if (field === 'amount') {
+            state.envelopeLines[idx].amount = fromCents(toCents(ev.target.value));
+            renderMetricsAndRail();
+            return;
+          }
+
+          state.envelopeLines[idx][field] = ev.target.value;
+          if (field === 'envelopeNumber') {
+            const matched = findCongregantByEnvelope(ev.target.value);
+            if (matched) {
+              state.envelopeLines[idx].congregantName = matched.fullName;
+              const nameInput = row.querySelector('[data-env-field="congregantName"]');
+              if (nameInput) nameInput.value = matched.fullName;
+            }
+          }
+          renderMetricsAndRail();
+        });
+
+        envContainer.addEventListener('change', function (ev) {
+          const row = ev.target.closest('[data-env-idx]');
+          if (!row) return;
+          const idx = Number(row.getAttribute('data-env-idx'));
+          const field = ev.target.getAttribute('data-env-field');
+          if (!field || !state.envelopeLines[idx]) return;
+
+          if (field === 'envelopeNumber') {
+            renderEnvelopeRows();
+          } else if (field === 'tender' || field === 'fundCode') {
+            state.envelopeLines[idx][field] = ev.target.value;
+          }
+          renderMetricsAndRail();
+        });
+
+        envContainer.addEventListener('click', function (ev) {
+          const navBtn = ev.target.closest('[data-nav-congregant]');
+          if (navBtn) {
+            const memId = navBtn.getAttribute('data-nav-congregant');
+            if (memId) navigateTo('congregant-detail', memId);
+            return;
+          }
+
+          const rmBtn = ev.target.closest('[data-remove-env]');
+          if (rmBtn && !rmBtn.disabled) {
+            const idx = Number(rmBtn.getAttribute('data-remove-env'));
+            state.envelopeLines.splice(idx, 1);
+            renderEnvelopeRows();
+            renderMetricsAndRail();
+          }
+        });
+
+        // Submit Form (Save Draft / Submit for 2nd Verifier)
+        document.getElementById('givingBatchForm').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          const submitter = ev.submitter || document.getElementById('btnSubmitForVerifier');
+          const mode = submitter.getAttribute('data-submit-mode') || 'OPEN_COUNTING';
+          saveBatchForm(mode, submitter);
+        });
+
+        // Two-Verifier Lock Gate Actions
+        document.getElementById('btnVerifyAndLock').addEventListener('click', function () {
+          const batch = getActiveBatch();
+          if (!batch) {
+            showToast('Save the new batch first before verifying and locking.', 'warning');
+            return;
+          }
+          const metrics = computeLiveMetrics();
+          const verifierLabel = resolveCounterLabel(document.getElementById('secondaryVerifierSelect').value);
+          openConfirmDialog({
+            title: 'Verify & Lock Offering Batch',
+            message: 'Sign off as ' + verifierLabel + ' to lock "' + batch.batchNumber + '" at ' +
+              fmtMoney(fromCents(metrics.countedCents)) + '? Locked batches become audit-immutable and trigger #188 / GL handoff.',
+            okText: 'Verify & Lock Batch',
+            isDanger: false,
+            onConfirm: verifyAndLockActiveBatch
+          });
+        });
+
+        document.getElementById('btnPostToFinance').addEventListener('click', function () {
+          const batch = getActiveBatch();
+          if (!batch) return;
+          openConfirmDialog({
+            title: 'Post Locked Batch to #188 & GL',
+            message: 'Create a balanced FinJournalEntry and sync attributed envelopes for "' + batch.batchNumber + '" (' + fmtMoney(batch.countedTotalAmount) + ')?',
+            okText: 'Post to Finance',
+            isDanger: false,
+            onConfirm: postActiveBatchToFinance
+          });
+        });
+
+        // Confirm Dialog buttons
+        document.getElementById('btnCloseConfirmDialog').addEventListener('click', function () {
+          confirmDlg.close('cancel');
+        });
+        document.getElementById('btnCancelConfirm').addEventListener('click', function () {
+          confirmDlg.close('cancel');
+        });
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          const okBtn = document.getElementById('rapiderConfirmOkBtn');
+          const orig = okBtn.textContent;
+          okBtn.disabled = true;
+          okBtn.textContent = 'Processing...';
+          try {
+            if (typeof state.pendingConfirmFn === 'function') {
+              await state.pendingConfirmFn();
+            }
+            confirmDlg.close('confirm');
+          } finally {
+            state.pendingConfirmFn = null;
+            okBtn.disabled = false;
+            okBtn.textContent = orig;
+          }
+        });
+
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          window.rapiderApi.on('RECORD_CREATED', loadData);
+          window.rapiderApi.on('RECORD_UPDATED', loadData);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        bindEvents();
+        loadData();
+      });
+    })();
+  </script>
+</body>
+</html>
